@@ -53,6 +53,11 @@ public enum LLMModelInput
     CLAUDEOPUS55,
 
     /// <summary>
+    /// Anthropic Claude Fable 5.2
+    /// </summary>
+    CLAUDEFABLE52,
+
+    /// <summary>
     /// Google Gemini 3.5 Flash
     /// </summary>
     GEMINI35FLASH,

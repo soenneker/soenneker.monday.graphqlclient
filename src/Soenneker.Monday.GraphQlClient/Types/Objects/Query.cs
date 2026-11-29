@@ -180,6 +180,12 @@ public sealed partial class Query
     public List<string> ConnectionBoardIds { get; init; } = [];
 
     /// <summary>
+    /// Namespace for all notetaker-related queries.
+    /// </summary>
+    [JsonPropertyName("notetaker")]
+    public NotetakerQueries? Notetaker { get; init; }
+
+    /// <summary>
     /// Retrieves the JSON schema definition for a specific create view type. 
     ///   Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
     ///   The schema defines what properties are available when creating views of a specific type.
@@ -505,6 +511,12 @@ public sealed partial class Query
     public AggregateQueryResult? Aggregate { get; init; }
 
     /// <summary>
+    /// Get board candidates based on workspace and usage type
+    /// </summary>
+    [JsonPropertyName("board_candidates")]
+    public List<Board>? BoardCandidates { get; init; }
+
+    /// <summary>
     /// Get all roles for the account
     /// </summary>
     [JsonPropertyName("account_roles")]
@@ -523,12 +535,6 @@ public sealed partial class Query
     public List<ServiceUser>? ServiceUsers { get; init; }
 
     /// <summary>
-    /// Get board candidates based on workspace and usage type
-    /// </summary>
-    [JsonPropertyName("board_candidates")]
-    public List<Board>? BoardCandidates { get; init; }
-
-    /// <summary>
     /// Get all user configs for the account.
     /// </summary>
     [JsonPropertyName("user_configs")]
@@ -539,12 +545,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("users")]
     public List<User>? Users { get; init; }
-
-    /// <summary>
-    /// Namespace for all notetaker-related queries.
-    /// </summary>
-    [JsonPropertyName("notetaker")]
-    public NotetakerQueries? Notetaker { get; init; }
 
     /// <summary>
     /// Platform API data.

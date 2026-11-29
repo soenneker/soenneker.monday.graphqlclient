@@ -10,7 +10,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class NotetakerQueries
 {
     /// <summary>
-    /// Retrieve a paginated list of meetings with completed recordings that the current user has view permissions for.
+    /// Retrieve a paginated list of meetings with completed recordings that the current user has view permissions for. If a meeting the user asked about is missing, list again with filters.include_unrecorded set to true and a start_time_from/start_time_to window around it, without search. Then read recording_status: only RECORDED meetings have a summary, topics, action items and a transcript. For IN_PROGRESS, say the notetaker is recording or saving it and the summary will follow. For FAILED or NOT_RECORDED, say the meeting was not recorded and why, instead of saying it was not found.
     /// </summary>
     [JsonPropertyName("meetings")]
     public MeetingsResponse? Meetings { get; init; }

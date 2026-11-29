@@ -3546,6 +3546,8 @@ namespace Soenneker.Monday.GraphQlClient;
 [JsonSerializable(typeof(GraphQlResponse<Topic>))]
 [JsonSerializable(typeof(TranscriptEntry))]
 [JsonSerializable(typeof(GraphQlResponse<TranscriptEntry>))]
+[JsonSerializable(typeof(TransferAgentOwnershipPreviousOwnerRole))]
+[JsonSerializable(typeof(GraphQlResponse<TransferAgentOwnershipPreviousOwnerRole>))]
 [JsonSerializable(typeof(TransferAgentOwnershipResult))]
 [JsonSerializable(typeof(GraphQlResponse<TransferAgentOwnershipResult>))]
 [JsonSerializable(typeof(TransformationType))]
