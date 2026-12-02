@@ -93,8 +93,18 @@ public enum LLMModelInput
     GEMINI4ARGON,
 
     /// <summary>
+    /// Google Gemini 4 Neon
+    /// </summary>
+    GEMINI4NEON,
+
+    /// <summary>
     /// OpenAI GPT-6.1 Sol
     /// </summary>
-    GPT61SOL
+    GPT61SOL,
+
+    /// <summary>
+    /// OpenAI GPT-6.2 Sol
+    /// </summary>
+    GPT62SOL
 
 }

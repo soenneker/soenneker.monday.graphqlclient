@@ -23,6 +23,12 @@ public sealed partial class ArtifactRun
     public string? AgentAppFeatureId { get; init; }
 
     /// <summary>
+    /// User ID of the agent that produced this run
+    /// </summary>
+    [JsonPropertyName("agent_user_id")]
+    public string? AgentUserId { get; init; }
+
+    /// <summary>
     /// ID of the artifact as known by the agent
     /// </summary>
     [JsonPropertyName("agent_artifact_id")]
@@ -57,11 +63,5 @@ public sealed partial class ArtifactRun
     /// </summary>
     [JsonPropertyName("updated_at")]
     public DateOnly? UpdatedAt { get; init; }
-
-    /// <summary>
-    /// User ID of the agent that produced this run
-    /// </summary>
-    [JsonPropertyName("agent_user_id")]
-    public string? AgentUserId { get; init; }
 
 }

@@ -48,46 +48,16 @@ public sealed partial class Query
     public List<UserPto>? UserPto { get; init; }
 
     /// <summary>
-    /// Export the dependency graph for a specific board
+    /// Get board candidates based on workspace and usage type
     /// </summary>
-    [JsonPropertyName("export_graph")]
-    public BoardGraphExport? ExportGraph { get; init; }
+    [JsonPropertyName("board_candidates")]
+    public List<Board>? BoardCandidates { get; init; }
 
     /// <summary>
-    /// Fetch dependency column configuration for a board
+    /// Get board automations. Filter by ids (specific automation IDs) or board_ids (up to 1 board). Omit all filters to get all account automations.
     /// </summary>
-    [JsonPropertyName("dependency_column_config")]
-    public DependencyColumnConfigResult? DependencyColumnConfig { get; init; }
-
-    /// <summary>
-    /// Export events for a board within a date range. Requires a valid X-Tool-Execution-Secret header.
-    /// </summary>
-    [JsonPropertyName("export_events")]
-    public EventsExport? ExportEvents { get; init; }
-
-    /// <summary>
-    /// Get all dependency predecessors for a specific item, including dependency type and lag per edge
-    /// </summary>
-    [JsonPropertyName("item_dependency")]
-    public ItemDependency? ItemDependency { get; init; }
-
-    /// <summary>
-    /// Get all dependency predecessors for every item on a board, paginated. Each item includes its predecessor edges with dependency type and lag.
-    /// </summary>
-    [JsonPropertyName("board_dependencies")]
-    public BoardDependencies? BoardDependencies { get; init; }
-
-    /// <summary>
-    /// Returns true if connecting source_item_id -&gt; target_item_id would create an MLS rollup cycle
-    /// </summary>
-    [JsonPropertyName("would_create_mls_rollup_cycle")]
-    public bool WouldCreateMlsRollupCycle { get; init; }
-
-    /// <summary>
-    /// Get the status of a backfill or ingest job
-    /// </summary>
-    [JsonPropertyName("fetch_job_status")]
-    public JobStatus FetchJobStatus { get; init; } = null!;
+    [JsonPropertyName("board_automations")]
+    public AutomationsPage BoardAutomations { get; init; } = null!;
 
     /// <summary>
     /// Search API. Each field searches a single entity type with tailored filters.
@@ -131,6 +101,18 @@ public sealed partial class Query
     [JsonPropertyName("validations")]
     public Validations? Validations { get; init; }
 
+    /// <summary>
+    /// Retrieve aggregated board data at specific historical dates for point-in-time analysis. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected.
+    /// </summary>
+    [JsonPropertyName("aggregate_history")]
+    public AggregateHistoryResultSet? AggregateHistory { get; init; }
+
+    /// <summary>
+    /// Retrieve historical item data from a board at a specific point in time. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected.
+    /// </summary>
+    [JsonPropertyName("items_history")]
+    public ItemsHistoryResultSet? ItemsHistory { get; init; }
+
     [JsonPropertyName("custom_activity")]
     public List<CustomActivity>? CustomActivity { get; init; }
 
@@ -142,42 +124,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("timeline")]
     public TimelineResponse? Timeline { get; init; }
-
-    /// <summary>
-    /// Get board automations. Filter by ids (specific automation IDs) or board_ids (up to 1 board). Omit all filters to get all account automations.
-    /// </summary>
-    [JsonPropertyName("board_automations")]
-    public AutomationsPage BoardAutomations { get; init; } = null!;
-
-    /// <summary>
-    /// Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options.
-    /// </summary>
-    [JsonPropertyName("connections")]
-    public List<Connection>? Connections { get; init; }
-
-    /// <summary>
-    /// Returns connections that belong to the authenticated user.
-    /// </summary>
-    [JsonPropertyName("user_connections")]
-    public List<Connection>? UserConnections { get; init; }
-
-    /// <summary>
-    /// Returns all connections for the account. Requires admin privileges.
-    /// </summary>
-    [JsonPropertyName("account_connections")]
-    public List<Connection>? AccountConnections { get; init; }
-
-    /// <summary>
-    /// Fetch a single connection by its unique ID.
-    /// </summary>
-    [JsonPropertyName("connection")]
-    public Connection? Connection { get; init; }
-
-    /// <summary>
-    /// Get board IDs that are linked to a specific connection.
-    /// </summary>
-    [JsonPropertyName("connection_board_ids")]
-    public List<string> ConnectionBoardIds { get; init; } = [];
 
     /// <summary>
     /// Namespace for all notetaker-related queries.
@@ -270,18 +216,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("job_status")]
     public AsyncJobStatus JobStatus { get; init; } = null!;
-
-    /// <summary>
-    /// Retrieve aggregated board data at specific historical dates for point-in-time analysis. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected.
-    /// </summary>
-    [JsonPropertyName("aggregate_history")]
-    public AggregateHistoryResultSet? AggregateHistory { get; init; }
-
-    /// <summary>
-    /// Retrieve historical item data from a board at a specific point in time. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected.
-    /// </summary>
-    [JsonPropertyName("items_history")]
-    public ItemsHistoryResultSet? ItemsHistory { get; init; }
 
     /// <summary>
     /// Retrieve audit logs for your Monday account. You can
@@ -421,12 +355,6 @@ public sealed partial class Query
     public KnowledgeBaseAnswer? KnowledgeBaseSearch { get; init; }
 
     /// <summary>
-    /// Returns all available widget schemas for documentation and validation purposes
-    /// </summary>
-    [JsonPropertyName("all_widgets_schema")]
-    public List<WidgetSchemaInfo>? AllWidgetsSchema { get; init; }
-
-    /// <summary>
     /// Search analytics events by identifier
     /// </summary>
     [JsonPropertyName("analytics_events")]
@@ -499,6 +427,42 @@ public sealed partial class Query
     public List<Sprint>? Sprints { get; init; }
 
     /// <summary>
+    /// Get the status of a backfill or ingest job
+    /// </summary>
+    [JsonPropertyName("fetch_job_status")]
+    public JobStatus FetchJobStatus { get; init; } = null!;
+
+    /// <summary>
+    /// Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options.
+    /// </summary>
+    [JsonPropertyName("connections")]
+    public List<Connection>? Connections { get; init; }
+
+    /// <summary>
+    /// Returns connections that belong to the authenticated user.
+    /// </summary>
+    [JsonPropertyName("user_connections")]
+    public List<Connection>? UserConnections { get; init; }
+
+    /// <summary>
+    /// Returns all connections for the account. Requires admin privileges.
+    /// </summary>
+    [JsonPropertyName("account_connections")]
+    public List<Connection>? AccountConnections { get; init; }
+
+    /// <summary>
+    /// Fetch a single connection by its unique ID.
+    /// </summary>
+    [JsonPropertyName("connection")]
+    public Connection? Connection { get; init; }
+
+    /// <summary>
+    /// Get board IDs that are linked to a specific connection.
+    /// </summary>
+    [JsonPropertyName("connection_board_ids")]
+    public List<string> ConnectionBoardIds { get; init; } = [];
+
+    /// <summary>
     /// Get account departments
     /// </summary>
     [JsonPropertyName("departments")]
@@ -511,10 +475,10 @@ public sealed partial class Query
     public AggregateQueryResult? Aggregate { get; init; }
 
     /// <summary>
-    /// Get board candidates based on workspace and usage type
+    /// Returns all available widget schemas for documentation and validation purposes
     /// </summary>
-    [JsonPropertyName("board_candidates")]
-    public List<Board>? BoardCandidates { get; init; }
+    [JsonPropertyName("all_widgets_schema")]
+    public List<WidgetSchemaInfo>? AllWidgetsSchema { get; init; }
 
     /// <summary>
     /// Get all roles for the account
@@ -563,6 +527,42 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("version")]
     public Version Version { get; init; } = null!;
+
+    /// <summary>
+    /// Export the dependency graph for a specific board
+    /// </summary>
+    [JsonPropertyName("export_graph")]
+    public BoardGraphExport? ExportGraph { get; init; }
+
+    /// <summary>
+    /// Fetch dependency column configuration for a board
+    /// </summary>
+    [JsonPropertyName("dependency_column_config")]
+    public DependencyColumnConfigResult? DependencyColumnConfig { get; init; }
+
+    /// <summary>
+    /// Export events for a board within a date range. Requires a valid X-Tool-Execution-Secret header.
+    /// </summary>
+    [JsonPropertyName("export_events")]
+    public EventsExport? ExportEvents { get; init; }
+
+    /// <summary>
+    /// Get all dependency predecessors for a specific item, including dependency type and lag per edge
+    /// </summary>
+    [JsonPropertyName("item_dependency")]
+    public ItemDependency? ItemDependency { get; init; }
+
+    /// <summary>
+    /// Get all dependency predecessors for every item on a board, paginated. Each item includes its predecessor edges with dependency type and lag.
+    /// </summary>
+    [JsonPropertyName("board_dependencies")]
+    public BoardDependencies? BoardDependencies { get; init; }
+
+    /// <summary>
+    /// Returns true if connecting source_item_id -&gt; target_item_id would create an MLS rollup cycle
+    /// </summary>
+    [JsonPropertyName("would_create_mls_rollup_cycle")]
+    public bool WouldCreateMlsRollupCycle { get; init; }
 
     /// <summary>
     /// Placeholder query field for automations-test microservice.

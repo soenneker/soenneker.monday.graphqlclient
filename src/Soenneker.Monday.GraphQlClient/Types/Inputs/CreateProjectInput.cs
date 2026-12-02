@@ -14,7 +14,7 @@ public sealed partial class CreateProjectInput
     public string Name { get; init; } = null!;
 
     /// <summary>
-    /// The project's privacy setting (public / private)
+    /// The project's privacy setting (public / private / share)
     /// </summary>
     [JsonPropertyName("board_kind")]
     public BoardKind BoardKind { get; init; }

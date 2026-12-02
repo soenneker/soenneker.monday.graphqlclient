@@ -42,6 +42,18 @@ public sealed partial class Artifact
     public ArtifactState? State { get; init; }
 
     /// <summary>
+    /// Generation status across the create/update/finalize lifecycle
+    /// </summary>
+    [JsonPropertyName("generation_status")]
+    public ArtifactGenerationStatus? GenerationStatus { get; init; }
+
+    /// <summary>
+    /// Server-side timestamp of the last generation activity (create/update/finalize)
+    /// </summary>
+    [JsonPropertyName("latest_update_at")]
+    public DateOnly? LatestUpdateAt { get; init; }
+
+    /// <summary>
     /// ID of the container this artifact belongs to
     /// </summary>
     [JsonPropertyName("container_id")]
@@ -94,17 +106,5 @@ public sealed partial class Artifact
     /// </summary>
     [JsonPropertyName("runs")]
     public List<ArtifactRun>? Runs { get; init; }
-
-    /// <summary>
-    /// Generation status across the create/update/finalize lifecycle
-    /// </summary>
-    [JsonPropertyName("generation_status")]
-    public ArtifactGenerationStatus? GenerationStatus { get; init; }
-
-    /// <summary>
-    /// Server-side timestamp of the last generation activity (create/update/finalize)
-    /// </summary>
-    [JsonPropertyName("latest_update_at")]
-    public DateOnly? LatestUpdateAt { get; init; }
 
 }

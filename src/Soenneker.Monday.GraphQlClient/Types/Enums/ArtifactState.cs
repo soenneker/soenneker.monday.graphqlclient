@@ -13,13 +13,13 @@ public enum ArtifactState
     ACTIVE,
 
     /// <summary>
-    /// Artifact has been soft-deleted
-    /// </summary>
-    DELETED,
-
-    /// <summary>
     /// Artifact has been archived
     /// </summary>
-    ARCHIVE
+    ARCHIVE,
+
+    /// <summary>
+    /// Artifact has been soft-deleted
+    /// </summary>
+    DELETED
 
 }
