@@ -8,19 +8,14 @@ namespace Soenneker.Monday.GraphQlClient;
 public enum VersionKind
 {
     /// <summary>
-    /// Previous version. Migrate to current version as soon as possible
-    /// </summary>
-    Maintenance,
-
-    /// <summary>
     /// Current version
     /// </summary>
     Current,
 
     /// <summary>
-    /// Next version
+    /// No longer supported version. Migrate to current version as soon as possible
     /// </summary>
-    ReleaseCandidate,
+    Deprecated,
 
     /// <summary>
     /// Bleeding-edge rolling version that constantly changes
@@ -28,9 +23,9 @@ public enum VersionKind
     Dev,
 
     /// <summary>
-    /// No longer supported version. Migrate to current version as soon as possible
+    /// Previous version. Migrate to current version as soon as possible
     /// </summary>
-    Deprecated,
+    Maintenance,
 
     /// <summary>
     /// Old version that will be deprecated in January. Migrate to current version as soon as possible
@@ -45,6 +40,11 @@ public enum VersionKind
     /// <summary>
     /// Older version that will be deprecated in January. Migrate to current version as soon as possible
     /// </summary>
-    PreviousMaintenance
+    PreviousMaintenance,
+
+    /// <summary>
+    /// Next version
+    /// </summary>
+    ReleaseCandidate
 
 }

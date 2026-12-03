@@ -98,9 +98,9 @@ public enum LLMModelInput
     GEMINI4NEON,
 
     /// <summary>
-    /// OpenAI GPT-6.1 Sol
+    /// Google Gemini 4 Hydrogen
     /// </summary>
-    GPT61SOL,
+    GEMINI4HYDROGEN,
 
     /// <summary>
     /// OpenAI GPT-6.2 Sol

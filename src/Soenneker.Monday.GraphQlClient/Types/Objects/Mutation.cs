@@ -114,6 +114,54 @@ public sealed partial class Mutation
     public List<TimeOffEntryDeleteResult>? DeletePtoEntry { get; init; }
 
     /// <summary>
+    /// Create a new table view
+    /// </summary>
+    [JsonPropertyName("create_view_table")]
+    public BoardView? CreateViewTable { get; init; }
+
+    /// <summary>
+    /// Create a view
+    /// </summary>
+    [JsonPropertyName("create_view")]
+    public BoardView? CreateView { get; init; }
+
+    /// <summary>
+    /// Update an existing board table view
+    /// </summary>
+    [JsonPropertyName("update_view_table")]
+    public BoardView? UpdateViewTable { get; init; }
+
+    /// <summary>
+    /// Update an existing view
+    /// </summary>
+    [JsonPropertyName("update_view")]
+    public BoardView? UpdateView { get; init; }
+
+    /// <summary>
+    /// Delete an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("delete_view")]
+    public BoardView? DeleteView { get; init; }
+
+    /// <summary>
+    /// Change the privacy kind (public / private / shareable) of a board
+    /// </summary>
+    [JsonPropertyName("change_board_kind")]
+    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
+
+    /// <summary>
+    /// Duplicate an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("duplicate_view")]
+    public BoardView? DuplicateView { get; init; }
+
+    /// <summary>
+    /// Restore a deleted board subset/view
+    /// </summary>
+    [JsonPropertyName("restore_view")]
+    public BoardView? RestoreView { get; init; }
+
+    /// <summary>
     /// Convert an existing monday.com board into a project with enhanced project management capabilities. This mutation transforms a regular board by applying project-specific features and configurations through column mappings that define how existing board columns should be interpreted in the project context. The conversion process is asynchronous and returns a process_id for tracking completion. Optionally accepts a callback URL for notification when the conversion completes. Use this when you have an existing board with data that needs to be upgraded to a full project with advanced project management features like Resource Planner integration.
     /// </summary>
     [JsonPropertyName("convert_board_to_project")]
@@ -219,60 +267,6 @@ public sealed partial class Mutation
     public CustomActivity? DeleteCustomActivity { get; init; }
 
     /// <summary>
-    /// Execute an integration block with the provided field values
-    /// </summary>
-    [JsonPropertyName("execute_integration_block")]
-    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
-
-    /// <summary>
-    /// Create a new table view
-    /// </summary>
-    [JsonPropertyName("create_view_table")]
-    public BoardView? CreateViewTable { get; init; }
-
-    /// <summary>
-    /// Create a view
-    /// </summary>
-    [JsonPropertyName("create_view")]
-    public BoardView? CreateView { get; init; }
-
-    /// <summary>
-    /// Update an existing board table view
-    /// </summary>
-    [JsonPropertyName("update_view_table")]
-    public BoardView? UpdateViewTable { get; init; }
-
-    /// <summary>
-    /// Update an existing view
-    /// </summary>
-    [JsonPropertyName("update_view")]
-    public BoardView? UpdateView { get; init; }
-
-    /// <summary>
-    /// Delete an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("delete_view")]
-    public BoardView? DeleteView { get; init; }
-
-    /// <summary>
-    /// Change the privacy kind (public / private / shareable) of a board
-    /// </summary>
-    [JsonPropertyName("change_board_kind")]
-    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
-
-    /// <summary>
-    /// Duplicate an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("duplicate_view")]
-    public BoardView? DuplicateView { get; init; }
-
-    /// <summary>
-    /// Restore a deleted board subset/view
-    /// </summary>
-    [JsonPropertyName("restore_view")]
-    public BoardView? RestoreView { get; init; }
-
-    /// <summary>
     /// Configures a column to categorize items based on content analysis.
     /// </summary>
     [JsonPropertyName("configure_categorize_ai_column")]
@@ -345,76 +339,46 @@ public sealed partial class Mutation
     public EnrollToSequenceResult? EnrollItemsToSequence { get; init; }
 
     /// <summary>
-    /// Adds markdown content to an existing document by converting it into document blocks. Use this to append content to the end of a document or insert content after a specific block. The markdown will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the IDs of the newly created blocks on success.
+    /// Creates a new app with the specified configuration.
     /// </summary>
-    [JsonPropertyName("add_content_to_doc_from_markdown")]
-    public DocBlocksFromMarkdownResult? AddContentToDocFromMarkdown { get; init; }
+    [JsonPropertyName("create_app")]
+    public CreateAppResponse? CreateApp { get; init; }
 
     /// <summary>
-    /// Creates a new article in the specified workspace. Optionally accepts a name and folder ID. Returns the created article metadata.
+    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated.
     /// </summary>
-    [JsonPropertyName("create_article")]
-    public ArticleMetadata? CreateArticle { get; init; }
+    [JsonPropertyName("update_app")]
+    public AppType? UpdateApp { get; init; }
 
     /// <summary>
-    /// Creates multiple document blocks in a single operation for efficient content creation. Use this when adding substantial content like importing documents, creating structured content (articles, reports, guides), or building complex document sections. Supports all block types including text paragraphs, headers, bullet/numbered lists, images, tables, code blocks, and more. Much faster than creating blocks individually. Perfect for content migration, template creation, or generating documents from external data. Maximum 25 blocks per request.
+    /// Update an app feature.
     /// </summary>
-    [JsonPropertyName("create_doc_blocks")]
-    public List<DocumentBlockV2>? CreateDocBlocks { get; init; }
+    [JsonPropertyName("update_app_feature")]
+    public AppFeatureType? UpdateAppFeature { get; init; }
 
     /// <summary>
-    /// Deletes an article with the specified object ID
+    /// Create a new app feature.
     /// </summary>
-    [JsonPropertyName("delete_article")]
-    public ArticleMetadata? DeleteArticle { get; init; }
+    [JsonPropertyName("create_app_feature")]
+    public AppFeatureType? CreateAppFeature { get; init; }
 
     /// <summary>
-    /// Permanently deletes a document and all its content from the system. This action cannot be undone. The document will be removed from all user views and workspaces. Use with caution - ensure the document is no longer needed before deletion. Returns success status and the deleted document ID.
+    /// Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
     /// </summary>
-    [JsonPropertyName("delete_doc")]
-    public string? DeleteDoc { get; init; }
+    [JsonPropertyName("update_app_lifecycle_subscription")]
+    public List<LifecycleSubscriptionKind>? UpdateAppLifecycleSubscription { get; init; }
 
     /// <summary>
-    /// Deletes multiple document blocks in a single operation. Maximum 100 blocks per request.
+    /// Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
     /// </summary>
-    [JsonPropertyName("delete_doc_blocks")]
-    public List<DeletedDocBlock>? DeleteDocBlocks { get; init; }
+    [JsonPropertyName("delete_app_lifecycle_subscription")]
+    public bool? DeleteAppLifecycleSubscription { get; init; }
 
     /// <summary>
-    /// Creates an exact copy of an existing document, including all content, structure, and formatting. Use this to create templates, backup documents before major changes, or create variations of existing documents. The duplicated document will have a new unique ID and can be modified independently. Returns the new document's ID on success.
+    /// Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
     /// </summary>
-    [JsonPropertyName("duplicate_doc")]
-    public string? DuplicateDoc { get; init; }
-
-    /// <summary>
-    /// Imports HTML content as a new document by converting it into document blocks. The HTML will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the ID of the newly created document on success.
-    /// </summary>
-    [JsonPropertyName("import_doc_from_html")]
-    public ImportDocFromHtmlResult? ImportDocFromHtml { get; init; }
-
-    /// <summary>
-    /// Publishes an article with the specified object ID. Allows setting privacy level, target folder, and managing subscribers (users and teams). Returns the updated article metadata.
-    /// </summary>
-    [JsonPropertyName("publish_article")]
-    public ArticleMetadata? PublishArticle { get; init; }
-
-    /// <summary>
-    /// Updates the content of a specific article block. The block must belong to a draft article that the user has permission to edit. Cannot update blocks of published articles.
-    /// </summary>
-    [JsonPropertyName("update_article_block")]
-    public ArticleBlock? UpdateArticleBlock { get; init; }
-
-    /// <summary>
-    /// Update a document's name/title. Changes are applied immediately and visible to all users with access to the document.
-    /// </summary>
-    [JsonPropertyName("update_doc_name")]
-    public string? UpdateDocName { get; init; }
-
-    /// <summary>
-    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks on success. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
-    /// </summary>
-    [JsonPropertyName("set_item_description_content")]
-    public DocBlocksFromMarkdownResult? SetItemDescriptionContent { get; init; }
+    [JsonPropertyName("promote_app")]
+    public DeveloperAppVersion? PromoteApp { get; init; }
 
     /// <summary>
     /// Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id.
@@ -637,324 +601,6 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("create_board_export")]
     public ExportResult? CreateBoardExport { get; init; }
-
-    /// <summary>
-    /// Creates a new app with the specified configuration.
-    /// </summary>
-    [JsonPropertyName("create_app")]
-    public CreateAppResponse? CreateApp { get; init; }
-
-    /// <summary>
-    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated.
-    /// </summary>
-    [JsonPropertyName("update_app")]
-    public AppType? UpdateApp { get; init; }
-
-    /// <summary>
-    /// Update an app feature.
-    /// </summary>
-    [JsonPropertyName("update_app_feature")]
-    public AppFeatureType? UpdateAppFeature { get; init; }
-
-    /// <summary>
-    /// Create a new app feature.
-    /// </summary>
-    [JsonPropertyName("create_app_feature")]
-    public AppFeatureType? CreateAppFeature { get; init; }
-
-    /// <summary>
-    /// Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
-    /// </summary>
-    [JsonPropertyName("update_app_lifecycle_subscription")]
-    public List<LifecycleSubscriptionKind>? UpdateAppLifecycleSubscription { get; init; }
-
-    /// <summary>
-    /// Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
-    /// </summary>
-    [JsonPropertyName("delete_app_lifecycle_subscription")]
-    public bool? DeleteAppLifecycleSubscription { get; init; }
-
-    /// <summary>
-    /// Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
-    /// </summary>
-    [JsonPropertyName("promote_app")]
-    public DeveloperAppVersion? PromoteApp { get; init; }
-
-    /// <summary>
-    /// Run a prompt against an AI model and return the completion response. For more advanced capabilities, use Models REST API.
-    /// </summary>
-    [JsonPropertyName("run_prompt")]
-    public RunPromptResult? RunPrompt { get; init; }
-
-    /// <summary>
-    /// Update form properties including title, description, or question order.
-    /// </summary>
-    [JsonPropertyName("update_form")]
-    public ResponseForm? UpdateForm { get; init; }
-
-    /// <summary>
-    /// Update form configuration including features, appearance, and accessibility options.
-    /// </summary>
-    [JsonPropertyName("update_form_settings")]
-    public ResponseForm? UpdateFormSettings { get; init; }
-
-    /// <summary>
-    /// Create a new question within a form. Returns the created question with auto-generated ID.
-    /// </summary>
-    [JsonPropertyName("create_form_question")]
-    public FormQuestion? CreateFormQuestion { get; init; }
-
-    /// <summary>
-    /// Update an existing question properties including title, type, or settings. Requires question ID.
-    /// </summary>
-    [JsonPropertyName("update_form_question")]
-    public FormQuestion? UpdateFormQuestion { get; init; }
-
-    /// <summary>
-    /// Permanently remove a question from a form. This action cannot be undone.
-    /// </summary>
-    [JsonPropertyName("delete_question")]
-    public bool? DeleteQuestion { get; init; }
-
-    /// <summary>
-    /// Activate a form to make it visible to users and accept new submissions.
-    /// </summary>
-    [JsonPropertyName("activate_form")]
-    public bool? ActivateForm { get; init; }
-
-    /// <summary>
-    /// Deactivate a form to hide it from users and stop accepting submissions. Form data is preserved.
-    /// </summary>
-    [JsonPropertyName("deactivate_form")]
-    public bool? DeactivateForm { get; init; }
-
-    /// <summary>
-    /// Shorten a URL for a form and store it in the form settings. Returns the shortened link object.
-    /// </summary>
-    [JsonPropertyName("shorten_form_url")]
-    public FormShortenedLink? ShortenFormUrl { get; init; }
-
-    /// <summary>
-    /// Create a new tag for a form. Tags are used to categorize and track responses. (e.g. UTM tags)
-    /// </summary>
-    [JsonPropertyName("create_form_tag")]
-    public FormTag? CreateFormTag { get; init; }
-
-    /// <summary>
-    /// Delete a tag from a form
-    /// </summary>
-    [JsonPropertyName("delete_form_tag")]
-    public bool? DeleteFormTag { get; init; }
-
-    /// <summary>
-    /// Create a new form with specified configuration. Returns the created form with its unique token.
-    /// </summary>
-    [JsonPropertyName("create_form")]
-    public DehydratedFormResponse? CreateForm { get; init; }
-
-    /// <summary>
-    /// Set a password on a form to restrict access. This will enable password protection for the form.
-    /// </summary>
-    [JsonPropertyName("set_form_password")]
-    public ResponseForm? SetFormPassword { get; init; }
-
-    /// <summary>
-    /// Asynchronously delete items on a board
-    /// </summary>
-    [JsonPropertyName("bulk_delete_items")]
-    public BulkDeleteInit? BulkDeleteItems { get; init; }
-
-    /// <summary>
-    /// Asynchronously archive items on a board
-    /// </summary>
-    [JsonPropertyName("bulk_archive_items")]
-    public BulkDeleteInit? BulkArchiveItems { get; init; }
-
-    /// <summary>
-    /// Initialize a backfill job for a board and group. Designed for data migrations with no side effects and a 20k row limit. Returns job ID and upload URL to begin the process.
-    /// </summary>
-    [JsonPropertyName("backfill_items")]
-    public UploadJobInit? BackfillItems { get; init; }
-
-    /// <summary>
-    /// Initialize an ingest job for a board and group. Designed for ongoing integrations with full side effects and a 10k row limit. Returns job ID and upload URL to begin the process.
-    /// </summary>
-    [JsonPropertyName("ingest_items")]
-    public UploadJobInit? IngestItems { get; init; }
-
-    /// <summary>
-    /// Undo a previously completed action, or cancel one still in flight
-    /// </summary>
-    [JsonPropertyName("undo_action")]
-    public UndoResult? UndoAction { get; init; }
-
-    /// <summary>
-    /// Assigns members to a department.
-    /// </summary>
-    [JsonPropertyName("assign_department_members")]
-    public AssignDepartmentMembersResult? AssignDepartmentMembers { get; init; }
-
-    /// <summary>
-    /// Clear users department
-    /// </summary>
-    [JsonPropertyName("clear_users_department")]
-    public ClearUsersDepartmentResult? ClearUsersDepartment { get; init; }
-
-    /// <summary>
-    /// Assigns an owner to a department.
-    /// </summary>
-    [JsonPropertyName("assign_department_owner")]
-    public AssignDepartmentOwnerResult? AssignDepartmentOwner { get; init; }
-
-    /// <summary>
-    /// Unassigns owners from a department.
-    /// </summary>
-    [JsonPropertyName("unassign_department_owners")]
-    public UnassignDepartmentOwnerResult? UnassignDepartmentOwners { get; init; }
-
-    /// <summary>
-    /// Creates a new department.
-    /// </summary>
-    [JsonPropertyName("create_department")]
-    public Department? CreateDepartment { get; init; }
-
-    /// <summary>
-    /// Updates a department.
-    /// </summary>
-    [JsonPropertyName("update_department")]
-    public Department? UpdateDepartment { get; init; }
-
-    /// <summary>
-    /// Deletes a department.
-    /// </summary>
-    [JsonPropertyName("delete_department")]
-    public Department? DeleteDepartment { get; init; }
-
-    /// <summary>
-    /// Create a new widget.
-    /// </summary>
-    [JsonPropertyName("create_widget")]
-    public Widget? CreateWidget { get; init; }
-
-    /// <summary>
-    /// Delete an existing widget.
-    /// </summary>
-    [JsonPropertyName("delete_widget")]
-    public bool? DeleteWidget { get; init; }
-
-    /// <summary>
-    /// Create a new dashboard.
-    /// </summary>
-    [JsonPropertyName("create_dashboard")]
-    public Dashboard? CreateDashboard { get; init; }
-
-    /// <summary>
-    /// Update an existing dashboard.
-    /// </summary>
-    [JsonPropertyName("update_dashboard")]
-    public Dashboard? UpdateDashboard { get; init; }
-
-    /// <summary>
-    /// Delete an existing dashboard.
-    /// </summary>
-    [JsonPropertyName("delete_dashboard")]
-    public bool? DeleteDashboard { get; init; }
-
-    /// <summary>
-    /// Creates a new team.
-    /// </summary>
-    [JsonPropertyName("create_team")]
-    public Team? CreateTeam { get; init; }
-
-    /// <summary>
-    /// Activates the specified users.
-    /// </summary>
-    [JsonPropertyName("activate_users")]
-    public ActivateUsersResult? ActivateUsers { get; init; }
-
-    /// <summary>
-    /// Deactivates the specified users.
-    /// </summary>
-    [JsonPropertyName("deactivate_users")]
-    public DeactivateUsersResult? DeactivateUsers { get; init; }
-
-    /// <summary>
-    /// Deletes the specified team.
-    /// </summary>
-    [JsonPropertyName("delete_team")]
-    public Team? DeleteTeam { get; init; }
-
-    /// <summary>
-    /// Updates the role of the specified users.
-    /// </summary>
-    [JsonPropertyName("update_users_role")]
-    public UpdateUsersRoleResult? UpdateUsersRole { get; init; }
-
-    /// <summary>
-    /// Assigns the specified users as owners of the specified team.
-    /// </summary>
-    [JsonPropertyName("assign_team_owners")]
-    public AssignTeamOwnersResult? AssignTeamOwners { get; init; }
-
-    /// <summary>
-    /// Removes the specified users as owners of the specified team.
-    /// </summary>
-    [JsonPropertyName("remove_team_owners")]
-    public RemoveTeamOwnersResult? RemoveTeamOwners { get; init; }
-
-    /// <summary>
-    /// Updates the email domain for the specified users.
-    /// </summary>
-    [JsonPropertyName("update_email_domain")]
-    public UpdateEmailDomainResult? UpdateEmailDomain { get; init; }
-
-    /// <summary>
-    /// Updates attributes for users.
-    /// </summary>
-    [JsonPropertyName("update_multiple_users")]
-    public UpdateUserAttributesResult? UpdateMultipleUsers { get; init; }
-
-    /// <summary>
-    /// Invite users to the account.
-    /// </summary>
-    [JsonPropertyName("invite_users")]
-    public InviteUsersResult? InviteUsers { get; init; }
-
-    /// <summary>
-    /// Revokes all API tokens for a service user.
-    /// </summary>
-    [JsonPropertyName("revoke_service_user_tokens")]
-    public bool? RevokeServiceUserTokens { get; init; }
-
-    /// <summary>
-    /// Revokes all existing tokens and generates a new API token for a service user.
-    /// </summary>
-    [JsonPropertyName("regenerate_service_user_token")]
-    public string? RegenerateServiceUserToken { get; init; }
-
-    /// <summary>
-    /// Creates a new service user.
-    /// </summary>
-    [JsonPropertyName("create_service_user")]
-    public CreateServiceUserResult? CreateServiceUser { get; init; }
-
-    /// <summary>
-    /// Report a bug, a missing capability, a documentation problem or general feedback about the monday API. Do NOT include any personally identifiable information (PII) such as names, email addresses, phone numbers, or any other personal data.
-    /// </summary>
-    [JsonPropertyName("submit_api_feedback")]
-    public SubmitApiFeedbackResult? SubmitApiFeedback { get; init; }
-
-    /// <summary>
-    /// Update the dependency column for a specific pulse
-    /// </summary>
-    [JsonPropertyName("update_dependency_column")]
-    public string UpdateDependencyColumn { get; init; } = null!;
-
-    /// <summary>
-    /// Batch update the dependency column values in a board. Limited to 50 items per batch.
-    /// </summary>
-    [JsonPropertyName("batch_update_dependency_column")]
-    public string BatchUpdateDependencyColumn { get; init; } = null!;
 
     /// <summary>
     /// Add a file to a column value.
@@ -1340,5 +986,359 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("use_template")]
     public Template? UseTemplate { get; init; }
+
+    /// <summary>
+    /// Run a prompt against an AI model and return the completion response. For more advanced capabilities, use Models REST API.
+    /// </summary>
+    [JsonPropertyName("run_prompt")]
+    public RunPromptResult? RunPrompt { get; init; }
+
+    /// <summary>
+    /// Execute an integration block with the provided field values
+    /// </summary>
+    [JsonPropertyName("execute_integration_block")]
+    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
+
+    /// <summary>
+    /// Update form properties including title, description, or question order.
+    /// </summary>
+    [JsonPropertyName("update_form")]
+    public ResponseForm? UpdateForm { get; init; }
+
+    /// <summary>
+    /// Update form configuration including features, appearance, and accessibility options.
+    /// </summary>
+    [JsonPropertyName("update_form_settings")]
+    public ResponseForm? UpdateFormSettings { get; init; }
+
+    /// <summary>
+    /// Create a new question within a form. Returns the created question with auto-generated ID.
+    /// </summary>
+    [JsonPropertyName("create_form_question")]
+    public FormQuestion? CreateFormQuestion { get; init; }
+
+    /// <summary>
+    /// Update an existing question properties including title, type, or settings. Requires question ID.
+    /// </summary>
+    [JsonPropertyName("update_form_question")]
+    public FormQuestion? UpdateFormQuestion { get; init; }
+
+    /// <summary>
+    /// Permanently remove a question from a form. This action cannot be undone.
+    /// </summary>
+    [JsonPropertyName("delete_question")]
+    public bool? DeleteQuestion { get; init; }
+
+    /// <summary>
+    /// Activate a form to make it visible to users and accept new submissions.
+    /// </summary>
+    [JsonPropertyName("activate_form")]
+    public bool? ActivateForm { get; init; }
+
+    /// <summary>
+    /// Deactivate a form to hide it from users and stop accepting submissions. Form data is preserved.
+    /// </summary>
+    [JsonPropertyName("deactivate_form")]
+    public bool? DeactivateForm { get; init; }
+
+    /// <summary>
+    /// Shorten a URL for a form and store it in the form settings. Returns the shortened link object.
+    /// </summary>
+    [JsonPropertyName("shorten_form_url")]
+    public FormShortenedLink? ShortenFormUrl { get; init; }
+
+    /// <summary>
+    /// Create a new tag for a form. Tags are used to categorize and track responses. (e.g. UTM tags)
+    /// </summary>
+    [JsonPropertyName("create_form_tag")]
+    public FormTag? CreateFormTag { get; init; }
+
+    /// <summary>
+    /// Delete a tag from a form
+    /// </summary>
+    [JsonPropertyName("delete_form_tag")]
+    public bool? DeleteFormTag { get; init; }
+
+    /// <summary>
+    /// Create a new form with specified configuration. Returns the created form with its unique token.
+    /// </summary>
+    [JsonPropertyName("create_form")]
+    public DehydratedFormResponse? CreateForm { get; init; }
+
+    /// <summary>
+    /// Set a password on a form to restrict access. This will enable password protection for the form.
+    /// </summary>
+    [JsonPropertyName("set_form_password")]
+    public ResponseForm? SetFormPassword { get; init; }
+
+    /// <summary>
+    /// Adds markdown content to an existing document by converting it into document blocks. Use this to append content to the end of a document or insert content after a specific block. The markdown will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the IDs of the newly created blocks on success.
+    /// </summary>
+    [JsonPropertyName("add_content_to_doc_from_markdown")]
+    public DocBlocksFromMarkdownResult? AddContentToDocFromMarkdown { get; init; }
+
+    /// <summary>
+    /// Creates a new article in the specified workspace. Optionally accepts a name and folder ID. Returns the created article metadata.
+    /// </summary>
+    [JsonPropertyName("create_article")]
+    public ArticleMetadata? CreateArticle { get; init; }
+
+    /// <summary>
+    /// Creates multiple document blocks in a single operation for efficient content creation. Use this when adding substantial content like importing documents, creating structured content (articles, reports, guides), or building complex document sections. Supports all block types including text paragraphs, headers, bullet/numbered lists, images, tables, code blocks, and more. Much faster than creating blocks individually. Perfect for content migration, template creation, or generating documents from external data. Maximum 25 blocks per request.
+    /// </summary>
+    [JsonPropertyName("create_doc_blocks")]
+    public List<DocumentBlockV2>? CreateDocBlocks { get; init; }
+
+    /// <summary>
+    /// Deletes an article with the specified object ID
+    /// </summary>
+    [JsonPropertyName("delete_article")]
+    public ArticleMetadata? DeleteArticle { get; init; }
+
+    /// <summary>
+    /// Permanently deletes a document and all its content from the system. This action cannot be undone. The document will be removed from all user views and workspaces. Use with caution - ensure the document is no longer needed before deletion. Returns success status and the deleted document ID.
+    /// </summary>
+    [JsonPropertyName("delete_doc")]
+    public string? DeleteDoc { get; init; }
+
+    /// <summary>
+    /// Deletes multiple document blocks in a single operation. Maximum 100 blocks per request.
+    /// </summary>
+    [JsonPropertyName("delete_doc_blocks")]
+    public List<DeletedDocBlock>? DeleteDocBlocks { get; init; }
+
+    /// <summary>
+    /// Creates an exact copy of an existing document, including all content, structure, and formatting. Use this to create templates, backup documents before major changes, or create variations of existing documents. The duplicated document will have a new unique ID and can be modified independently. Returns the new document's ID on success.
+    /// </summary>
+    [JsonPropertyName("duplicate_doc")]
+    public string? DuplicateDoc { get; init; }
+
+    /// <summary>
+    /// Imports HTML content as a new document by converting it into document blocks. The HTML will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the ID of the newly created document on success.
+    /// </summary>
+    [JsonPropertyName("import_doc_from_html")]
+    public ImportDocFromHtmlResult? ImportDocFromHtml { get; init; }
+
+    /// <summary>
+    /// Publishes an article with the specified object ID. Allows setting privacy level, target folder, and managing subscribers (users and teams). Returns the updated article metadata.
+    /// </summary>
+    [JsonPropertyName("publish_article")]
+    public ArticleMetadata? PublishArticle { get; init; }
+
+    /// <summary>
+    /// Updates the content of a specific article block. The block must belong to a draft article that the user has permission to edit. Cannot update blocks of published articles.
+    /// </summary>
+    [JsonPropertyName("update_article_block")]
+    public ArticleBlock? UpdateArticleBlock { get; init; }
+
+    /// <summary>
+    /// Update a document's name/title. Changes are applied immediately and visible to all users with access to the document.
+    /// </summary>
+    [JsonPropertyName("update_doc_name")]
+    public string? UpdateDocName { get; init; }
+
+    /// <summary>
+    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks on success. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
+    /// </summary>
+    [JsonPropertyName("set_item_description_content")]
+    public DocBlocksFromMarkdownResult? SetItemDescriptionContent { get; init; }
+
+    /// <summary>
+    /// Asynchronously delete items on a board
+    /// </summary>
+    [JsonPropertyName("bulk_delete_items")]
+    public BulkDeleteInit? BulkDeleteItems { get; init; }
+
+    /// <summary>
+    /// Asynchronously archive items on a board
+    /// </summary>
+    [JsonPropertyName("bulk_archive_items")]
+    public BulkDeleteInit? BulkArchiveItems { get; init; }
+
+    /// <summary>
+    /// Initialize a backfill job for a board and group. Designed for data migrations with no side effects and a 20k row limit. Returns job ID and upload URL to begin the process.
+    /// </summary>
+    [JsonPropertyName("backfill_items")]
+    public UploadJobInit? BackfillItems { get; init; }
+
+    /// <summary>
+    /// Initialize an ingest job for a board and group. Designed for ongoing integrations with full side effects and a 10k row limit. Returns job ID and upload URL to begin the process.
+    /// </summary>
+    [JsonPropertyName("ingest_items")]
+    public UploadJobInit? IngestItems { get; init; }
+
+    /// <summary>
+    /// Undo a previously completed action, or cancel one still in flight
+    /// </summary>
+    [JsonPropertyName("undo_action")]
+    public UndoResult? UndoAction { get; init; }
+
+    /// <summary>
+    /// Assigns members to a department.
+    /// </summary>
+    [JsonPropertyName("assign_department_members")]
+    public AssignDepartmentMembersResult? AssignDepartmentMembers { get; init; }
+
+    /// <summary>
+    /// Clear users department
+    /// </summary>
+    [JsonPropertyName("clear_users_department")]
+    public ClearUsersDepartmentResult? ClearUsersDepartment { get; init; }
+
+    /// <summary>
+    /// Assigns an owner to a department.
+    /// </summary>
+    [JsonPropertyName("assign_department_owner")]
+    public AssignDepartmentOwnerResult? AssignDepartmentOwner { get; init; }
+
+    /// <summary>
+    /// Unassigns owners from a department.
+    /// </summary>
+    [JsonPropertyName("unassign_department_owners")]
+    public UnassignDepartmentOwnerResult? UnassignDepartmentOwners { get; init; }
+
+    /// <summary>
+    /// Creates a new department.
+    /// </summary>
+    [JsonPropertyName("create_department")]
+    public Department? CreateDepartment { get; init; }
+
+    /// <summary>
+    /// Updates a department.
+    /// </summary>
+    [JsonPropertyName("update_department")]
+    public Department? UpdateDepartment { get; init; }
+
+    /// <summary>
+    /// Deletes a department.
+    /// </summary>
+    [JsonPropertyName("delete_department")]
+    public Department? DeleteDepartment { get; init; }
+
+    /// <summary>
+    /// Create a new widget.
+    /// </summary>
+    [JsonPropertyName("create_widget")]
+    public Widget? CreateWidget { get; init; }
+
+    /// <summary>
+    /// Delete an existing widget.
+    /// </summary>
+    [JsonPropertyName("delete_widget")]
+    public bool? DeleteWidget { get; init; }
+
+    /// <summary>
+    /// Create a new dashboard.
+    /// </summary>
+    [JsonPropertyName("create_dashboard")]
+    public Dashboard? CreateDashboard { get; init; }
+
+    /// <summary>
+    /// Update an existing dashboard.
+    /// </summary>
+    [JsonPropertyName("update_dashboard")]
+    public Dashboard? UpdateDashboard { get; init; }
+
+    /// <summary>
+    /// Delete an existing dashboard.
+    /// </summary>
+    [JsonPropertyName("delete_dashboard")]
+    public bool? DeleteDashboard { get; init; }
+
+    /// <summary>
+    /// Creates a new team.
+    /// </summary>
+    [JsonPropertyName("create_team")]
+    public Team? CreateTeam { get; init; }
+
+    /// <summary>
+    /// Activates the specified users.
+    /// </summary>
+    [JsonPropertyName("activate_users")]
+    public ActivateUsersResult? ActivateUsers { get; init; }
+
+    /// <summary>
+    /// Deactivates the specified users.
+    /// </summary>
+    [JsonPropertyName("deactivate_users")]
+    public DeactivateUsersResult? DeactivateUsers { get; init; }
+
+    /// <summary>
+    /// Deletes the specified team.
+    /// </summary>
+    [JsonPropertyName("delete_team")]
+    public Team? DeleteTeam { get; init; }
+
+    /// <summary>
+    /// Updates the role of the specified users.
+    /// </summary>
+    [JsonPropertyName("update_users_role")]
+    public UpdateUsersRoleResult? UpdateUsersRole { get; init; }
+
+    /// <summary>
+    /// Assigns the specified users as owners of the specified team.
+    /// </summary>
+    [JsonPropertyName("assign_team_owners")]
+    public AssignTeamOwnersResult? AssignTeamOwners { get; init; }
+
+    /// <summary>
+    /// Removes the specified users as owners of the specified team.
+    /// </summary>
+    [JsonPropertyName("remove_team_owners")]
+    public RemoveTeamOwnersResult? RemoveTeamOwners { get; init; }
+
+    /// <summary>
+    /// Updates the email domain for the specified users.
+    /// </summary>
+    [JsonPropertyName("update_email_domain")]
+    public UpdateEmailDomainResult? UpdateEmailDomain { get; init; }
+
+    /// <summary>
+    /// Updates attributes for users.
+    /// </summary>
+    [JsonPropertyName("update_multiple_users")]
+    public UpdateUserAttributesResult? UpdateMultipleUsers { get; init; }
+
+    /// <summary>
+    /// Invite users to the account.
+    /// </summary>
+    [JsonPropertyName("invite_users")]
+    public InviteUsersResult? InviteUsers { get; init; }
+
+    /// <summary>
+    /// Revokes all API tokens for a service user.
+    /// </summary>
+    [JsonPropertyName("revoke_service_user_tokens")]
+    public bool? RevokeServiceUserTokens { get; init; }
+
+    /// <summary>
+    /// Revokes all existing tokens and generates a new API token for a service user.
+    /// </summary>
+    [JsonPropertyName("regenerate_service_user_token")]
+    public string? RegenerateServiceUserToken { get; init; }
+
+    /// <summary>
+    /// Creates a new service user.
+    /// </summary>
+    [JsonPropertyName("create_service_user")]
+    public CreateServiceUserResult? CreateServiceUser { get; init; }
+
+    /// <summary>
+    /// Report a bug, a missing capability, a documentation problem or general feedback about the monday API. Do NOT include any personally identifiable information (PII) such as names, email addresses, phone numbers, or any other personal data.
+    /// </summary>
+    [JsonPropertyName("submit_api_feedback")]
+    public SubmitApiFeedbackResult? SubmitApiFeedback { get; init; }
+
+    /// <summary>
+    /// Update the dependency column for a specific pulse
+    /// </summary>
+    [JsonPropertyName("update_dependency_column")]
+    public string UpdateDependencyColumn { get; init; } = null!;
+
+    /// <summary>
+    /// Batch update the dependency column values in a board. Limited to 50 items per batch.
+    /// </summary>
+    [JsonPropertyName("batch_update_dependency_column")]
+    public string BatchUpdateDependencyColumn { get; init; } = null!;
 
 }

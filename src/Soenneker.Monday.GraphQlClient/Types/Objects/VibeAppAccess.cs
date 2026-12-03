@@ -22,6 +22,12 @@ public sealed partial class VibeAppAccess
     public string? AppId { get; init; }
 
     /// <summary>
+    /// The user id of the app owner.
+    /// </summary>
+    [JsonPropertyName("owner_id")]
+    public string? OwnerId { get; init; }
+
+    /// <summary>
     /// The vibe app name.
     /// </summary>
     [JsonPropertyName("name")]
@@ -38,5 +44,11 @@ public sealed partial class VibeAppAccess
     /// </summary>
     [JsonPropertyName("state")]
     public VibeAppState? State { get; init; }
+
+    /// <summary>
+    /// How many external users are invited to or active on the app. Only set for INVITE_ONLY apps; null otherwise.
+    /// </summary>
+    [JsonPropertyName("external_users_count")]
+    public int? ExternalUsersCount { get; init; }
 
 }
