@@ -18,7 +18,7 @@ public enum DataHubExportScheduleOutcome
     MISSED,
 
     /// <summary>
-    /// The run was not made, e.g. Data Hub or scheduled exports were off.
+    /// The run was not made, e.g. Data Hub or scheduled exports were off, or the schedule runs more than twice a day and custom schedules were off.
     /// </summary>
     DROPPED
 

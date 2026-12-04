@@ -11,7 +11,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class DataHubExportSchedule
 {
     /// <summary>
-    /// The hours (0–23, in `timezone`) it runs at, once or twice a day.
+    /// The hours (0–23, in `timezone`) it runs at: one or two, or up to 12 on an account with has_custom_export_schedule.
     /// </summary>
     [JsonPropertyName("hours_of_day")]
     public List<int>? HoursOfDay { get; init; }

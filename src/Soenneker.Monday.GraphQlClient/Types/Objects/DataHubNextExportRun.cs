@@ -10,7 +10,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class DataHubNextExportRun
 {
     /// <summary>
-    /// When the next scheduled run starts. Null when none will run for the caller: no schedule, it is paused, it does not cover them, or scheduled exports are not available on the account.
+    /// When the next scheduled run starts. Null when none will run for the caller: no schedule, it is paused, it does not cover them, scheduled exports are not available on the account, or it runs more than twice a day and the account does not have has_custom_export_schedule.
     /// </summary>
     [JsonPropertyName("next_run_at")]
     public string? NextRunAt { get; init; }

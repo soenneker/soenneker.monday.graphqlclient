@@ -31,6 +31,18 @@ public sealed partial class GetSnapshotsQueryResults
     public string? ParentEntityId { get; init; }
 
     /// <summary>
+    /// The entity id of the requested entity this snapshot's entity was discovered under. The requested entity names itself. Null for a snapshot created before this was recorded.
+    /// </summary>
+    [JsonPropertyName("requested_entity_id")]
+    public string? RequestedEntityId { get; init; }
+
+    /// <summary>
+    /// An opaque cursor to pass as cursor to return the results after this one.
+    /// </summary>
+    [JsonPropertyName("cursor")]
+    public string Cursor { get; init; } = null!;
+
+    /// <summary>
     /// The unique identifier of the migration job.
     /// </summary>
     [JsonPropertyName("migrationJobId")]

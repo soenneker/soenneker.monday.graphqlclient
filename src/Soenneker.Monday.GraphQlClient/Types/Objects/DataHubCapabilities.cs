@@ -22,6 +22,12 @@ public sealed partial class DataHubCapabilities
     public bool? HasScheduledExports { get; init; }
 
     /// <summary>
+    /// Whether the account's export schedule may run more than twice a day.
+    /// </summary>
+    [JsonPropertyName("has_custom_export_schedule")]
+    public bool? HasCustomExportSchedule { get; init; }
+
+    /// <summary>
     /// Whether plain-language SQL generation is available on the caller's account.
     /// </summary>
     [JsonPropertyName("has_sql_generation")]
