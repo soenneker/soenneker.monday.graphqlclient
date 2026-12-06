@@ -47,6 +47,12 @@ public sealed partial class QueuedMessage
     public List<QueuedMessageFile> Files { get; init; } = [];
 
     /// <summary>
+    /// UI element references attached to the queued message
+    /// </summary>
+    [JsonPropertyName("component_references")]
+    public List<ChatMessageComponentReference> ComponentReferences { get; init; } = [];
+
+    /// <summary>
     /// Integration blocks picked in the UI, provisioned when the message is dispatched
     /// </summary>
     [JsonPropertyName("integration_blocks")]
