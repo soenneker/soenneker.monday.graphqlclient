@@ -168,7 +168,7 @@ public enum UserKindFilter
     ORGHUBAPIUSER,
 
     /// <summary>
-    /// A group representing admin, member, guest, view-only, agent member, service, and vibe users.
+    /// A group representing admin, member, guest, view-only, agent member, service, vibe, and vibe external users.
     /// </summary>
     BASIC
 

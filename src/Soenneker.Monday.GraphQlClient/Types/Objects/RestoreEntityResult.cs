@@ -15,4 +15,10 @@ public sealed partial class RestoreEntityResult
     [JsonPropertyName("accepted")]
     public bool? Accepted { get; init; }
 
+    /// <summary>
+    /// How many entities this request asked to restore: the entity, and with include_requested_children every entity whose requested_entity_id is this entity. One that is already waiting, restoring or restored is counted and left as it is.
+    /// </summary>
+    [JsonPropertyName("requested_count")]
+    public int? RequestedCount { get; init; }
+
 }

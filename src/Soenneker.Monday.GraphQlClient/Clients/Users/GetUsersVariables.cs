@@ -13,23 +13,23 @@ public sealed class GetUsersVariables
     [JsonPropertyName("ids")]
     public List<string>? Ids { get; init; }
 
-    [JsonPropertyName("name")]
-    public string? Name { get; init; }
-
-    [JsonPropertyName("emails")]
-    public List<string>? Emails { get; init; }
-
     [JsonPropertyName("user_kind")]
     public UserKindFilterInput? UserKind { get; init; }
-
-    [JsonPropertyName("sort")]
-    public List<UsersSortInput>? Sort { get; init; }
 
     [JsonPropertyName("visibility")]
     public string? Visibility { get; init; }
 
     [JsonPropertyName("status")]
     public List<UserStatus>? Status { get; init; }
+
+    [JsonPropertyName("name")]
+    public string? Name { get; init; }
+
+    [JsonPropertyName("emails")]
+    public List<string>? Emails { get; init; }
+
+    [JsonPropertyName("sort")]
+    public List<UsersSortInput>? Sort { get; init; }
 
     [JsonPropertyName("limit")]
     public int? Limit { get; init; }

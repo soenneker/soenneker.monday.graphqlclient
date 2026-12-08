@@ -144,6 +144,12 @@ public sealed partial class VibeApp
     public string? AppFeatureReferenceId { get; init; }
 
     /// <summary>
+    /// The monday platform app ID of this vibe app. Null until its platform app is created (at the start of its first turn).
+    /// </summary>
+    [JsonPropertyName("platform_app_id")]
+    public string? PlatformAppId { get; init; }
+
+    /// <summary>
     /// The variant of the vibe app (GraphQL wire key, e.g. VIBE_ITEM_VIEW)
     /// </summary>
     [JsonPropertyName("variant")]

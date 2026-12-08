@@ -12,6 +12,18 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class Query
 {
     /// <summary>
+    /// Get all user configs for the account.
+    /// </summary>
+    [JsonPropertyName("user_configs")]
+    public List<UserConfig>? UserConfigs { get; init; }
+
+    /// <summary>
+    /// Get users.
+    /// </summary>
+    [JsonPropertyName("users")]
+    public List<User>? Users { get; init; }
+
+    /// <summary>
     /// Retrieves the JSON schema definition for a specific create view type. 
     ///   Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
     ///   The schema defines what properties are available when creating views of a specific type.
@@ -69,21 +81,6 @@ public sealed partial class Query
 
     [JsonPropertyName("app_subscriptions")]
     public AppSubscriptions AppSubscriptions { get; init; } = null!;
-
-    [JsonPropertyName("notifications")]
-    public List<NotificationV2>? Notifications { get; init; }
-
-    /// <summary>
-    /// Retrieves the current user's notification settings across all available channels.
-    /// </summary>
-    [JsonPropertyName("notifications_settings")]
-    public List<NotificationSetting>? NotificationsSettings { get; init; }
-
-    /// <summary>
-    /// Get mute board notification settings for the current user
-    /// </summary>
-    [JsonPropertyName("mute_board_settings")]
-    public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
 
     /// <summary>
     /// Get validations configuration for a board
@@ -150,71 +147,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("job_status")]
     public AsyncJobStatus JobStatus { get; init; } = null!;
-
-    /// <summary>
-    /// Retrieve audit logs for your Monday account. You can
-    ///   filter logs by event types, user ID, IP address and start and end date.
-    ///   
-    ///   Here is an example audit log query:
-    ///   
-    ///   query {
-    ///   audit_logs(
-    ///   user_id: "1234567890"
-    ///   events: ["login", "logout"]
-    ///   ip_address: "123.123.123.123"
-    ///   start_time: "2021-01-01T00:00:00Z"
-    ///   end_time: "2021-01-01T23:59:59Z"
-    ///   limit: 100
-    ///   page: 1
-    ///   ) {
-    ///   logs {
-    ///   timestamp
-    ///   event
-    ///   ip_address
-    ///   user {
-    ///   id
-    ///   name
-    ///   email
-    ///   }
-    ///   activity_metadata
-    ///   }
-    ///   pagination {
-    ///   page
-    ///   page_size
-    ///   has_more_pages
-    ///   next_page_number
-    ///   }
-    ///   }
-    ///   }
-    ///   
-    ///   To get the list of all possible event types, you should use the audit_event_catalogue query like this:
-    ///   
-    ///   query {
-    ///   audit_event_catalogue {
-    ///   name
-    ///   description
-    ///   metadata_details
-    ///   }
-    ///   }
-    /// </summary>
-    [JsonPropertyName("audit_logs")]
-    public AuditLogPage? AuditLogs { get; init; }
-
-    /// <summary>
-    /// Lists all the audit event types that can be logged and information about them.
-    ///   
-    ///   Example query:
-    ///   
-    ///   query {
-    ///   audit_event_catalogue {
-    ///   name
-    ///   description
-    ///   metadata_details
-    ///   }
-    ///   }
-    /// </summary>
-    [JsonPropertyName("audit_event_catalogue")]
-    public List<AuditEventCatalogueEntry>? AuditEventCatalogue { get; init; }
 
     /// <summary>
     /// Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'.
@@ -481,6 +413,71 @@ public sealed partial class Query
     public CampaignsUsage? Usage { get; init; }
 
     /// <summary>
+    /// Retrieve audit logs for your Monday account. You can
+    ///   filter logs by event types, user ID, IP address and start and end date.
+    ///   
+    ///   Here is an example audit log query:
+    ///   
+    ///   query {
+    ///   audit_logs(
+    ///   user_id: "1234567890"
+    ///   events: ["login", "logout"]
+    ///   ip_address: "123.123.123.123"
+    ///   start_time: "2021-01-01T00:00:00Z"
+    ///   end_time: "2021-01-01T23:59:59Z"
+    ///   limit: 100
+    ///   page: 1
+    ///   ) {
+    ///   logs {
+    ///   timestamp
+    ///   event
+    ///   ip_address
+    ///   user {
+    ///   id
+    ///   name
+    ///   email
+    ///   }
+    ///   activity_metadata
+    ///   }
+    ///   pagination {
+    ///   page
+    ///   page_size
+    ///   has_more_pages
+    ///   next_page_number
+    ///   }
+    ///   }
+    ///   }
+    ///   
+    ///   To get the list of all possible event types, you should use the audit_event_catalogue query like this:
+    ///   
+    ///   query {
+    ///   audit_event_catalogue {
+    ///   name
+    ///   description
+    ///   metadata_details
+    ///   }
+    ///   }
+    /// </summary>
+    [JsonPropertyName("audit_logs")]
+    public AuditLogPage? AuditLogs { get; init; }
+
+    /// <summary>
+    /// Lists all the audit event types that can be logged and information about them.
+    ///   
+    ///   Example query:
+    ///   
+    ///   query {
+    ///   audit_event_catalogue {
+    ///   name
+    ///   description
+    ///   metadata_details
+    ///   }
+    ///   }
+    /// </summary>
+    [JsonPropertyName("audit_event_catalogue")]
+    public List<AuditEventCatalogueEntry>? AuditEventCatalogue { get; init; }
+
+    /// <summary>
     /// Fetch resources information from the resource directory
     /// </summary>
     [JsonPropertyName("get_directory_resources")]
@@ -515,6 +512,21 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("user_pto")]
     public List<UserPto>? UserPto { get; init; }
+
+    [JsonPropertyName("notifications")]
+    public List<NotificationV2>? Notifications { get; init; }
+
+    /// <summary>
+    /// Retrieves the current user's notification settings across all available channels.
+    /// </summary>
+    [JsonPropertyName("notifications_settings")]
+    public List<NotificationSetting>? NotificationsSettings { get; init; }
+
+    /// <summary>
+    /// Get mute board notification settings for the current user
+    /// </summary>
+    [JsonPropertyName("mute_board_settings")]
+    public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
 
     /// <summary>
     /// Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board.
@@ -629,18 +641,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("service_users")]
     public List<ServiceUser>? ServiceUsers { get; init; }
-
-    /// <summary>
-    /// Get all user configs for the account.
-    /// </summary>
-    [JsonPropertyName("user_configs")]
-    public List<UserConfig>? UserConfigs { get; init; }
-
-    /// <summary>
-    /// Get users.
-    /// </summary>
-    [JsonPropertyName("users")]
-    public List<User>? Users { get; init; }
 
     /// <summary>
     /// Platform API data.

@@ -255,18 +255,6 @@ public sealed partial class Mutation
     public GrantMarketplaceAppDiscountResult GrantMarketplaceAppDiscount { get; init; } = null!;
 
     /// <summary>
-    /// Updates a notification setting's enabled status.
-    /// </summary>
-    [JsonPropertyName("update_notification_setting")]
-    public List<NotificationSetting>? UpdateNotificationSetting { get; init; }
-
-    /// <summary>
-    /// Update mute notification settings for a board. Allows muting all notifications for all users, only for the current user, or setting mentions/assigns-only. Returns the updated mute state for the board. Requires appropriate permissions for muting all users.
-    /// </summary>
-    [JsonPropertyName("update_mute_board_settings")]
-    public List<BoardMuteSettings>? UpdateMuteBoardSettings { get; init; }
-
-    /// <summary>
     /// Add a required column to a board
     /// </summary>
     [JsonPropertyName("add_required_column")]
@@ -309,60 +297,6 @@ public sealed partial class Mutation
     public CustomActivity? DeleteCustomActivity { get; init; }
 
     /// <summary>
-    /// Configures a column to categorize items based on content analysis.
-    /// </summary>
-    [JsonPropertyName("configure_categorize_ai_column")]
-    public AiColumnResult? ConfigureCategorizeAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to generate concise summaries of input text.
-    /// </summary>
-    [JsonPropertyName("configure_summarize_ai_column")]
-    public AiColumnResult? ConfigureSummarizeAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to translate text to a target language.
-    /// </summary>
-    [JsonPropertyName("configure_translate_ai_column")]
-    public AiColumnResult? ConfigureTranslateAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to rewrite or improve text quality.
-    /// </summary>
-    [JsonPropertyName("configure_improve_text_ai_column")]
-    public AiColumnResult? ConfigureImproveTextAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to extract structured information from text.
-    /// </summary>
-    [JsonPropertyName("configure_extract_ai_column")]
-    public AiColumnResult? ConfigureExtractAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column with a custom AI prompt for complex or flexible operations.
-    /// </summary>
-    [JsonPropertyName("configure_open_block_ai_column")]
-    public AiColumnResult? ConfigureOpenBlockAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to generate new text content from a prompt.
-    /// </summary>
-    [JsonPropertyName("configure_write_me_ai_column")]
-    public AiColumnResult? ConfigureWriteMeAiColumn { get; init; }
-
-    /// <summary>
-    /// Configures a column to assign a person to items based on context.
-    /// </summary>
-    [JsonPropertyName("configure_person_assignment_ai_column")]
-    public AiColumnResult? ConfigurePersonAssignmentAiColumn { get; init; }
-
-    /// <summary>
-    /// Removes AI configuration from a column, deleting all associated automation recipes.
-    /// </summary>
-    [JsonPropertyName("remove_ai_from_column")]
-    public AiColumnRemoveResult? RemoveAiFromColumn { get; init; }
-
-    /// <summary>
     /// Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }.
     /// </summary>
     [JsonPropertyName("connect_project_to_portfolio")]
@@ -379,12 +313,6 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("enroll_items_to_sequence")]
     public EnrollToSequenceResult? EnrollItemsToSequence { get; init; }
-
-    /// <summary>
-    /// Execute an integration block with the provided field values
-    /// </summary>
-    [JsonPropertyName("execute_integration_block")]
-    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Creates a new app with the specified configuration.
@@ -481,6 +409,12 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("delete_object_relation")]
     public int? DeleteObjectRelation { get; init; }
+
+    /// <summary>
+    /// Execute an integration block with the provided field values
+    /// </summary>
+    [JsonPropertyName("execute_integration_block")]
+    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Add workspace object to favorites
@@ -1000,6 +934,18 @@ public sealed partial class Mutation
     public List<TimeOffEntryDeleteResult>? DeletePtoEntry { get; init; }
 
     /// <summary>
+    /// Updates a notification setting's enabled status.
+    /// </summary>
+    [JsonPropertyName("update_notification_setting")]
+    public List<NotificationSetting>? UpdateNotificationSetting { get; init; }
+
+    /// <summary>
+    /// Update mute notification settings for a board. Allows muting all notifications for all users, only for the current user, or setting mentions/assigns-only. Returns the updated mute state for the board. Requires appropriate permissions for muting all users.
+    /// </summary>
+    [JsonPropertyName("update_mute_board_settings")]
+    public List<BoardMuteSettings>? UpdateMuteBoardSettings { get; init; }
+
+    /// <summary>
     /// Update form properties including title, description, or question order.
     /// </summary>
     [JsonPropertyName("update_form")]
@@ -1322,6 +1268,60 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("create_service_user")]
     public CreateServiceUserResult? CreateServiceUser { get; init; }
+
+    /// <summary>
+    /// Configures a column to categorize items based on content analysis.
+    /// </summary>
+    [JsonPropertyName("configure_categorize_ai_column")]
+    public AiColumnResult? ConfigureCategorizeAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to generate concise summaries of input text.
+    /// </summary>
+    [JsonPropertyName("configure_summarize_ai_column")]
+    public AiColumnResult? ConfigureSummarizeAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to translate text to a target language.
+    /// </summary>
+    [JsonPropertyName("configure_translate_ai_column")]
+    public AiColumnResult? ConfigureTranslateAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to rewrite or improve text quality.
+    /// </summary>
+    [JsonPropertyName("configure_improve_text_ai_column")]
+    public AiColumnResult? ConfigureImproveTextAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to extract structured information from text.
+    /// </summary>
+    [JsonPropertyName("configure_extract_ai_column")]
+    public AiColumnResult? ConfigureExtractAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column with a custom AI prompt for complex or flexible operations.
+    /// </summary>
+    [JsonPropertyName("configure_open_block_ai_column")]
+    public AiColumnResult? ConfigureOpenBlockAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to generate new text content from a prompt.
+    /// </summary>
+    [JsonPropertyName("configure_write_me_ai_column")]
+    public AiColumnResult? ConfigureWriteMeAiColumn { get; init; }
+
+    /// <summary>
+    /// Configures a column to assign a person to items based on context.
+    /// </summary>
+    [JsonPropertyName("configure_person_assignment_ai_column")]
+    public AiColumnResult? ConfigurePersonAssignmentAiColumn { get; init; }
+
+    /// <summary>
+    /// Removes AI configuration from a column, deleting all associated automation recipes.
+    /// </summary>
+    [JsonPropertyName("remove_ai_from_column")]
+    public AiColumnRemoveResult? RemoveAiFromColumn { get; init; }
 
     /// <summary>
     /// Report a bug, a missing capability, a documentation problem or general feedback about the monday API. Do NOT include any personally identifiable information (PII) such as names, email addresses, phone numbers, or any other personal data.
