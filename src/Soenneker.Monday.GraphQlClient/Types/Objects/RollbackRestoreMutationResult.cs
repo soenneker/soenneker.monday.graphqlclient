@@ -16,9 +16,21 @@ public sealed partial class RollbackRestoreMutationResult
     public string RestoreId { get; init; } = null!;
 
     /// <summary>
-    /// The new status of the restore (rollback).
+    /// The status of the restore: rollback once rolled back, or its current status for a preview and for a committed rollback request, which a later readiness pass moves on.
     /// </summary>
     [JsonPropertyName("status")]
     public RestoreStatus Status { get; init; }
+
+    /// <summary>
+    /// What the rollback would take with it, for a package that publishes a package graph: the preview (commit: false), or the preview a rollback request was committed on. Null otherwise.
+    /// </summary>
+    [JsonPropertyName("plan")]
+    public RestoreRollbackPlan? Plan { get; init; }
+
+    /// <summary>
+    /// The rollback request committed for a package that publishes a package graph. Read its progress with the rollback_request query. Null for a preview and for a package rolled back synchronously.
+    /// </summary>
+    [JsonPropertyName("rollback_request_id")]
+    public string? RollbackRequestId { get; init; }
 
 }
