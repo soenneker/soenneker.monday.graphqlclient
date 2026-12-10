@@ -46,4 +46,10 @@ public sealed partial class RelevantPromptSuggestion
     [JsonPropertyName("board_names")]
     public List<string>? BoardNames { get; init; }
 
+    /// <summary>
+    /// Short-lived URL of an AI-generated preview image; null means render the style wireframe
+    /// </summary>
+    [JsonPropertyName("image_url")]
+    public string? ImageUrl { get; init; }
+
 }

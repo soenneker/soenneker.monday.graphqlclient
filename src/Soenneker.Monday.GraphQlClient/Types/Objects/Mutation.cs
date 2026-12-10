@@ -12,54 +12,6 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class Mutation
 {
     /// <summary>
-    /// Create a new table view
-    /// </summary>
-    [JsonPropertyName("create_view_table")]
-    public BoardView? CreateViewTable { get; init; }
-
-    /// <summary>
-    /// Create a view
-    /// </summary>
-    [JsonPropertyName("create_view")]
-    public BoardView? CreateView { get; init; }
-
-    /// <summary>
-    /// Update an existing board table view
-    /// </summary>
-    [JsonPropertyName("update_view_table")]
-    public BoardView? UpdateViewTable { get; init; }
-
-    /// <summary>
-    /// Update an existing view
-    /// </summary>
-    [JsonPropertyName("update_view")]
-    public BoardView? UpdateView { get; init; }
-
-    /// <summary>
-    /// Delete an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("delete_view")]
-    public BoardView? DeleteView { get; init; }
-
-    /// <summary>
-    /// Change the privacy kind (public / private / shareable) of a board
-    /// </summary>
-    [JsonPropertyName("change_board_kind")]
-    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
-
-    /// <summary>
-    /// Duplicate an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("duplicate_view")]
-    public BoardView? DuplicateView { get; init; }
-
-    /// <summary>
-    /// Restore a deleted board subset/view
-    /// </summary>
-    [JsonPropertyName("restore_view")]
-    public BoardView? RestoreView { get; init; }
-
-    /// <summary>
     /// Convert an existing monday.com board into a project with enhanced project management capabilities. This mutation transforms a regular board by applying project-specific features and configurations through column mappings that define how existing board columns should be interpreted in the project context. The conversion process is asynchronous and returns a process_id for tracking completion. Optionally accepts a callback URL for notification when the conversion completes. Use this when you have an existing board with data that needs to be upgraded to a full project with advanced project management features like Resource Planner integration.
     /// </summary>
     [JsonPropertyName("convert_board_to_project")]
@@ -295,6 +247,54 @@ public sealed partial class Mutation
 
     [JsonPropertyName("delete_custom_activity")]
     public CustomActivity? DeleteCustomActivity { get; init; }
+
+    /// <summary>
+    /// Create a new table view
+    /// </summary>
+    [JsonPropertyName("create_view_table")]
+    public BoardView? CreateViewTable { get; init; }
+
+    /// <summary>
+    /// Create a view
+    /// </summary>
+    [JsonPropertyName("create_view")]
+    public BoardView? CreateView { get; init; }
+
+    /// <summary>
+    /// Update an existing board table view
+    /// </summary>
+    [JsonPropertyName("update_view_table")]
+    public BoardView? UpdateViewTable { get; init; }
+
+    /// <summary>
+    /// Update an existing view
+    /// </summary>
+    [JsonPropertyName("update_view")]
+    public BoardView? UpdateView { get; init; }
+
+    /// <summary>
+    /// Delete an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("delete_view")]
+    public BoardView? DeleteView { get; init; }
+
+    /// <summary>
+    /// Change the privacy kind (public / private / shareable) of a board
+    /// </summary>
+    [JsonPropertyName("change_board_kind")]
+    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
+
+    /// <summary>
+    /// Duplicate an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("duplicate_view")]
+    public BoardView? DuplicateView { get; init; }
+
+    /// <summary>
+    /// Restore a deleted board subset/view
+    /// </summary>
+    [JsonPropertyName("restore_view")]
+    public BoardView? RestoreView { get; init; }
 
     /// <summary>
     /// Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }.

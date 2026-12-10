@@ -74,10 +74,6 @@ type Board {
   """
   id: ID!
   """
-  The board's views.
-  """
-  views(ids: [ID!], type: String): [BoardView]
-  """
   The board's updates with cursor-based pagination.
   """
   updates_page(limit: Int = 25, cursor: String): UpdatesPage
@@ -89,6 +85,10 @@ type Board {
   The board's visible columns.
   """
   columns(ids: [String], types: [ColumnType!], capabilities: [ColumnCapability]): [Column]
+  """
+  The board's views.
+  """
+  views(ids: [ID!], type: String): [BoardView]
   """
   The user's permission level for this board (view / edit).
   """
@@ -394,111 +394,9 @@ type UserActivityLogsPage {
 }
 
 """
-Result of creating an API user.
-"""
-type CreateApiUserResult {
-  """
-  The user ID of the created API user.
-  """
-  id: ID
-}
-
-"""
-Result of creating multiple users.
-"""
-type CreateMultipleUsersResult {
-  """
-  Successfully created users.
-  """
-  created_users: [User!]
-  """
-  Users that could not be created.
-  """
-  uncreated_users: [UncreatedUser!]
-}
-
-"""
-Input for creating a single user.
-"""
-input CreateUserInput {
-  """
-  The kind of user to create.
-  """
-  kind: UserKindValue!
-  """
-  The name for the user.
-  """
-  name: String!
-  """
-  The email for the user.
-  """
-  email: String!
-  """
-  The title for the user.
-  """
-  title: String
-  """
-  The user creation flow to use.
-  """
-  user_creation_flow: UserCreationFlow!
-  """
-  The invitation method for the user.
-  """
-  invitation_method: CreateUserInvitationMethod!
-  """
-  The activation status for the user.
-  """
-  status: UserStatus = ACTIVE
-  """
-  Whether the email is confirmed.
-  """
-  confirmed_email: Boolean = true
-  """
-  Photo URL for the user (HTTPS only).
-  """
-  photo_url: String
-}
-
-"""
-The invitation method allowed when creating a user via create_multiple_users.
-"""
-enum CreateUserInvitationMethod {
-  """
-  Created as an API user.
-  """
-  API_USER_CREATION
-  """
-  Created as an agent user.
-  """
-  AGENT_USER_CREATION
-  """
-  Created via system creation flow.
-  """
-  SYSTEM_CREATION
-}
-
-"""
 A date.
 """
 scalar Date
-
-"""
-A user whose profile picture could not be updated, with the requested URL and failure reason.
-"""
-type FailedUserProfilePicture {
-  """
-  The ID of the user that failed to update.
-  """
-  id: ID!
-  """
-  The profile picture URL that was requested.
-  """
-  photo_url: String
-  """
-  The reason the profile picture could not be updated.
-  """
-  reason: String
-}
 
 """
 A multipart file
@@ -506,61 +404,93 @@ A multipart file
 scalar File
 
 """
-The method by which a user was added to the account.
+An item (table row).
 """
-enum InvitationMethod {
+type Item {
   """
-  Invited by another user.
+  The item's unique identifier.
   """
-  USER
+  id: ID!
   """
-  Provisioned via SCIM.
+  The item's updates with cursor-based pagination.
   """
-  SCIM
+  updates_page(limit: Int = 25, cursor: String): UpdatesPage
   """
-  Added via single sign-on.
+  The item's updates.
   """
-  SSO
+  updates(limit: Int = 25, page: Int = 1, ids: [ID!]): [Update!]
   """
-  Added via authorized domain.
+  The item's assets/files.
   """
-  AUTH_DOMAIN
+  assets(assets_source: AssetsSource, column_ids: [String]): [Asset]
   """
-  First user who created the account.
+  The board that contains this item.
   """
-  FIRST_USER
+  board: Board
   """
-  Added via account consolidation.
+  The item's column values.
   """
-  CONSOLIDATION
+  column_values(capabilities: [ColumnCapability!], ids: [String!], types: [ColumnType!]): [ColumnValue!]!
   """
-  Created by internal flow.
+  The item's create date.
   """
-  INTERNAL_CREATION
+  created_at: Date
   """
-  Unknown invitation method.
+  The item's creator.
   """
-  UNKNOWN
+  creator: User
   """
-  Added via service portal authorized domain.
+  The unique identifier of the item creator.
   """
-  SERVICE_PORTAL_AUTH_DOMAIN
+  creator_id: String!
   """
-  Invited to monday service portal by another user.
+  The item's description
   """
-  SERVICE_PORTAL_USER_INVITATION
+  description: ItemDescription
   """
-  Created as an API user.
+  The item's email.
   """
-  API_USER_CREATION
+  email: String!
   """
-  Created as an agent user.
+  The group that contains this item.
   """
-  AGENT_USER_CREATION
+  group: Group
   """
-  Created via system creation flow.
+  The item's linked items
   """
-  SYSTEM_CREATION
+  linked_items(link_to_item_column_id: String!, linked_board_id: ID!): [Item!]!
+  """
+  The item's name.
+  """
+  name: String!
+  """
+  The parent item of a subitem.
+  """
+  parent_item: Item
+  """
+  The item's relative path
+  """
+  relative_link: String
+  """
+  The item's state (all / active / archived / deleted).
+  """
+  state: State
+  """
+  The item's subitems.
+  """
+  subitems: [Item]
+  """
+  The pulses's subscribers.
+  """
+  subscribers: [User]!
+  """
+  The item's last update date.
+  """
+  updated_at: Date
+  """
+  The item's link
+  """
+  url: String!
 }
 
 """
@@ -569,41 +499,117 @@ A JSON formatted string.
 scalar JSON
 
 """
+The results of the search for benchmark.
+"""
+type SearchBenchmarkResults {
+  data: String
+}
+
+"""
+The board kinds available.
+"""
+enum BoardKind {
+  """
+  Private boards.
+  """
+  private
+  """
+  Public boards.
+  """
+  public
+  """
+  Shareable boards.
+  """
+  share
+}
+
+"""
+Enum representing different usage types for board operations
+"""
+enum BoardUsage {
+  """
+  Board can be converted to a project
+  """
+  CONVERT_TO_PROJECT
+  """
+  Board can be connected to a portfolio
+  """
+  CONNECT_TO_PORTFOLIO
+}
+
+input ColumnsMappingInput {
+  project_status: ID!
+  project_timeline: ID!
+  project_owner: ID!
+}
+
+input ConvertBoardToProjectInput {
+  board_id: ID!
+  column_mappings: ColumnsMappingInput!
+  callback_url: String
+}
+
+type ConvertBoardToProjectResult {
+  success: Boolean
+  message: String
+  projectId: ID
+  process_id: String
+}
+
+input CreateProjectInput {
+  """
+  The name of the project to create
+  """
+  name: String!
+  """
+  The project's privacy setting (public / private / share)
+  """
+  board_kind: BoardKind!
+  """
+  Optional template id to create the project from. Currently only supported for solution templates
+  """
+  template_id: ID
+  """
+  Optional list of companion features to enable (currently only "resource_planner")
+  """
+  companions: [String!]
+  """
+  Optional workspace ID to associate with the project
+  """
+  workspace_id: String
+  """
+  Optional folder ID to associate with the project
+  """
+  folder_id: String
+  """
+  Optional external callback URL where the project ID will be sent after async creation. The callback will receive a POST request with { is_success: boolean, process_id: string, project_id?: number }
+  """
+  callback_url: String
+}
+
+type CreateProjectResult {
+  """
+  Indicates if the project creation request was accepted
+  """
+  success: Boolean
+  """
+  Success message when project creation is initiated
+  """
+  message: String
+  """
+  Error message if project creation request failed
+  """
+  error: String
+  """
+  Unique process ID for tracking this creation request. This will be included in the callback when creation completes.
+  """
+  process_id: ID
+}
+
+"""
 Root mutation type for the Dependencies service
 """
 type Mutation {
-  """
-  Create a new table view
-  """
-  create_view_table(board_id: ID!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: TableViewSettingsInput): BoardView
-  """
-  Create a view
-  """
-  create_view(board_id: ID!, type: ViewKind!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: JSON): BoardView
-  """
-  Update an existing board table view
-  """
-  update_view_table(view_id: ID!, board_id: ID!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: TableViewSettingsInput): BoardView
-  """
-  Update an existing view
-  """
-  update_view(name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], view_id: ID!, board_id: ID!, type: ViewKind!, settings: JSON): BoardView
-  """
-  Delete an existing board subset/view
-  """
-  delete_view(view_id: ID!, board_id: ID!): BoardView
-  """
-  Change the privacy kind (public / private / shareable) of a board
-  """
-  change_board_kind(board_id: ID!, kind: BoardKindInput!): ChangeBoardKindResult
-  """
-  Duplicate an existing board subset/view
-  """
-  duplicate_view(view_id: ID!, board_id: ID!): BoardView
-  """
-  Restore a deleted board subset/view
-  """
-  restore_view(view_id: ID!, board_id: ID!): BoardView
   """
   Convert an existing monday.com board into a project with enhanced project management capabilities. This mutation transforms a regular board by applying project-specific features and configurations through column mappings that define how existing board columns should be interpreted in the project context. The conversion process is asynchronous and returns a process_id for tracking completion. Optionally accepts a callback URL for notification when the conversion completes. Use this when you have an existing board with data that needs to be upgraded to a full project with advanced project management features like Resource Planner integration.
   """
@@ -749,6 +755,38 @@ type Mutation {
   delete_timeline_item(id: String!): TimelineItem
   create_custom_activity(name: String!, icon_id: CustomActivityIcon!, color: CustomActivityColor!): CustomActivity
   delete_custom_activity(id: String!): CustomActivity
+  """
+  Create a new table view
+  """
+  create_view_table(board_id: ID!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: TableViewSettingsInput): BoardView
+  """
+  Create a view
+  """
+  create_view(board_id: ID!, type: ViewKind!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: JSON): BoardView
+  """
+  Update an existing board table view
+  """
+  update_view_table(view_id: ID!, board_id: ID!, name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], settings: TableViewSettingsInput): BoardView
+  """
+  Update an existing view
+  """
+  update_view(name: String, context: ViewContext = BOARD, filter_user_id: ID, filter_team_id: ID, filter: ItemsQueryGroup, sort: [ItemsQueryOrderBy!], tags: [String!], conditional_formatting_settings: [ConditionalFormattingConditionInput!], view_id: ID!, board_id: ID!, type: ViewKind!, settings: JSON): BoardView
+  """
+  Delete an existing board subset/view
+  """
+  delete_view(view_id: ID!, board_id: ID!): BoardView
+  """
+  Change the privacy kind (public / private / shareable) of a board
+  """
+  change_board_kind(board_id: ID!, kind: BoardKindInput!): ChangeBoardKindResult
+  """
+  Duplicate an existing board subset/view
+  """
+  duplicate_view(view_id: ID!, board_id: ID!): BoardView
+  """
+  Restore a deleted board subset/view
+  """
+  restore_view(view_id: ID!, board_id: ID!): BoardView
   """
   Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }.
   """
@@ -1449,49 +1487,9 @@ type Mutation {
 }
 
 """
-URLs for the user's profile photo in various sizes.
-"""
-type PhotoUrl {
-  """
-  The user's photo in original size.
-  """
-  original: String
-  """
-  The user's photo in small size (150x150).
-  """
-  small: String
-  """
-  The user's photo in thumbnail size (100x100).
-  """
-  thumb: String
-  """
-  The user's photo in small thumbnail size (50x50).
-  """
-  thumb_small: String
-  """
-  The user's photo in tiny size (30x30).
-  """
-  tiny: String
-}
-
-"""
 Root query type for the Dependencies service
 """
 type Query {
-  """
-  Get all user configs for the account.
-  """
-  user_configs(kinds: [String!], visibility: String, behaviors: [String!]): [UserConfig!]
-  """
-  Get users.
-  """
-  users(ids: [ID!], user_kind: UserKindFilterInput, visibility: String, status: [UserStatus!], name: String, emails: [String!], sort: [UsersSortInput!], limit: Int = 200, page: Int = 1, kind: UserKind @deprecated(reason: "Use user_kind instead."), non_active: Boolean @deprecated(reason: "Use status instead."), newest_first: Boolean @deprecated(reason: "Use sort instead.")): [User!]
-  """
-  Retrieves the JSON schema definition for a specific create view type. 
-    Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
-    The schema defines what properties are available when creating views of a specific type.
-  """
-  get_view_schema_by_type(type: ViewKind!, mutationType: ViewMutationKind!): JSON
   """
   Get board candidates based on workspace and usage type
   """
@@ -1528,6 +1526,14 @@ type Query {
   """
   validations(id: ID!, type: ValidationsEntityType = board): Validations
   """
+  Get all user configs for the account.
+  """
+  user_configs(kinds: [String!], visibility: String, behaviors: [String!]): [UserConfig!]
+  """
+  Get users.
+  """
+  users(ids: [ID!], name: String, emails: [String!], user_kind: UserKindFilterInput, sort: [UsersSortInput!], visibility: String, status: [UserStatus!], limit: Int = 200, page: Int = 1, kind: UserKind @deprecated(reason: "Use user_kind instead."), non_active: Boolean @deprecated(reason: "Use status instead."), newest_first: Boolean @deprecated(reason: "Use sort instead.")): [User!]
+  """
   Retrieve aggregated board data at specific historical dates for point-in-time analysis. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected.
   """
   aggregate_history(query: AggregateHistoryQueryInput!): AggregateHistoryResultSet
@@ -1545,6 +1551,12 @@ type Query {
   Namespace for all notetaker-related queries.
   """
   notetaker: NotetakerQueries
+  """
+  Retrieves the JSON schema definition for a specific create view type. 
+    Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
+    The schema defines what properties are available when creating views of a specific type.
+  """
+  get_view_schema_by_type(type: ViewKind!, mutationType: ViewMutationKind!): JSON
   """
   Get sequences that the current user is allowed to enroll items to, that are connected to the provided board. Returns sequences owned by the user or sequences where the user has access to the sender connection.
   """
@@ -1944,1267 +1956,6 @@ type Query {
   Returns true if connecting source_item_id -> target_item_id would create an MLS rollup cycle
   """
   would_create_mls_rollup_cycle(board_id: ID!, source_item_id: ID!, target_item_id: ID!): Boolean!
-}
-
-"""
-A user that could not be created, returning the original input and failure reason.
-"""
-type UncreatedUser {
-  """
-  The kind of user to create.
-  """
-  kind: String
-  """
-  The name for the user.
-  """
-  name: String
-  """
-  The email for the user.
-  """
-  email: String
-  """
-  The title for the user.
-  """
-  title: String
-  """
-  The activation status for the user.
-  """
-  status: UserStatus
-  """
-  Whether the email is confirmed.
-  """
-  confirmed_email: Boolean
-  """
-  Photo URL for the user (HTTPS only).
-  """
-  photo_url: String
-  """
-  The reason the user could not be created.
-  """
-  reason: String
-}
-
-"""
-A user that could not be updated, returning the original input and failure reason.
-"""
-type UnupdatedUser {
-  """
-  The user ID that failed to update.
-  """
-  id: ID!
-  """
-  The name that was requested.
-  """
-  name: String
-  """
-  The title that was requested.
-  """
-  title: String
-  """
-  The photo URL that was requested.
-  """
-  photo_url: String
-  """
-  The status that was requested.
-  """
-  status: UpdatableUserStatus
-  """
-  The reason the user could not be updated.
-  """
-  reason: String
-}
-
-"""
-Activation status values that can be set via mutations.
-"""
-enum UpdatableUserStatus {
-  """
-  The user is active.
-  """
-  ACTIVE
-  """
-  The user is deactivated.
-  """
-  INACTIVE
-}
-
-"""
-Input for updating a single user.
-"""
-input UpdateUserInput {
-  """
-  The user ID to update.
-  """
-  id: ID!
-  """
-  New name for the user.
-  """
-  name: String
-  """
-  New title for the user.
-  """
-  title: String
-  """
-  New photo URL for the user (HTTPS only).
-  """
-  photo_url: String
-  """
-  New activation status (ACTIVE or INACTIVE).
-  """
-  status: UpdatableUserStatus
-}
-
-"""
-A user ID paired with the profile picture URL to set for that user.
-"""
-input UpdateUserProfilePictureInput {
-  """
-  The ID of the user whose profile picture will be updated.
-  """
-  id: ID!
-  """
-  The new profile picture URL. Must be an absolute HTTPS URL.
-  """
-  photo_url: String!
-}
-
-"""
-Result of updating the profile picture of multiple users.
-"""
-type UpdateUsersProfilePictureResult {
-  """
-  Users whose profile picture was successfully updated.
-  """
-  updated_users: [User!]
-  """
-  Users whose profile picture could not be updated.
-  """
-  failed_to_update: [FailedUserProfilePicture!]
-}
-
-"""
-Result of updating multiple users.
-"""
-type UpdateUsersResult {
-  """
-  Successfully updated users.
-  """
-  updated_users: [User!]
-  """
-  Users that could not be updated.
-  """
-  unupdated_users: [UnupdatedUser!]
-}
-
-"""
-User config of a user kind within the account.
-"""
-type UserConfig {
-  """
-  The user kind for the user config.
-  """
-  kind: String!
-  """
-  The role ID associated with this user config.
-  """
-  role_id: ID!
-  """
-  The visibility for this user config.
-  """
-  visibility: [String!]!
-  """
-  The behavior IDs that are true for this user kind.
-  """
-  behaviors: [String!]!
-  """
-  The group this user config belongs to.
-  """
-  group: String!
-}
-
-"""
-The user creation flow/context type.
-"""
-enum UserCreationFlow {
-  """
-  Created as an API user.
-  """
-  API_USER_CREATION
-  """
-  Created as an agent user.
-  """
-  AGENT_USER_CREATION
-  """
-  Created via system creation flow.
-  """
-  SYSTEM_CREATION
-}
-
-"""
-@deprecated Use UserKindFilter with the user_kind arg instead. The kind to search users by.
-"""
-enum UserKind {
-  """
-  All users in account.
-  """
-  all
-  """
-  Only company members.
-  """
-  non_guests
-  """
-  Only guests.
-  """
-  guests
-  """
-  All non pending members.
-  """
-  non_pending
-}
-
-"""
-Filter for user kinds, including kind groups.
-"""
-enum UserKindFilter {
-  """
-  A admin user.
-  """
-  ADMIN
-  """
-  A member user.
-  """
-  MEMBER
-  """
-  A guest user.
-  """
-  GUEST
-  """
-  A view only user.
-  """
-  VIEW_ONLY
-  """
-  A agent member user.
-  """
-  AGENT_MEMBER
-  """
-  A personal agent member user.
-  """
-  PERSONAL_AGENT_MEMBER
-  """
-  A agent signup user user.
-  """
-  AGENT_SIGNUP_USER
-  """
-  A work management agent member user.
-  """
-  WORK_MANAGEMENT_AGENT_MEMBER
-  """
-  A service ai agent member user.
-  """
-  SERVICE_AI_AGENT_MEMBER
-  """
-  A external agent member user.
-  """
-  EXTERNAL_AGENT_MEMBER
-  """
-  A external agent detached member user.
-  """
-  EXTERNAL_AGENT_DETACHED_MEMBER
-  """
-  A workspace primary agent member user.
-  """
-  WORKSPACE_PRIMARY_AGENT_MEMBER
-  """
-  A crm user agent member user.
-  """
-  CRM_USER_AGENT_MEMBER
-  """
-  A service user user.
-  """
-  SERVICE_USER
-  """
-  A vibe user user.
-  """
-  VIBE_USER
-  """
-  A portal user.
-  """
-  PORTAL
-  """
-  A portfolio api user user.
-  """
-  PORTFOLIO_API_USER
-  """
-  A nexus api user user.
-  """
-  NEXUS_API_USER
-  """
-  A resource directory api user user.
-  """
-  RESOURCE_DIRECTORY_API_USER
-  """
-  A omnichannel api user user.
-  """
-  OMNICHANNEL_API_USER
-  """
-  A goals api user user.
-  """
-  GOALS_API_USER
-  """
-  A projects api user user.
-  """
-  PROJECTS_API_USER
-  """
-  A sprint management api user user.
-  """
-  SPRINT_MANAGEMENT_API_USER
-  """
-  A crm commerce api user user.
-  """
-  CRM_COMMERCE_API_USER
-  """
-  A campaigns api user user.
-  """
-  CAMPAIGNS_API_USER
-  """
-  A data retention api user user.
-  """
-  DATA_RETENTION_API_USER
-  """
-  A monday service api user user.
-  """
-  MONDAY_SERVICE_API_USER
-  """
-  A ai platform agent api user user.
-  """
-  AI_PLATFORM_AGENT_API_USER
-  """
-  A dependencies api user user.
-  """
-  DEPENDENCIES_API_USER
-  """
-  A historical tracking backfill api user user.
-  """
-  HISTORICAL_TRACKING_BACKFILL_API_USER
-  """
-  A entity knowledge api user user.
-  """
-  ENTITY_KNOWLEDGE_API_USER
-  """
-  A org hub api user user.
-  """
-  ORG_HUB_API_USER
-  """
-  A group representing admin, member, guest, view-only, agent member, service, vibe, and vibe external users.
-  """
-  BASIC
-}
-
-"""
-Filter users by kind. Supports individual kinds and groups (e.g. BASIC = admin, member, guest, view_only). The not_in values are removed from the expanded in set.
-"""
-input UserKindFilterInput {
-  """
-  Include users matching these kinds or kind groups.
-  """
-  in: [UserKindFilter!]
-  """
-  Exclude users matching these kinds or kind groups.
-  """
-  not_in: [UserKindFilter!]
-}
-
-"""
-A specific user kind value.
-"""
-enum UserKindValue {
-  """
-  A admin user.
-  """
-  ADMIN
-  """
-  A member user.
-  """
-  MEMBER
-  """
-  A guest user.
-  """
-  GUEST
-  """
-  A view only user.
-  """
-  VIEW_ONLY
-  """
-  A agent member user.
-  """
-  AGENT_MEMBER
-  """
-  A personal agent member user.
-  """
-  PERSONAL_AGENT_MEMBER
-  """
-  A agent signup user user.
-  """
-  AGENT_SIGNUP_USER
-  """
-  A work management agent member user.
-  """
-  WORK_MANAGEMENT_AGENT_MEMBER
-  """
-  A service ai agent member user.
-  """
-  SERVICE_AI_AGENT_MEMBER
-  """
-  A external agent member user.
-  """
-  EXTERNAL_AGENT_MEMBER
-  """
-  A external agent detached member user.
-  """
-  EXTERNAL_AGENT_DETACHED_MEMBER
-  """
-  A workspace primary agent member user.
-  """
-  WORKSPACE_PRIMARY_AGENT_MEMBER
-  """
-  A crm user agent member user.
-  """
-  CRM_USER_AGENT_MEMBER
-  """
-  A service user user.
-  """
-  SERVICE_USER
-  """
-  A vibe user user.
-  """
-  VIBE_USER
-  """
-  A portal user.
-  """
-  PORTAL
-  """
-  A portfolio api user user.
-  """
-  PORTFOLIO_API_USER
-  """
-  A nexus api user user.
-  """
-  NEXUS_API_USER
-  """
-  A resource directory api user user.
-  """
-  RESOURCE_DIRECTORY_API_USER
-  """
-  A omnichannel api user user.
-  """
-  OMNICHANNEL_API_USER
-  """
-  A goals api user user.
-  """
-  GOALS_API_USER
-  """
-  A projects api user user.
-  """
-  PROJECTS_API_USER
-  """
-  A sprint management api user user.
-  """
-  SPRINT_MANAGEMENT_API_USER
-  """
-  A crm commerce api user user.
-  """
-  CRM_COMMERCE_API_USER
-  """
-  A campaigns api user user.
-  """
-  CAMPAIGNS_API_USER
-  """
-  A data retention api user user.
-  """
-  DATA_RETENTION_API_USER
-  """
-  A monday service api user user.
-  """
-  MONDAY_SERVICE_API_USER
-  """
-  A ai platform agent api user user.
-  """
-  AI_PLATFORM_AGENT_API_USER
-  """
-  A dependencies api user user.
-  """
-  DEPENDENCIES_API_USER
-  """
-  A historical tracking backfill api user user.
-  """
-  HISTORICAL_TRACKING_BACKFILL_API_USER
-  """
-  A entity knowledge api user user.
-  """
-  ENTITY_KNOWLEDGE_API_USER
-  """
-  A org hub api user user.
-  """
-  ORG_HUB_API_USER
-}
-
-"""
-The activation status of a user.
-"""
-enum UserStatus {
-  """
-  The user is active.
-  """
-  ACTIVE
-  """
-  The user is deactivated.
-  """
-  INACTIVE
-  """
-  The user has not yet accepted the invitation.
-  """
-  PENDING
-}
-
-"""
-The direction to sort users.
-"""
-enum UsersSortDirection {
-  """
-  Sort in ascending order.
-  """
-  ASC
-  """
-  Sort in descending order.
-  """
-  DESC
-}
-
-"""
-The field to sort users by.
-"""
-enum UsersSortField {
-  """
-  Sort by the date the user was created.
-  """
-  CREATED_AT
-}
-
-"""
-Input for sorting users.
-"""
-input UsersSortInput {
-  """
-  The field to sort by.
-  """
-  field: UsersSortField!
-  """
-  The sort direction.
-  """
-  direction: UsersSortDirection!
-}
-
-"""
-The privacy kind for a board
-"""
-enum BoardKindInput {
-  """
-  Public board — visible to all workspace members
-  """
-  PUBLIC
-  """
-  Private board — visible only to subscribed members
-  """
-  PRIVATE
-  """
-  Shareable board — accessible via share link
-  """
-  SHARE
-}
-
-"""
-A board's view.
-"""
-type BoardView {
-  """
-  The view's unique identifier.
-  """
-  id: ID!
-  """
-  The view's name.
-  """
-  name: String!
-  """
-  The view's type.
-  """
-  type: String
-  """
-  The view's settings in a string form.
-  """
-  settings_str: String!
-  """
-  Specific board view data (supported only for forms)
-  """
-  view_specific_data_str: String!
-  """
-  The view's template id if it was duplicated from other view
-  """
-  source_view_id: ID
-  """
-  The view's settings, the structure varies by view type
-  """
-  settings: JSON
-  """
-  The view's sort
-  """
-  sort: JSON
-  """
-  The view's filter user id
-  """
-  filter_user_id: Int
-  """
-  The view's filter team id
-  """
-  filter_team_id: Int
-  """
-  The view's tags
-  """
-  tags: [String!]
-  """
-  The view's filter
-  """
-  filter: JSON
-  """
-  The user's permission level for this view (view / edit).
-  """
-  access_level: BoardViewAccessLevel!
-}
-
-"""
-The board view access level of the user
-"""
-enum BoardViewAccessLevel {
-  """
-  View
-  """
-  view
-  """
-  Edit
-  """
-  edit
-}
-
-type ChangeBoardKindResult {
-  id: ID!
-  board_kind: String!
-}
-
-input ColumnPropertyInput {
-  """
-  The ID of the column
-  """
-  column_id: String!
-  """
-  Whether the column is visible
-  """
-  visible: Boolean!
-}
-
-input ColumnsConfigInput {
-  """
-  Configuration for main board columns
-  """
-  column_properties: [ColumnPropertyInput!]
-  """
-  Configuration for subitems columns
-  """
-  subitems_column_properties: [ColumnPropertyInput!]
-  """
-  Number of floating columns to display
-  """
-  floating_columns_count: Int
-  """
-  Order of columns
-  """
-  column_order: [String!]
-}
-
-"""
-A string or number value for comparison
-"""
-scalar CompareValue
-
-"""
-A single conditional formatting condition that defines when and how to highlight rows or cells
-"""
-input ConditionalFormattingConditionInput {
-  """
-  Unique identifier for the condition (client-generated GUID)
-  """
-  id: String
-  """
-  The formatting to apply when this condition matches
-  """
-  formatting: ConditionalFormattingFormattingInput
-  """
-  Rules that trigger this condition
-  """
-  rules: [ConditionalFormattingRuleBucketInput!]
-  """
-  What to highlight when the condition matches
-  """
-  target: ConditionalFormattingTargetInput
-}
-
-input ConditionalFormattingFormattingInput {
-  """
-  Color name(s) to apply as highlight (e.g. ["orange"], ["dark_red", "done-green"])
-  """
-  highlight_color: [String!]
-}
-
-input ConditionalFormattingRuleBucketInput {
-  """
-  Bucket type (e.g. RULE)
-  """
-  type: String
-  """
-  Logical operator (e.g. ANY_OF, ALL_OF)
-  """
-  operator: String
-  """
-  The rule definition
-  """
-  rule: ConditionalFormattingRuleInput
-}
-
-input ConditionalFormattingRuleContextInput {
-  """
-  ID of the column to evaluate
-  """
-  column_id: String
-  """
-  Type of the column (e.g. color, text, date)
-  """
-  column_type: String
-  """
-  Column attribute to compare against
-  """
-  compare_attribute: String
-  """
-  Board ID the column belongs to
-  """
-  board_id: ID
-}
-
-input ConditionalFormattingRuleInput {
-  """
-  Rule type (e.g. BOARD_COLUMN)
-  """
-  type: String
-  """
-  The column context for this rule
-  """
-  context: ConditionalFormattingRuleContextInput
-  """
-  Array of internal label IDs to match against (e.g. [2] for Stuck)
-  """
-  compare_value: JSON
-}
-
-input ConditionalFormattingTargetInput {
-  """
-  Column IDs to highlight
-  """
-  column_ids: [String!]
-  """
-  Whether to highlight the entire row
-  """
-  entire_row: Boolean
-}
-
-"""
-Configuration settings for group by column
-"""
-input GroupByColumnConfigInput {
-  """
-  Sort settings for the column
-  """
-  sortSettings: GroupBySortSettingsInput
-}
-
-"""
-Condition for grouping items by column
-"""
-input GroupByConditionInput {
-  """
-  ID of the column to group by
-  """
-  columnId: String!
-  """
-  Configuration for the group by column
-  """
-  config: GroupByColumnConfigInput
-}
-
-"""
-Settings for grouping board items
-"""
-input GroupBySettingsInput {
-  """
-  List of conditions for grouping items
-  """
-  conditions: [GroupByConditionInput!]!
-  """
-  Whether to hide groups with no items
-  """
-  hideEmptyGroups: Boolean
-}
-
-"""
-Sort settings for group by configuration
-"""
-input GroupBySortSettingsInput {
-  """
-  Sort direction for the group
-  """
-  direction: SortDirection!
-  """
-  Type of sorting to apply
-  """
-  type: String
-}
-
-"""
-The direction to order the items by
-"""
-enum ItemsOrderByDirection {
-  """
-  Ascending order
-  """
-  asc
-  """
-  Descending order
-  """
-  desc
-}
-
-"""
-An object containing a group of filtering rules
-"""
-input ItemsQueryFilterInput {
-  rules: [ItemsQueryRuleFilterInput!]
-  groups: [ItemsQueryFilterInput!]
-  operator: ItemsQueryOperator = and
-}
-
-"""
-A group of rules or rule groups
-"""
-input ItemsQueryGroup {
-  """
-  A list of rules
-  """
-  rules: [ItemsQueryRule!]
-  """
-  A list of rule groups
-  """
-  groups: [ItemsQueryGroup!]
-  """
-  The operator to use for the query rules or rule groups. Default: AND
-  """
-  operator: ItemsQueryOperator = and
-}
-
-"""
-The condition between the query rules
-"""
-enum ItemsQueryOperator {
-  """
-  Logical OR
-  """
-  or
-  """
-  Logical AND
-  """
-  and
-}
-
-"""
-Sort the results by specified columns
-"""
-input ItemsQueryOrderBy {
-  column_id: String!
-  """
-  Sort direction (defaults to ASC)
-  """
-  direction: ItemsOrderByDirection = asc
-}
-
-"""
-A rule to filter items by a specific column
-"""
-input ItemsQueryRule {
-  column_id: ID!
-  compare_value: CompareValue!
-  compare_attribute: String
-  operator: ItemsQueryRuleOperator = any_of
-}
-
-"""
-The rules to filter your queries by specific columns
-"""
-input ItemsQueryRuleFilterInput {
-  column_id: ID!
-  compare_value: CompareValue!
-  compare_attribute: String
-  operator: ItemsQueryRuleOperator = any_of
-  """
-  Whether column_id is a subitem column.
-  """
-  is_subitem_column: Boolean
-}
-
-"""
-The operator to use for the value comparison
-"""
-enum ItemsQueryRuleOperator {
-  """
-  Any of the values
-  """
-  any_of
-  """
-  None of the values
-  """
-  not_any_of
-  """
-  Empty value
-  """
-  is_empty
-  """
-  Not empty value
-  """
-  is_not_empty
-  """
-  Greater than the value
-  """
-  greater_than
-  """
-  Greater than or equal to the value
-  """
-  greater_than_or_equals
-  """
-  Lower than the value
-  """
-  lower_than
-  """
-  Lower than or equal to the value
-  """
-  lower_than_or_equal
-  """
-  Between the two values
-  """
-  between
-  """
-  Does not contain the text
-  """
-  not_contains_text
-  """
-  Contains the text
-  """
-  contains_text
-  """
-  Contains all the terms
-  """
-  contains_terms
-  """
-  Starts with the value
-  """
-  starts_with
-  """
-  Ends with the value
-  """
-  ends_with
-  """
-  Within the next
-  """
-  within_the_next
-  """
-  Within the last
-  """
-  within_the_last
-}
-
-"""
-Direction for sorting items
-"""
-enum SortDirection {
-  """
-  Ascending order
-  """
-  ASC
-  """
-  Descending order
-  """
-  DESC
-}
-
-"""
-Settings configuration for table view display options
-"""
-input TableViewSettingsInput {
-  """
-  Column visibility configuration for the board view
-  """
-  columns: ColumnsConfigInput
-  """
-  The group by to apply to the board view
-  """
-  group_by: GroupBySettingsInput
-}
-
-"""
-Specifies the entity scope for the created view
-"""
-enum ViewContext {
-  """
-  Associate the view with the board
-  """
-  BOARD
-}
-
-"""
-Available view types for board displays
-"""
-enum ViewKind {
-  """
-  Dashboard view for displaying dashboard view
-  """
-  DASHBOARD
-  """
-  Table view for displaying items in a structured table format
-  """
-  TABLE
-  """
-  Form view for input and data entry
-  """
-  FORM
-  """
-  App view for feature-specific display
-  """
-  APP
-}
-
-"""
-Type of mutation operation
-"""
-enum ViewMutationKind {
-  """
-  Create operation
-  """
-  CREATE
-  """
-  Update operation
-  """
-  UPDATE
-}
-
-"""
-An item (table row).
-"""
-type Item {
-  """
-  The item's unique identifier.
-  """
-  id: ID!
-  """
-  The item's updates with cursor-based pagination.
-  """
-  updates_page(limit: Int = 25, cursor: String): UpdatesPage
-  """
-  The item's updates.
-  """
-  updates(limit: Int = 25, page: Int = 1, ids: [ID!]): [Update!]
-  """
-  The item's assets/files.
-  """
-  assets(assets_source: AssetsSource, column_ids: [String]): [Asset]
-  """
-  The board that contains this item.
-  """
-  board: Board
-  """
-  The item's column values.
-  """
-  column_values(capabilities: [ColumnCapability!], ids: [String!], types: [ColumnType!]): [ColumnValue!]!
-  """
-  The item's create date.
-  """
-  created_at: Date
-  """
-  The item's creator.
-  """
-  creator: User
-  """
-  The unique identifier of the item creator.
-  """
-  creator_id: String!
-  """
-  The item's description
-  """
-  description: ItemDescription
-  """
-  The item's email.
-  """
-  email: String!
-  """
-  The group that contains this item.
-  """
-  group: Group
-  """
-  The item's linked items
-  """
-  linked_items(link_to_item_column_id: String!, linked_board_id: ID!): [Item!]!
-  """
-  The item's name.
-  """
-  name: String!
-  """
-  The parent item of a subitem.
-  """
-  parent_item: Item
-  """
-  The item's relative path
-  """
-  relative_link: String
-  """
-  The item's state (all / active / archived / deleted).
-  """
-  state: State
-  """
-  The item's subitems.
-  """
-  subitems: [Item]
-  """
-  The pulses's subscribers.
-  """
-  subscribers: [User]!
-  """
-  The item's last update date.
-  """
-  updated_at: Date
-  """
-  The item's link
-  """
-  url: String!
-}
-
-"""
-The results of the search for benchmark.
-"""
-type SearchBenchmarkResults {
-  data: String
-}
-
-"""
-The board kinds available.
-"""
-enum BoardKind {
-  """
-  Private boards.
-  """
-  private
-  """
-  Public boards.
-  """
-  public
-  """
-  Shareable boards.
-  """
-  share
-}
-
-"""
-Enum representing different usage types for board operations
-"""
-enum BoardUsage {
-  """
-  Board can be converted to a project
-  """
-  CONVERT_TO_PROJECT
-  """
-  Board can be connected to a portfolio
-  """
-  CONNECT_TO_PORTFOLIO
-}
-
-input ColumnsMappingInput {
-  project_status: ID!
-  project_timeline: ID!
-  project_owner: ID!
-}
-
-input ConvertBoardToProjectInput {
-  board_id: ID!
-  column_mappings: ColumnsMappingInput!
-  callback_url: String
-}
-
-type ConvertBoardToProjectResult {
-  success: Boolean
-  message: String
-  projectId: ID
-  process_id: String
-}
-
-input CreateProjectInput {
-  """
-  The name of the project to create
-  """
-  name: String!
-  """
-  The project's privacy setting (public / private / share)
-  """
-  board_kind: BoardKind!
-  """
-  Optional template id to create the project from. Currently only supported for solution templates
-  """
-  template_id: ID
-  """
-  Optional list of companion features to enable (currently only "resource_planner")
-  """
-  companions: [String!]
-  """
-  Optional workspace ID to associate with the project
-  """
-  workspace_id: String
-  """
-  Optional folder ID to associate with the project
-  """
-  folder_id: String
-  """
-  Optional external callback URL where the project ID will be sent after async creation. The callback will receive a POST request with { is_success: boolean, process_id: string, project_id?: number }
-  """
-  callback_url: String
-}
-
-type CreateProjectResult {
-  """
-  Indicates if the project creation request was accepted
-  """
-  success: Boolean
-  """
-  Success message when project creation is initiated
-  """
-  message: String
-  """
-  Error message if project creation request failed
-  """
-  error: String
-  """
-  Unique process ID for tracking this creation request. This will be included in the callback when creation completes.
-  """
-  process_id: ID
 }
 
 """
@@ -9037,6 +7788,11 @@ enum SubscriptionStatus {
 }
 
 """
+A string or number value for comparison
+"""
+scalar CompareValue
+
+"""
 Input for a group of validation rules with a logical operator
 """
 input GroupInput {
@@ -9203,6 +7959,750 @@ type Validations {
 
 enum ValidationsEntityType {
   board
+}
+
+"""
+Result of creating an API user.
+"""
+type CreateApiUserResult {
+  """
+  The user ID of the created API user.
+  """
+  id: ID
+}
+
+"""
+Result of creating multiple users.
+"""
+type CreateMultipleUsersResult {
+  """
+  Successfully created users.
+  """
+  created_users: [User!]
+  """
+  Users that could not be created.
+  """
+  uncreated_users: [UncreatedUser!]
+}
+
+"""
+Input for creating a single user.
+"""
+input CreateUserInput {
+  """
+  The kind of user to create.
+  """
+  kind: UserKindValue!
+  """
+  The name for the user.
+  """
+  name: String!
+  """
+  The email for the user.
+  """
+  email: String!
+  """
+  The title for the user.
+  """
+  title: String
+  """
+  The user creation flow to use.
+  """
+  user_creation_flow: UserCreationFlow!
+  """
+  The invitation method for the user.
+  """
+  invitation_method: CreateUserInvitationMethod!
+  """
+  The activation status for the user.
+  """
+  status: UserStatus = ACTIVE
+  """
+  Whether the email is confirmed.
+  """
+  confirmed_email: Boolean = true
+  """
+  Photo URL for the user (HTTPS only).
+  """
+  photo_url: String
+}
+
+"""
+The invitation method allowed when creating a user via create_multiple_users.
+"""
+enum CreateUserInvitationMethod {
+  """
+  Created as an API user.
+  """
+  API_USER_CREATION
+  """
+  Created as an agent user.
+  """
+  AGENT_USER_CREATION
+  """
+  Created via system creation flow.
+  """
+  SYSTEM_CREATION
+}
+
+"""
+A user whose profile picture could not be updated, with the requested URL and failure reason.
+"""
+type FailedUserProfilePicture {
+  """
+  The ID of the user that failed to update.
+  """
+  id: ID!
+  """
+  The profile picture URL that was requested.
+  """
+  photo_url: String
+  """
+  The reason the profile picture could not be updated.
+  """
+  reason: String
+}
+
+"""
+The method by which a user was added to the account.
+"""
+enum InvitationMethod {
+  """
+  Invited by another user.
+  """
+  USER
+  """
+  Provisioned via SCIM.
+  """
+  SCIM
+  """
+  Added via single sign-on.
+  """
+  SSO
+  """
+  Added via authorized domain.
+  """
+  AUTH_DOMAIN
+  """
+  First user who created the account.
+  """
+  FIRST_USER
+  """
+  Added via account consolidation.
+  """
+  CONSOLIDATION
+  """
+  Created by internal flow.
+  """
+  INTERNAL_CREATION
+  """
+  Unknown invitation method.
+  """
+  UNKNOWN
+  """
+  Added via service portal authorized domain.
+  """
+  SERVICE_PORTAL_AUTH_DOMAIN
+  """
+  Invited to monday service portal by another user.
+  """
+  SERVICE_PORTAL_USER_INVITATION
+  """
+  Created as an API user.
+  """
+  API_USER_CREATION
+  """
+  Created as an agent user.
+  """
+  AGENT_USER_CREATION
+  """
+  Created via system creation flow.
+  """
+  SYSTEM_CREATION
+}
+
+"""
+URLs for the user's profile photo in various sizes.
+"""
+type PhotoUrl {
+  """
+  The user's photo in original size.
+  """
+  original: String
+  """
+  The user's photo in small size (150x150).
+  """
+  small: String
+  """
+  The user's photo in thumbnail size (100x100).
+  """
+  thumb: String
+  """
+  The user's photo in small thumbnail size (50x50).
+  """
+  thumb_small: String
+  """
+  The user's photo in tiny size (30x30).
+  """
+  tiny: String
+}
+
+"""
+A user that could not be created, returning the original input and failure reason.
+"""
+type UncreatedUser {
+  """
+  The kind of user to create.
+  """
+  kind: String
+  """
+  The name for the user.
+  """
+  name: String
+  """
+  The email for the user.
+  """
+  email: String
+  """
+  The title for the user.
+  """
+  title: String
+  """
+  The activation status for the user.
+  """
+  status: UserStatus
+  """
+  Whether the email is confirmed.
+  """
+  confirmed_email: Boolean
+  """
+  Photo URL for the user (HTTPS only).
+  """
+  photo_url: String
+  """
+  The reason the user could not be created.
+  """
+  reason: String
+}
+
+"""
+A user that could not be updated, returning the original input and failure reason.
+"""
+type UnupdatedUser {
+  """
+  The user ID that failed to update.
+  """
+  id: ID!
+  """
+  The name that was requested.
+  """
+  name: String
+  """
+  The title that was requested.
+  """
+  title: String
+  """
+  The photo URL that was requested.
+  """
+  photo_url: String
+  """
+  The status that was requested.
+  """
+  status: UpdatableUserStatus
+  """
+  The reason the user could not be updated.
+  """
+  reason: String
+}
+
+"""
+Activation status values that can be set via mutations.
+"""
+enum UpdatableUserStatus {
+  """
+  The user is active.
+  """
+  ACTIVE
+  """
+  The user is deactivated.
+  """
+  INACTIVE
+}
+
+"""
+Input for updating a single user.
+"""
+input UpdateUserInput {
+  """
+  The user ID to update.
+  """
+  id: ID!
+  """
+  New name for the user.
+  """
+  name: String
+  """
+  New title for the user.
+  """
+  title: String
+  """
+  New photo URL for the user (HTTPS only).
+  """
+  photo_url: String
+  """
+  New activation status (ACTIVE or INACTIVE).
+  """
+  status: UpdatableUserStatus
+}
+
+"""
+A user ID paired with the profile picture URL to set for that user.
+"""
+input UpdateUserProfilePictureInput {
+  """
+  The ID of the user whose profile picture will be updated.
+  """
+  id: ID!
+  """
+  The new profile picture URL. Must be an absolute HTTPS URL.
+  """
+  photo_url: String!
+}
+
+"""
+Result of updating the profile picture of multiple users.
+"""
+type UpdateUsersProfilePictureResult {
+  """
+  Users whose profile picture was successfully updated.
+  """
+  updated_users: [User!]
+  """
+  Users whose profile picture could not be updated.
+  """
+  failed_to_update: [FailedUserProfilePicture!]
+}
+
+"""
+Result of updating multiple users.
+"""
+type UpdateUsersResult {
+  """
+  Successfully updated users.
+  """
+  updated_users: [User!]
+  """
+  Users that could not be updated.
+  """
+  unupdated_users: [UnupdatedUser!]
+}
+
+"""
+User config of a user kind within the account.
+"""
+type UserConfig {
+  """
+  The user kind for the user config.
+  """
+  kind: String!
+  """
+  The role ID associated with this user config.
+  """
+  role_id: ID!
+  """
+  The visibility for this user config.
+  """
+  visibility: [String!]!
+  """
+  The behavior IDs that are true for this user kind.
+  """
+  behaviors: [String!]!
+  """
+  The group this user config belongs to.
+  """
+  group: String!
+}
+
+"""
+The user creation flow/context type.
+"""
+enum UserCreationFlow {
+  """
+  Created as an API user.
+  """
+  API_USER_CREATION
+  """
+  Created as an agent user.
+  """
+  AGENT_USER_CREATION
+  """
+  Created via system creation flow.
+  """
+  SYSTEM_CREATION
+}
+
+"""
+@deprecated Use UserKindFilter with the user_kind arg instead. The kind to search users by.
+"""
+enum UserKind {
+  """
+  All users in account.
+  """
+  all
+  """
+  Only company members.
+  """
+  non_guests
+  """
+  Only guests.
+  """
+  guests
+  """
+  All non pending members.
+  """
+  non_pending
+}
+
+"""
+Filter for user kinds, including kind groups.
+"""
+enum UserKindFilter {
+  """
+  A admin user.
+  """
+  ADMIN
+  """
+  A member user.
+  """
+  MEMBER
+  """
+  A guest user.
+  """
+  GUEST
+  """
+  A view only user.
+  """
+  VIEW_ONLY
+  """
+  A agent member user.
+  """
+  AGENT_MEMBER
+  """
+  A personal agent member user.
+  """
+  PERSONAL_AGENT_MEMBER
+  """
+  A agent signup user user.
+  """
+  AGENT_SIGNUP_USER
+  """
+  A work management agent member user.
+  """
+  WORK_MANAGEMENT_AGENT_MEMBER
+  """
+  A service ai agent member user.
+  """
+  SERVICE_AI_AGENT_MEMBER
+  """
+  A external agent member user.
+  """
+  EXTERNAL_AGENT_MEMBER
+  """
+  A external agent detached member user.
+  """
+  EXTERNAL_AGENT_DETACHED_MEMBER
+  """
+  A workspace primary agent member user.
+  """
+  WORKSPACE_PRIMARY_AGENT_MEMBER
+  """
+  A crm user agent member user.
+  """
+  CRM_USER_AGENT_MEMBER
+  """
+  A service user user.
+  """
+  SERVICE_USER
+  """
+  A vibe user user.
+  """
+  VIBE_USER
+  """
+  A portal user.
+  """
+  PORTAL
+  """
+  A portfolio api user user.
+  """
+  PORTFOLIO_API_USER
+  """
+  A nexus api user user.
+  """
+  NEXUS_API_USER
+  """
+  A resource directory api user user.
+  """
+  RESOURCE_DIRECTORY_API_USER
+  """
+  A omnichannel api user user.
+  """
+  OMNICHANNEL_API_USER
+  """
+  A goals api user user.
+  """
+  GOALS_API_USER
+  """
+  A projects api user user.
+  """
+  PROJECTS_API_USER
+  """
+  A sprint management api user user.
+  """
+  SPRINT_MANAGEMENT_API_USER
+  """
+  A crm commerce api user user.
+  """
+  CRM_COMMERCE_API_USER
+  """
+  A campaigns api user user.
+  """
+  CAMPAIGNS_API_USER
+  """
+  A data retention api user user.
+  """
+  DATA_RETENTION_API_USER
+  """
+  A monday service api user user.
+  """
+  MONDAY_SERVICE_API_USER
+  """
+  A ai platform agent api user user.
+  """
+  AI_PLATFORM_AGENT_API_USER
+  """
+  A dependencies api user user.
+  """
+  DEPENDENCIES_API_USER
+  """
+  A historical tracking backfill api user user.
+  """
+  HISTORICAL_TRACKING_BACKFILL_API_USER
+  """
+  A entity knowledge api user user.
+  """
+  ENTITY_KNOWLEDGE_API_USER
+  """
+  A org hub api user user.
+  """
+  ORG_HUB_API_USER
+  """
+  A group representing admin, member, guest, view-only, agent member, service, vibe, and vibe external users.
+  """
+  BASIC
+}
+
+"""
+Filter users by kind. Supports individual kinds and groups (e.g. BASIC = admin, member, guest, view_only). The not_in values are removed from the expanded in set.
+"""
+input UserKindFilterInput {
+  """
+  Include users matching these kinds or kind groups.
+  """
+  in: [UserKindFilter!]
+  """
+  Exclude users matching these kinds or kind groups.
+  """
+  not_in: [UserKindFilter!]
+}
+
+"""
+A specific user kind value.
+"""
+enum UserKindValue {
+  """
+  A admin user.
+  """
+  ADMIN
+  """
+  A member user.
+  """
+  MEMBER
+  """
+  A guest user.
+  """
+  GUEST
+  """
+  A view only user.
+  """
+  VIEW_ONLY
+  """
+  A agent member user.
+  """
+  AGENT_MEMBER
+  """
+  A personal agent member user.
+  """
+  PERSONAL_AGENT_MEMBER
+  """
+  A agent signup user user.
+  """
+  AGENT_SIGNUP_USER
+  """
+  A work management agent member user.
+  """
+  WORK_MANAGEMENT_AGENT_MEMBER
+  """
+  A service ai agent member user.
+  """
+  SERVICE_AI_AGENT_MEMBER
+  """
+  A external agent member user.
+  """
+  EXTERNAL_AGENT_MEMBER
+  """
+  A external agent detached member user.
+  """
+  EXTERNAL_AGENT_DETACHED_MEMBER
+  """
+  A workspace primary agent member user.
+  """
+  WORKSPACE_PRIMARY_AGENT_MEMBER
+  """
+  A crm user agent member user.
+  """
+  CRM_USER_AGENT_MEMBER
+  """
+  A service user user.
+  """
+  SERVICE_USER
+  """
+  A vibe user user.
+  """
+  VIBE_USER
+  """
+  A portal user.
+  """
+  PORTAL
+  """
+  A portfolio api user user.
+  """
+  PORTFOLIO_API_USER
+  """
+  A nexus api user user.
+  """
+  NEXUS_API_USER
+  """
+  A resource directory api user user.
+  """
+  RESOURCE_DIRECTORY_API_USER
+  """
+  A omnichannel api user user.
+  """
+  OMNICHANNEL_API_USER
+  """
+  A goals api user user.
+  """
+  GOALS_API_USER
+  """
+  A projects api user user.
+  """
+  PROJECTS_API_USER
+  """
+  A sprint management api user user.
+  """
+  SPRINT_MANAGEMENT_API_USER
+  """
+  A crm commerce api user user.
+  """
+  CRM_COMMERCE_API_USER
+  """
+  A campaigns api user user.
+  """
+  CAMPAIGNS_API_USER
+  """
+  A data retention api user user.
+  """
+  DATA_RETENTION_API_USER
+  """
+  A monday service api user user.
+  """
+  MONDAY_SERVICE_API_USER
+  """
+  A ai platform agent api user user.
+  """
+  AI_PLATFORM_AGENT_API_USER
+  """
+  A dependencies api user user.
+  """
+  DEPENDENCIES_API_USER
+  """
+  A historical tracking backfill api user user.
+  """
+  HISTORICAL_TRACKING_BACKFILL_API_USER
+  """
+  A entity knowledge api user user.
+  """
+  ENTITY_KNOWLEDGE_API_USER
+  """
+  A org hub api user user.
+  """
+  ORG_HUB_API_USER
+}
+
+"""
+The activation status of a user.
+"""
+enum UserStatus {
+  """
+  The user is active.
+  """
+  ACTIVE
+  """
+  The user is deactivated.
+  """
+  INACTIVE
+  """
+  The user has not yet accepted the invitation.
+  """
+  PENDING
+}
+
+"""
+The direction to sort users.
+"""
+enum UsersSortDirection {
+  """
+  Sort in ascending order.
+  """
+  ASC
+  """
+  Sort in descending order.
+  """
+  DESC
+}
+
+"""
+The field to sort users by.
+"""
+enum UsersSortField {
+  """
+  Sort by the date the user was created.
+  """
+  CREATED_AT
+}
+
+"""
+Input for sorting users.
+"""
+input UsersSortInput {
+  """
+  The field to sort by.
+  """
+  field: UsersSortField!
+  """
+  The sort direction.
+  """
+  direction: UsersSortDirection!
 }
 
 """
@@ -11084,6 +10584,556 @@ type TranscriptEntry {
   The language of the transcript entry.
   """
   language: String!
+}
+
+"""
+The privacy kind for a board
+"""
+enum BoardKindInput {
+  """
+  Public board — visible to all workspace members
+  """
+  PUBLIC
+  """
+  Private board — visible only to subscribed members
+  """
+  PRIVATE
+  """
+  Shareable board — accessible via share link
+  """
+  SHARE
+}
+
+"""
+A board's view.
+"""
+type BoardView {
+  """
+  The view's unique identifier.
+  """
+  id: ID!
+  """
+  The view's name.
+  """
+  name: String!
+  """
+  The view's type.
+  """
+  type: String
+  """
+  The view's settings in a string form.
+  """
+  settings_str: String!
+  """
+  Specific board view data (supported only for forms)
+  """
+  view_specific_data_str: String!
+  """
+  The view's template id if it was duplicated from other view
+  """
+  source_view_id: ID
+  """
+  The view's settings, the structure varies by view type
+  """
+  settings: JSON
+  """
+  The view's sort
+  """
+  sort: JSON
+  """
+  The view's filter user id
+  """
+  filter_user_id: Int
+  """
+  The view's filter team id
+  """
+  filter_team_id: Int
+  """
+  The view's tags
+  """
+  tags: [String!]
+  """
+  The view's filter
+  """
+  filter: JSON
+  """
+  The user's permission level for this view (view / edit).
+  """
+  access_level: BoardViewAccessLevel!
+}
+
+"""
+The board view access level of the user
+"""
+enum BoardViewAccessLevel {
+  """
+  View
+  """
+  view
+  """
+  Edit
+  """
+  edit
+}
+
+type ChangeBoardKindResult {
+  id: ID!
+  board_kind: String!
+}
+
+input ColumnPropertyInput {
+  """
+  The ID of the column
+  """
+  column_id: String!
+  """
+  Whether the column is visible
+  """
+  visible: Boolean!
+}
+
+input ColumnsConfigInput {
+  """
+  Configuration for main board columns
+  """
+  column_properties: [ColumnPropertyInput!]
+  """
+  Configuration for subitems columns
+  """
+  subitems_column_properties: [ColumnPropertyInput!]
+  """
+  Number of floating columns to display
+  """
+  floating_columns_count: Int
+  """
+  Order of columns
+  """
+  column_order: [String!]
+}
+
+"""
+A single conditional formatting condition that defines when and how to highlight rows or cells
+"""
+input ConditionalFormattingConditionInput {
+  """
+  Unique identifier for the condition (client-generated GUID)
+  """
+  id: String
+  """
+  The formatting to apply when this condition matches
+  """
+  formatting: ConditionalFormattingFormattingInput
+  """
+  Rules that trigger this condition
+  """
+  rules: [ConditionalFormattingRuleBucketInput!]
+  """
+  What to highlight when the condition matches
+  """
+  target: ConditionalFormattingTargetInput
+}
+
+input ConditionalFormattingFormattingInput {
+  """
+  Color name(s) to apply as highlight (e.g. ["orange"], ["dark_red", "done-green"])
+  """
+  highlight_color: [String!]
+}
+
+input ConditionalFormattingRuleBucketInput {
+  """
+  Bucket type (e.g. RULE)
+  """
+  type: String
+  """
+  Logical operator (e.g. ANY_OF, ALL_OF)
+  """
+  operator: String
+  """
+  The rule definition
+  """
+  rule: ConditionalFormattingRuleInput
+}
+
+input ConditionalFormattingRuleContextInput {
+  """
+  ID of the column to evaluate
+  """
+  column_id: String
+  """
+  Type of the column (e.g. color, text, date)
+  """
+  column_type: String
+  """
+  Column attribute to compare against
+  """
+  compare_attribute: String
+  """
+  Board ID the column belongs to
+  """
+  board_id: ID
+}
+
+input ConditionalFormattingRuleInput {
+  """
+  Rule type (e.g. BOARD_COLUMN)
+  """
+  type: String
+  """
+  The column context for this rule
+  """
+  context: ConditionalFormattingRuleContextInput
+  """
+  Array of internal label IDs to match against (e.g. [2] for Stuck)
+  """
+  compare_value: JSON
+}
+
+input ConditionalFormattingTargetInput {
+  """
+  Column IDs to highlight
+  """
+  column_ids: [String!]
+  """
+  Whether to highlight the entire row
+  """
+  entire_row: Boolean
+}
+
+"""
+A widget to create inside a new DASHBOARD view
+"""
+input CreateViewWidgetInput {
+  """
+  A widget kind accepted by create_widget (for example CHART, KANBAN, GANTT); see all_widgets_schema
+  """
+  kind: String!
+  """
+  The name of the widget
+  """
+  name: String!
+  """
+  Widget-specific settings matching the widget kind's JSON schema from all_widgets_schema. Omit to use the kind's defaults.
+  """
+  settings: JSON
+  """
+  Optional filter applied to the widget's data, same shape as create_widget's filter
+  """
+  filter: ItemsQueryGroup
+}
+
+"""
+The result of one widget requested in create_view, in request order
+"""
+type CreatedViewWidget {
+  """
+  Position of the widget in the request
+  """
+  index: Int!
+  name: String!
+  kind: String!
+  """
+  The created widget's ID, null when it failed
+  """
+  id: ID
+  """
+  Why the widget was not created, null when it succeeded
+  """
+  error: CreatedViewWidgetError
+}
+
+"""
+Why a widget requested in create_view was not created
+"""
+type CreatedViewWidgetError {
+  code: String!
+  message: String!
+}
+
+"""
+Configuration settings for group by column
+"""
+input GroupByColumnConfigInput {
+  """
+  Sort settings for the column
+  """
+  sortSettings: GroupBySortSettingsInput
+}
+
+"""
+Condition for grouping items by column
+"""
+input GroupByConditionInput {
+  """
+  ID of the column to group by
+  """
+  columnId: String!
+  """
+  Configuration for the group by column
+  """
+  config: GroupByColumnConfigInput
+}
+
+"""
+Settings for grouping board items
+"""
+input GroupBySettingsInput {
+  """
+  List of conditions for grouping items
+  """
+  conditions: [GroupByConditionInput!]!
+  """
+  Whether to hide groups with no items
+  """
+  hideEmptyGroups: Boolean
+}
+
+"""
+Sort settings for group by configuration
+"""
+input GroupBySortSettingsInput {
+  """
+  Sort direction for the group
+  """
+  direction: SortDirection!
+  """
+  Type of sorting to apply
+  """
+  type: String
+}
+
+"""
+The direction to order the items by
+"""
+enum ItemsOrderByDirection {
+  """
+  Ascending order
+  """
+  asc
+  """
+  Descending order
+  """
+  desc
+}
+
+"""
+An object containing a group of filtering rules
+"""
+input ItemsQueryFilterInput {
+  rules: [ItemsQueryRuleFilterInput!]
+  groups: [ItemsQueryFilterInput!]
+  operator: ItemsQueryOperator = and
+}
+
+"""
+A group of rules or rule groups
+"""
+input ItemsQueryGroup {
+  """
+  A list of rules
+  """
+  rules: [ItemsQueryRule!]
+  """
+  A list of rule groups
+  """
+  groups: [ItemsQueryGroup!]
+  """
+  The operator to use for the query rules or rule groups. Default: AND
+  """
+  operator: ItemsQueryOperator = and
+}
+
+"""
+The condition between the query rules
+"""
+enum ItemsQueryOperator {
+  """
+  Logical OR
+  """
+  or
+  """
+  Logical AND
+  """
+  and
+}
+
+"""
+Sort the results by specified columns
+"""
+input ItemsQueryOrderBy {
+  column_id: String!
+  """
+  Sort direction (defaults to ASC)
+  """
+  direction: ItemsOrderByDirection = asc
+}
+
+"""
+A rule to filter items by a specific column
+"""
+input ItemsQueryRule {
+  column_id: ID!
+  compare_value: CompareValue!
+  compare_attribute: String
+  operator: ItemsQueryRuleOperator = any_of
+}
+
+"""
+The rules to filter your queries by specific columns
+"""
+input ItemsQueryRuleFilterInput {
+  column_id: ID!
+  compare_value: CompareValue!
+  compare_attribute: String
+  operator: ItemsQueryRuleOperator = any_of
+  """
+  Whether column_id is a subitem column.
+  """
+  is_subitem_column: Boolean
+}
+
+"""
+The operator to use for the value comparison
+"""
+enum ItemsQueryRuleOperator {
+  """
+  Any of the values
+  """
+  any_of
+  """
+  None of the values
+  """
+  not_any_of
+  """
+  Empty value
+  """
+  is_empty
+  """
+  Not empty value
+  """
+  is_not_empty
+  """
+  Greater than the value
+  """
+  greater_than
+  """
+  Greater than or equal to the value
+  """
+  greater_than_or_equals
+  """
+  Lower than the value
+  """
+  lower_than
+  """
+  Lower than or equal to the value
+  """
+  lower_than_or_equal
+  """
+  Between the two values
+  """
+  between
+  """
+  Does not contain the text
+  """
+  not_contains_text
+  """
+  Contains the text
+  """
+  contains_text
+  """
+  Contains all the terms
+  """
+  contains_terms
+  """
+  Starts with the value
+  """
+  starts_with
+  """
+  Ends with the value
+  """
+  ends_with
+  """
+  Within the next
+  """
+  within_the_next
+  """
+  Within the last
+  """
+  within_the_last
+}
+
+"""
+Direction for sorting items
+"""
+enum SortDirection {
+  """
+  Ascending order
+  """
+  ASC
+  """
+  Descending order
+  """
+  DESC
+}
+
+"""
+Settings configuration for table view display options
+"""
+input TableViewSettingsInput {
+  """
+  Column visibility configuration for the board view
+  """
+  columns: ColumnsConfigInput
+  """
+  The group by to apply to the board view
+  """
+  group_by: GroupBySettingsInput
+}
+
+"""
+Specifies the entity scope for the created view
+"""
+enum ViewContext {
+  """
+  Associate the view with the board
+  """
+  BOARD
+}
+
+"""
+Available view types for board displays
+"""
+enum ViewKind {
+  """
+  Dashboard view for displaying dashboard view
+  """
+  DASHBOARD
+  """
+  Table view for displaying items in a structured table format
+  """
+  TABLE
+  """
+  Form view for input and data entry
+  """
+  FORM
+  """
+  App view for feature-specific display
+  """
+  APP
+}
+
+"""
+Type of mutation operation
+"""
+enum ViewMutationKind {
+  """
+  Create operation
+  """
+  CREATE
+  """
+  Update operation
+  """
+  UPDATE
 }
 
 """
@@ -15093,6 +15143,10 @@ type ConfigureIntegrationFieldStepResult {
   Every step of the card, with this one marked answered and the rest recomputed against what it unblocked
   """
   steps: [ConfigureIntegrationFieldStep!]!
+  """
+  Set when the step was a multi-tool selection: what was done for each selected tool
+  """
+  multi_tool_result: ConfigureMultiToolResult
 }
 
 """
@@ -15107,6 +15161,31 @@ type ConfigureIntegrationFieldValue {
   What the value is called, when it has a name
   """
   label: String
+}
+
+"""
+What a multi-tool confirm did for one selected tool
+"""
+type ConfigureMultiToolInstance {
+  """
+  The tool, as the connection names it
+  """
+  tool_name: String
+  """
+  Whether the tool could not be added
+  """
+  failed: Boolean
+  """
+  The instance that holds the tool; none when it could not be added
+  """
+  instance_key: String
+}
+
+"""
+What a multi-tool confirm did, one entry per selected tool
+"""
+type ConfigureMultiToolResult {
+  instances: [ConfigureMultiToolInstance!]!
 }
 
 """
@@ -16028,6 +16107,10 @@ type QueueMessageResponse {
   The ID assigned to the queued message
   """
   message_id: ID
+  """
+  The 1-based position of the message when it was queued; it may have moved forward or been picked up by the time the client reads it
+  """
+  queue_position: Int
 }
 
 """
@@ -16164,6 +16247,10 @@ type RelevantPromptSuggestion {
   Board name(s) for the chip shown on the card
   """
   board_names: [String!]
+  """
+  Short-lived URL of an AI-generated preview image; null means render the style wireframe
+  """
+  image_url: String
 }
 
 """
@@ -18344,6 +18431,10 @@ type VibeConnectedIntegration {
   App icon URL, for rendering the integration chip
   """
   icon_url: String
+  """
+  Whether the block lets the user pick several tools, one instance each (display only, grants nothing)
+  """
+  is_multi_tool: Boolean
 }
 
 """

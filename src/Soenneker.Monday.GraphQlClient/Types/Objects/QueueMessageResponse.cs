@@ -15,4 +15,10 @@ public sealed partial class QueueMessageResponse
     [JsonPropertyName("message_id")]
     public string? MessageId { get; init; }
 
+    /// <summary>
+    /// The 1-based position of the message when it was queued; it may have moved forward or been picked up by the time the client reads it
+    /// </summary>
+    [JsonPropertyName("queue_position")]
+    public int? QueuePosition { get; init; }
+
 }

@@ -39,4 +39,10 @@ public sealed partial class VibeConnectedIntegration
     [JsonPropertyName("icon_url")]
     public string? IconUrl { get; init; }
 
+    /// <summary>
+    /// Whether the block lets the user pick several tools, one instance each (display only, grants nothing)
+    /// </summary>
+    [JsonPropertyName("is_multi_tool")]
+    public bool? IsMultiTool { get; init; }
+
 }
