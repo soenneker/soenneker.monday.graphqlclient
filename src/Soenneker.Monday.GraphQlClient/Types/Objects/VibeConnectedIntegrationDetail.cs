@@ -28,7 +28,7 @@ public sealed partial class VibeConnectedIntegrationDetail
     public string? BlockReferenceId { get; init; }
 
     /// <summary>
-    /// Human-readable tool name
+    /// Human-readable tool name; the pinned tool when the instance has one
     /// </summary>
     [JsonPropertyName("tool_name")]
     public string? ToolName { get; init; }
