@@ -28,6 +28,11 @@ public enum ExternalAccessEligibilityBlocker
     NOTAPPOWNER,
 
     /// <summary>
+    /// The caller does not own every active board connected to the app
+    /// </summary>
+    NOTOWNEROFALLCONNECTEDBOARDS,
+
+    /// <summary>
     /// The app is password protected; remove the password first
     /// </summary>
     PASSWORDPROTECTED,

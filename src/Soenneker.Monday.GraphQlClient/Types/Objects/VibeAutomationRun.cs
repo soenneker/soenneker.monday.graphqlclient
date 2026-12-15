@@ -70,6 +70,12 @@ public sealed partial class VibeAutomationRun
     public VibeAutomationLimit? Limit { get; init; }
 
     /// <summary>
+    /// AI credits the run was charged, once it ended; null while it runs or when none was charged. Hide it when the scope's run stats say credits_billed is false
+    /// </summary>
+    [JsonPropertyName("credits_used")]
+    public double? CreditsUsed { get; init; }
+
+    /// <summary>
     /// Who created the Automation; null when unknown
     /// </summary>
     [JsonPropertyName("creator")]

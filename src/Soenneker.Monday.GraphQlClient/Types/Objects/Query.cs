@@ -39,6 +39,36 @@ public sealed partial class Query
     public List<Reply>? Replies { get; init; }
 
     /// <summary>
+    /// Retrieves blocks for the published version of a specific article if the requesting user has permission to access it. Returns paginated blocks in their position order. Will return an error if the user lacks the required permissions.
+    /// </summary>
+    [JsonPropertyName("article_blocks")]
+    public List<ArticleBlock> ArticleBlocks { get; init; } = [];
+
+    /// <summary>
+    /// Retrieves a list of published articles with their metadata and content blocks that the requesting user has permission to access. Articles without proper permissions will be filtered out. By default, returns the first 25 blocks per article. To retrieve more blocks, use the article_blocks query.
+    /// </summary>
+    [JsonPropertyName("articles")]
+    public List<Article> Articles { get; init; } = [];
+
+    /// <summary>
+    /// Retrieves the content diff between two versions of a document. Pass two restoring point dates (from doc_version_history) to see what blocks were added, deleted, or changed. Only blocks with changes are returned.
+    /// </summary>
+    [JsonPropertyName("doc_version_diff")]
+    public DocVersionDiff? DocVersionDiff { get; init; }
+
+    /// <summary>
+    /// Retrieves the version history of a document. Returns a list of restoring points (snapshots) with timestamps and the users who made changes. Snapshots are grouped in 5-minute intervals. Use the since and until arguments to filter the time range.
+    /// </summary>
+    [JsonPropertyName("doc_version_history")]
+    public DocVersionHistory? DocVersionHistory { get; init; }
+
+    /// <summary>
+    /// Converts document content into standard markdown format for external use, backup, or processing. Exports the entire document by default, or specific blocks if block IDs are provided. Use this to extract content for integration with other systems, create backups, generate reports, or process document content with external tools. The output is clean, portable markdown that preserves formatting and structure.
+    /// </summary>
+    [JsonPropertyName("export_markdown_from_doc")]
+    public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
+
+    /// <summary>
     /// Get managed column data.
     /// </summary>
     [JsonPropertyName("managed_column")]
@@ -91,18 +121,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("items_history")]
     public ItemsHistoryResultSet? ItemsHistory { get; init; }
-
-    [JsonPropertyName("custom_activity")]
-    public List<CustomActivity>? CustomActivity { get; init; }
-
-    [JsonPropertyName("timeline_item")]
-    public TimelineItem? TimelineItem { get; init; }
-
-    /// <summary>
-    /// Fetches timeline items for a given item
-    /// </summary>
-    [JsonPropertyName("timeline")]
-    public TimelineResponse? Timeline { get; init; }
 
     /// <summary>
     /// Namespace for all notetaker-related queries.
@@ -353,66 +371,6 @@ public sealed partial class Query
     public List<Workspace>? Workspaces { get; init; }
 
     /// <summary>
-    /// Search analytics events by identifier
-    /// </summary>
-    [JsonPropertyName("analytics_events")]
-    public CampaignsAnalyticsEventsResponse? AnalyticsEvents { get; init; }
-
-    /// <summary>
-    /// List email campaigns for the current account with optional filtering and sorting
-    /// </summary>
-    [JsonPropertyName("campaigns")]
-    public List<CampaignsEmailCampaign>? Campaigns { get; init; }
-
-    /// <summary>
-    /// Get a single email campaign by ID
-    /// </summary>
-    [JsonPropertyName("campaign")]
-    public CampaignsEmailCampaign? Campaign { get; init; }
-
-    /// <summary>
-    /// Get the brand kit for the current account
-    /// </summary>
-    [JsonPropertyName("brand_kit")]
-    public CampaignsBrandKit? BrandKit { get; init; }
-
-    /// <summary>
-    /// List market insights for the current account
-    /// </summary>
-    [JsonPropertyName("insights")]
-    public List<CampaignsInsight>? Insights { get; init; }
-
-    /// <summary>
-    /// Get a single market insight by ID
-    /// </summary>
-    [JsonPropertyName("insight")]
-    public CampaignsInsight? Insight { get; init; }
-
-    /// <summary>
-    /// List audience segments for the current account
-    /// </summary>
-    [JsonPropertyName("segments")]
-    public List<CampaignsSegment>? Segments { get; init; }
-
-    /// <summary>
-    /// Get a single audience segment by ID
-    /// </summary>
-    [JsonPropertyName("segment")]
-    public CampaignsSegment? Segment { get; init; }
-
-    /// <summary>
-    /// Get marketing channels settings for the current account
-    /// </summary>
-    [JsonPropertyName("settings")]
-    public CampaignsSettings? Settings { get; init; }
-
-    /// <summary>
-    /// Usage metrics for the current account
-    /// </summary>
-    [JsonPropertyName("usage")]
-    public CampaignsUsage? Usage { get; init; }
-
-    /// <summary>
     /// Retrieve audit logs for your Monday account. You can
     ///   filter logs by event types, user ID, IP address and start and end date.
     ///   
@@ -477,6 +435,18 @@ public sealed partial class Query
     [JsonPropertyName("audit_event_catalogue")]
     public List<AuditEventCatalogueEntry>? AuditEventCatalogue { get; init; }
 
+    [JsonPropertyName("custom_activity")]
+    public List<CustomActivity>? CustomActivity { get; init; }
+
+    [JsonPropertyName("timeline_item")]
+    public TimelineItem? TimelineItem { get; init; }
+
+    /// <summary>
+    /// Fetches timeline items for a given item
+    /// </summary>
+    [JsonPropertyName("timeline")]
+    public TimelineResponse? Timeline { get; init; }
+
     /// <summary>
     /// Fetch resources information from the resource directory
     /// </summary>
@@ -533,36 +503,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("form")]
     public ResponseForm? Form { get; init; }
-
-    /// <summary>
-    /// Retrieves blocks for the published version of a specific article if the requesting user has permission to access it. Returns paginated blocks in their position order. Will return an error if the user lacks the required permissions.
-    /// </summary>
-    [JsonPropertyName("article_blocks")]
-    public List<ArticleBlock> ArticleBlocks { get; init; } = [];
-
-    /// <summary>
-    /// Retrieves a list of published articles with their metadata and content blocks that the requesting user has permission to access. Articles without proper permissions will be filtered out. By default, returns the first 25 blocks per article. To retrieve more blocks, use the article_blocks query.
-    /// </summary>
-    [JsonPropertyName("articles")]
-    public List<Article> Articles { get; init; } = [];
-
-    /// <summary>
-    /// Retrieves the content diff between two versions of a document. Pass two restoring point dates (from doc_version_history) to see what blocks were added, deleted, or changed. Only blocks with changes are returned.
-    /// </summary>
-    [JsonPropertyName("doc_version_diff")]
-    public DocVersionDiff? DocVersionDiff { get; init; }
-
-    /// <summary>
-    /// Retrieves the version history of a document. Returns a list of restoring points (snapshots) with timestamps and the users who made changes. Snapshots are grouped in 5-minute intervals. Use the since and until arguments to filter the time range.
-    /// </summary>
-    [JsonPropertyName("doc_version_history")]
-    public DocVersionHistory? DocVersionHistory { get; init; }
-
-    /// <summary>
-    /// Converts document content into standard markdown format for external use, backup, or processing. Exports the entire document by default, or specific blocks if block IDs are provided. Use this to extract content for integration with other systems, create backups, generate reports, or process document content with external tools. The output is clean, portable markdown that preserves formatting and structure.
-    /// </summary>
-    [JsonPropertyName("export_markdown_from_doc")]
-    public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
 
     /// <summary>
     /// Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options.
@@ -641,6 +581,66 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("service_users")]
     public List<ServiceUser>? ServiceUsers { get; init; }
+
+    /// <summary>
+    /// Search analytics events by identifier
+    /// </summary>
+    [JsonPropertyName("analytics_events")]
+    public CampaignsAnalyticsEventsResponse? AnalyticsEvents { get; init; }
+
+    /// <summary>
+    /// List email campaigns for the current account with optional filtering and sorting
+    /// </summary>
+    [JsonPropertyName("campaigns")]
+    public List<CampaignsEmailCampaign>? Campaigns { get; init; }
+
+    /// <summary>
+    /// Get a single email campaign by ID
+    /// </summary>
+    [JsonPropertyName("campaign")]
+    public CampaignsEmailCampaign? Campaign { get; init; }
+
+    /// <summary>
+    /// Get the brand kit for the current account
+    /// </summary>
+    [JsonPropertyName("brand_kit")]
+    public CampaignsBrandKit? BrandKit { get; init; }
+
+    /// <summary>
+    /// List market insights for the current account
+    /// </summary>
+    [JsonPropertyName("insights")]
+    public List<CampaignsInsight>? Insights { get; init; }
+
+    /// <summary>
+    /// Get a single market insight by ID
+    /// </summary>
+    [JsonPropertyName("insight")]
+    public CampaignsInsight? Insight { get; init; }
+
+    /// <summary>
+    /// List audience segments for the current account
+    /// </summary>
+    [JsonPropertyName("segments")]
+    public List<CampaignsSegment>? Segments { get; init; }
+
+    /// <summary>
+    /// Get a single audience segment by ID
+    /// </summary>
+    [JsonPropertyName("segment")]
+    public CampaignsSegment? Segment { get; init; }
+
+    /// <summary>
+    /// Get marketing channels settings for the current account
+    /// </summary>
+    [JsonPropertyName("settings")]
+    public CampaignsSettings? Settings { get; init; }
+
+    /// <summary>
+    /// Usage metrics for the current account
+    /// </summary>
+    [JsonPropertyName("usage")]
+    public CampaignsUsage? Usage { get; init; }
 
     /// <summary>
     /// Platform API data.

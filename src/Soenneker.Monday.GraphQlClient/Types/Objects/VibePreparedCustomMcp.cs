@@ -45,4 +45,10 @@ public sealed partial class VibePreparedCustomMcp
     [JsonPropertyName("auth_optional")]
     public bool? AuthOptional { get; init; }
 
+    /// <summary>
+    /// The OAuth protected resource, sent as the base URL of the credential at sign-in
+    /// </summary>
+    [JsonPropertyName("resource")]
+    public string? Resource { get; init; }
+
 }

@@ -29,7 +29,7 @@ public sealed partial class DocRestoringPoint
     public string? Type { get; init; }
 
     /// <summary>
-    /// AI agents that contributed changes in this restoring point time window.
+    /// DEPRECATED: Always returns empty array. Use user classification for agent detection instead.
     /// </summary>
     [JsonPropertyName("agent_attributions")]
     public List<RestoringPointAgentAttribution>? AgentAttributions { get; init; }
