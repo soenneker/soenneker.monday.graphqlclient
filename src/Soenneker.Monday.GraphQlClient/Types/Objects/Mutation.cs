@@ -153,52 +153,10 @@ public sealed partial class Mutation
     public ValidationRule? DeleteValidationRule { get; init; }
 
     /// <summary>
-    /// Create a new table view
+    /// Execute an integration block with the provided field values
     /// </summary>
-    [JsonPropertyName("create_view_table")]
-    public BoardView? CreateViewTable { get; init; }
-
-    /// <summary>
-    /// Create a view
-    /// </summary>
-    [JsonPropertyName("create_view")]
-    public BoardView? CreateView { get; init; }
-
-    /// <summary>
-    /// Update an existing board table view
-    /// </summary>
-    [JsonPropertyName("update_view_table")]
-    public BoardView? UpdateViewTable { get; init; }
-
-    /// <summary>
-    /// Update an existing view
-    /// </summary>
-    [JsonPropertyName("update_view")]
-    public BoardView? UpdateView { get; init; }
-
-    /// <summary>
-    /// Delete an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("delete_view")]
-    public BoardView? DeleteView { get; init; }
-
-    /// <summary>
-    /// Change the privacy kind (public / private / shareable) of a board
-    /// </summary>
-    [JsonPropertyName("change_board_kind")]
-    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
-
-    /// <summary>
-    /// Duplicate an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("duplicate_view")]
-    public BoardView? DuplicateView { get; init; }
-
-    /// <summary>
-    /// Restore a deleted board subset/view
-    /// </summary>
-    [JsonPropertyName("restore_view")]
-    public BoardView? RestoreView { get; init; }
+    [JsonPropertyName("execute_integration_block")]
+    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }.
@@ -315,6 +273,108 @@ public sealed partial class Mutation
     public int? DeleteObjectRelation { get; init; }
 
     /// <summary>
+    /// Update attributes (Job Role, Skills, or Location) for multiple resources in the directory
+    /// </summary>
+    [JsonPropertyName("update_directory_resources_attributes")]
+    public UpdateDirectoryResourceAttributesResponse? UpdateDirectoryResourcesAttributes { get; init; }
+
+    /// <summary>
+    /// Create one or more named work schedules for the account; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("create_work_schedule")]
+    public List<WorkScheduleResult>? CreateWorkSchedule { get; init; }
+
+    /// <summary>
+    /// Update the name and/or working hours of an existing work schedule
+    /// </summary>
+    [JsonPropertyName("update_work_schedule")]
+    public WorkScheduleResult UpdateWorkSchedule { get; init; } = null!;
+
+    /// <summary>
+    /// Soft-delete one or more work schedules; maximum 100 IDs per call
+    /// </summary>
+    [JsonPropertyName("delete_work_schedule")]
+    public List<WorkScheduleDeleteResult>? DeleteWorkSchedule { get; init; }
+
+    /// <summary>
+    /// Assign a work schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default schedule ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call.
+    /// </summary>
+    [JsonPropertyName("assign_work_schedule")]
+    public AssignWorkScheduleResult? AssignWorkSchedule { get; init; }
+
+    /// <summary>
+    /// Remove explicit work schedule assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call.
+    /// </summary>
+    [JsonPropertyName("unassign_work_schedule")]
+    public AssignWorkScheduleResult? UnassignWorkSchedule { get; init; }
+
+    /// <summary>
+    /// Create one or more named time off schedules for the account; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("create_time_off")]
+    public List<TimeOffResult>? CreateTimeOff { get; init; }
+
+    /// <summary>
+    /// Update the name of a time off schedule
+    /// </summary>
+    [JsonPropertyName("update_time_off")]
+    public TimeOffResult? UpdateTimeOff { get; init; }
+
+    /// <summary>
+    /// Soft-delete one or more time off schedules; maximum 100 IDs per call
+    /// </summary>
+    [JsonPropertyName("delete_time_off")]
+    public List<TimeOffDeleteResult>? DeleteTimeOff { get; init; }
+
+    /// <summary>
+    /// Assign a time off schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default time off ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call.
+    /// </summary>
+    [JsonPropertyName("assign_time_off")]
+    public AssignTimeOffResult? AssignTimeOff { get; init; }
+
+    /// <summary>
+    /// Remove explicit time off assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call.
+    /// </summary>
+    [JsonPropertyName("unassign_time_off")]
+    public AssignTimeOffResult UnassignTimeOff { get; init; } = null!;
+
+    /// <summary>
+    /// Add one or more non-working date entries to a time off schedule; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("create_time_off_entry")]
+    public List<TimeOffEntryResult>? CreateTimeOffEntry { get; init; }
+
+    /// <summary>
+    /// Update the name or date range of one or more existing time off entries; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("update_time_off_entry")]
+    public List<TimeOffEntryResult>? UpdateTimeOffEntry { get; init; }
+
+    /// <summary>
+    /// Soft-delete one or more time off entries; maximum 100 IDs per call
+    /// </summary>
+    [JsonPropertyName("delete_time_off_entry")]
+    public List<TimeOffEntryDeleteResult>? DeleteTimeOffEntry { get; init; }
+
+    /// <summary>
+    /// Create one or more PTO entries for users; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("create_pto_entry")]
+    public List<TimeOffEntryResult>? CreatePtoEntry { get; init; }
+
+    /// <summary>
+    /// Update the name or date range of existing PTO entries; maximum 100 inputs per call
+    /// </summary>
+    [JsonPropertyName("update_pto_entry")]
+    public List<TimeOffEntryResult>? UpdatePtoEntry { get; init; }
+
+    /// <summary>
+    /// Soft-delete one or more PTO entries; maximum 100 IDs per call
+    /// </summary>
+    [JsonPropertyName("delete_pto_entry")]
+    public List<TimeOffEntryDeleteResult>? DeletePtoEntry { get; init; }
+
+    /// <summary>
     /// Add workspace object to favorites
     /// </summary>
     [JsonPropertyName("create_favorite")]
@@ -337,12 +397,6 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("create_board_export")]
     public ExportResult? CreateBoardExport { get; init; }
-
-    /// <summary>
-    /// Execute an integration block with the provided field values
-    /// </summary>
-    [JsonPropertyName("execute_integration_block")]
-    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Create managed column of type dropdown mutation.
@@ -904,106 +958,52 @@ public sealed partial class Mutation
     public CustomActivity? DeleteCustomActivity { get; init; }
 
     /// <summary>
-    /// Update attributes (Job Role, Skills, or Location) for multiple resources in the directory
+    /// Create a new table view
     /// </summary>
-    [JsonPropertyName("update_directory_resources_attributes")]
-    public UpdateDirectoryResourceAttributesResponse? UpdateDirectoryResourcesAttributes { get; init; }
+    [JsonPropertyName("create_view_table")]
+    public BoardView? CreateViewTable { get; init; }
 
     /// <summary>
-    /// Create one or more named work schedules for the account; maximum 100 inputs per call
+    /// Create a view
     /// </summary>
-    [JsonPropertyName("create_work_schedule")]
-    public List<WorkScheduleResult>? CreateWorkSchedule { get; init; }
+    [JsonPropertyName("create_view")]
+    public BoardView? CreateView { get; init; }
 
     /// <summary>
-    /// Update the name and/or working hours of an existing work schedule
+    /// Update an existing board table view
     /// </summary>
-    [JsonPropertyName("update_work_schedule")]
-    public WorkScheduleResult UpdateWorkSchedule { get; init; } = null!;
+    [JsonPropertyName("update_view_table")]
+    public BoardView? UpdateViewTable { get; init; }
 
     /// <summary>
-    /// Soft-delete one or more work schedules; maximum 100 IDs per call
+    /// Update an existing view
     /// </summary>
-    [JsonPropertyName("delete_work_schedule")]
-    public List<WorkScheduleDeleteResult>? DeleteWorkSchedule { get; init; }
+    [JsonPropertyName("update_view")]
+    public BoardView? UpdateView { get; init; }
 
     /// <summary>
-    /// Assign a work schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default schedule ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call.
+    /// Delete an existing board subset/view
     /// </summary>
-    [JsonPropertyName("assign_work_schedule")]
-    public AssignWorkScheduleResult? AssignWorkSchedule { get; init; }
+    [JsonPropertyName("delete_view")]
+    public BoardView? DeleteView { get; init; }
 
     /// <summary>
-    /// Remove explicit work schedule assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call.
+    /// Change the privacy kind (public / private / shareable) of a board
     /// </summary>
-    [JsonPropertyName("unassign_work_schedule")]
-    public AssignWorkScheduleResult? UnassignWorkSchedule { get; init; }
+    [JsonPropertyName("change_board_kind")]
+    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
 
     /// <summary>
-    /// Create one or more named time off schedules for the account; maximum 100 inputs per call
+    /// Duplicate an existing board subset/view
     /// </summary>
-    [JsonPropertyName("create_time_off")]
-    public List<TimeOffResult>? CreateTimeOff { get; init; }
+    [JsonPropertyName("duplicate_view")]
+    public BoardView? DuplicateView { get; init; }
 
     /// <summary>
-    /// Update the name of a time off schedule
+    /// Restore a deleted board subset/view
     /// </summary>
-    [JsonPropertyName("update_time_off")]
-    public TimeOffResult? UpdateTimeOff { get; init; }
-
-    /// <summary>
-    /// Soft-delete one or more time off schedules; maximum 100 IDs per call
-    /// </summary>
-    [JsonPropertyName("delete_time_off")]
-    public List<TimeOffDeleteResult>? DeleteTimeOff { get; init; }
-
-    /// <summary>
-    /// Assign a time off schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default time off ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call.
-    /// </summary>
-    [JsonPropertyName("assign_time_off")]
-    public AssignTimeOffResult? AssignTimeOff { get; init; }
-
-    /// <summary>
-    /// Remove explicit time off assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call.
-    /// </summary>
-    [JsonPropertyName("unassign_time_off")]
-    public AssignTimeOffResult UnassignTimeOff { get; init; } = null!;
-
-    /// <summary>
-    /// Add one or more non-working date entries to a time off schedule; maximum 100 inputs per call
-    /// </summary>
-    [JsonPropertyName("create_time_off_entry")]
-    public List<TimeOffEntryResult>? CreateTimeOffEntry { get; init; }
-
-    /// <summary>
-    /// Update the name or date range of one or more existing time off entries; maximum 100 inputs per call
-    /// </summary>
-    [JsonPropertyName("update_time_off_entry")]
-    public List<TimeOffEntryResult>? UpdateTimeOffEntry { get; init; }
-
-    /// <summary>
-    /// Soft-delete one or more time off entries; maximum 100 IDs per call
-    /// </summary>
-    [JsonPropertyName("delete_time_off_entry")]
-    public List<TimeOffEntryDeleteResult>? DeleteTimeOffEntry { get; init; }
-
-    /// <summary>
-    /// Create one or more PTO entries for users; maximum 100 inputs per call
-    /// </summary>
-    [JsonPropertyName("create_pto_entry")]
-    public List<TimeOffEntryResult>? CreatePtoEntry { get; init; }
-
-    /// <summary>
-    /// Update the name or date range of existing PTO entries; maximum 100 inputs per call
-    /// </summary>
-    [JsonPropertyName("update_pto_entry")]
-    public List<TimeOffEntryResult>? UpdatePtoEntry { get; init; }
-
-    /// <summary>
-    /// Soft-delete one or more PTO entries; maximum 100 IDs per call
-    /// </summary>
-    [JsonPropertyName("delete_pto_entry")]
-    public List<TimeOffEntryDeleteResult>? DeletePtoEntry { get; init; }
+    [JsonPropertyName("restore_view")]
+    public BoardView? RestoreView { get; init; }
 
     /// <summary>
     /// Updates a notification setting's enabled status.
