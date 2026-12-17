@@ -59,6 +59,12 @@ public sealed partial class DataView
     public DataViewAuthorizationObject? AuthorizationObject { get; init; }
 
     /// <summary>
+    /// The scale mode board-relation column that owns the data view; null for any other data view.
+    /// </summary>
+    [JsonPropertyName("origin")]
+    public DataViewOrigin? Origin { get; init; }
+
+    /// <summary>
     /// The paginated sources of the data view.
     /// </summary>
     [JsonPropertyName("sources")]

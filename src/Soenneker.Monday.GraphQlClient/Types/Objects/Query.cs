@@ -23,12 +23,6 @@ public sealed partial class Query
     [JsonPropertyName("board_automations")]
     public AutomationsPage BoardAutomations { get; init; } = null!;
 
-    /// <summary>
-    /// Search API. Each field searches a single entity type with tailored filters.
-    /// </summary>
-    [JsonPropertyName("search")]
-    public SearchNamespace Search { get; init; } = null!;
-
     [JsonPropertyName("updates")]
     public List<Update>? Updates { get; init; }
 
@@ -69,6 +63,18 @@ public sealed partial class Query
     public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
 
     /// <summary>
+    /// Get sequences that the current user is allowed to enroll items to, that are connected to the provided board. Returns sequences owned by the user or sequences where the user has access to the sender connection.
+    /// </summary>
+    [JsonPropertyName("allowed_sequences_to_enroll")]
+    public List<Sequence>? AllowedSequencesToEnroll { get; init; }
+
+    /// <summary>
+    /// Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board.
+    /// </summary>
+    [JsonPropertyName("form")]
+    public ResponseForm? Form { get; init; }
+
+    /// <summary>
     /// Get validations configuration for a board
     /// </summary>
     [JsonPropertyName("validations")]
@@ -97,12 +103,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("items_history")]
     public ItemsHistoryResultSet? ItemsHistory { get; init; }
-
-    /// <summary>
-    /// Get sequences that the current user is allowed to enroll items to, that are connected to the provided board. Returns sequences owned by the user or sequences where the user has access to the sender connection.
-    /// </summary>
-    [JsonPropertyName("allowed_sequences_to_enroll")]
-    public List<Sequence>? AllowedSequencesToEnroll { get; init; }
 
     /// <summary>
     /// Get an app by ID or slug.
@@ -231,22 +231,10 @@ public sealed partial class Query
     public ExportJobStatusInfo? ExportJobStatus { get; init; }
 
     /// <summary>
-    /// Get managed column data.
+    /// Search API. Each field searches a single entity type with tailored filters.
     /// </summary>
-    [JsonPropertyName("managed_column")]
-    public List<ManagedColumn>? ManagedColumn { get; init; }
-
-    /// <summary>
-    /// Retrieves the JSON schema definition for a specific column type. Use this query before calling update_column mutation to understand the structure and validation rules for the defaults parameter. The schema defines what properties are available when updating columns of a specific type.
-    /// </summary>
-    [JsonPropertyName("get_column_type_schema")]
-    public string? GetColumnTypeSchema { get; init; }
-
-    /// <summary>
-    /// Retrieve active account object schemas by their IDs or names. Only returns account-level object schemas (not global). Object schemas define the structure and columns of boards. If no parameters are provided, all account object schemas are returned. Pass exclude_created_by_monday: true to omit the schemas seeded by monday.com and return only schemas created by users in this account. Results are paginated using page and limit parameters.
-    /// </summary>
-    [JsonPropertyName("get_object_schemas")]
-    public List<ObjectSchema>? GetObjectSchemas { get; init; }
+    [JsonPropertyName("search")]
+    public SearchNamespace Search { get; init; } = null!;
 
     /// <summary>
     /// Search knowledge base snippets.
@@ -493,12 +481,6 @@ public sealed partial class Query
     public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
 
     /// <summary>
-    /// Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board.
-    /// </summary>
-    [JsonPropertyName("form")]
-    public ResponseForm? Form { get; init; }
-
-    /// <summary>
     /// Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options.
     /// </summary>
     [JsonPropertyName("connections")]
@@ -654,6 +636,24 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("notetaker")]
     public NotetakerQueries? Notetaker { get; init; }
+
+    /// <summary>
+    /// Get managed column data.
+    /// </summary>
+    [JsonPropertyName("managed_column")]
+    public List<ManagedColumn>? ManagedColumn { get; init; }
+
+    /// <summary>
+    /// Retrieves the JSON schema definition for a specific column type. Use this query before calling update_column mutation to understand the structure and validation rules for the defaults parameter. The schema defines what properties are available when updating columns of a specific type.
+    /// </summary>
+    [JsonPropertyName("get_column_type_schema")]
+    public string? GetColumnTypeSchema { get; init; }
+
+    /// <summary>
+    /// Retrieve active account object schemas by their IDs or names. Only returns account-level object schemas (not global). Object schemas define the structure and columns of boards. If no parameters are provided, all account object schemas are returned. Pass exclude_created_by_monday: true to omit the schemas seeded by monday.com and return only schemas created by users in this account. Results are paginated using page and limit parameters.
+    /// </summary>
+    [JsonPropertyName("get_object_schemas")]
+    public List<ObjectSchema>? GetObjectSchemas { get; init; }
 
     /// <summary>
     /// Export the dependency graph for a specific board
