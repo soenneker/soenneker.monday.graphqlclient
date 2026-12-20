@@ -33,4 +33,10 @@ public sealed partial class VibeAppStandalonePage
     [JsonPropertyName("preview_url")]
     public string? PreviewUrl { get; init; }
 
+    /// <summary>
+    /// The app's publish state for its publish controls; null unless viewer_is_collaborator
+    /// </summary>
+    [JsonPropertyName("publishing")]
+    public VibeAppStandalonePagePublishing? Publishing { get; init; }
+
 }

@@ -20,6 +20,11 @@ public enum UserRequestStatusKind
     /// <summary>
     /// The request has been declined
     /// </summary>
-    Declined
+    Declined,
+
+    /// <summary>
+    /// The approval was used to connect the board
+    /// </summary>
+    Consumed
 
 }

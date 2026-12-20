@@ -27,4 +27,10 @@ public sealed partial class ReconnectMcpConnectionInput
     [JsonPropertyName("credentials_id")]
     public string CredentialsId { get; init; } = null!;
 
+    /// <summary>
+    /// The ID of the reconnect CTA message (optional when reconnecting from settings)
+    /// </summary>
+    [JsonPropertyName("message_id")]
+    public string? MessageId { get; init; }
+
 }

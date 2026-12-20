@@ -54,6 +54,12 @@ public sealed partial class VibeCodeVersion
     public string? DeploymentUrl { get; init; }
 
     /// <summary>
+    /// What became of this version's deploy: deployed, skipped for a newer version, or failed
+    /// </summary>
+    [JsonPropertyName("deploy_outcome")]
+    public VibeVersionDeployOutcome? DeployOutcome { get; init; }
+
+    /// <summary>
     /// Generated code files for this version (from src/generated/ directory)
     /// </summary>
     [JsonPropertyName("files")]

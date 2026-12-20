@@ -41,6 +41,18 @@ public sealed partial class UserRequest
     public string? AppId { get; init; }
 
     /// <summary>
+    /// The board ID the request refers to, for request_to_connect_board_to_public_app
+    /// </summary>
+    [JsonPropertyName("board_id")]
+    public string? BoardId { get; init; }
+
+    /// <summary>
+    /// The board's current name for the admin who reads it, null when they cannot read the board (batch-enriched), for request_to_connect_board_to_public_app
+    /// </summary>
+    [JsonPropertyName("board_name")]
+    public string? BoardName { get; init; }
+
+    /// <summary>
     /// The status of the request
     /// </summary>
     [JsonPropertyName("status")]

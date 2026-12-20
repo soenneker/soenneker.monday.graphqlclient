@@ -50,6 +50,11 @@ public enum UserRequestKind
     /// <summary>
     /// Request to enable external guest access for a vibe app
     /// </summary>
-    RequestExternalAccess
+    RequestExternalAccess,
+
+    /// <summary>
+    /// Request to admins to connect a board to a public vibe app on behalf of a member without permission
+    /// </summary>
+    RequestToConnectBoardToPublicApp
 
 }

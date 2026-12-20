@@ -15,4 +15,10 @@ public sealed partial class TransitionToExternalEligibility
     [JsonPropertyName("is_eligible")]
     public bool? IsEligible { get; init; }
 
+    /// <summary>
+    /// Whether publishing needs an admin to approve the connected boards first (the first publish creates the request)
+    /// </summary>
+    [JsonPropertyName("requires_publish_approval")]
+    public bool? RequiresPublishApproval { get; init; }
+
 }

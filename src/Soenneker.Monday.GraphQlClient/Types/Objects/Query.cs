@@ -481,6 +481,12 @@ public sealed partial class Query
     public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
 
     /// <summary>
+    /// Performs aggregation operations on board data
+    /// </summary>
+    [JsonPropertyName("aggregate")]
+    public AggregateQueryResult? Aggregate { get; init; }
+
+    /// <summary>
     /// Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options.
     /// </summary>
     [JsonPropertyName("connections")]
@@ -527,12 +533,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("departments")]
     public List<Department>? Departments { get; init; }
-
-    /// <summary>
-    /// Performs aggregation operations on board data
-    /// </summary>
-    [JsonPropertyName("aggregate")]
-    public AggregateQueryResult? Aggregate { get; init; }
 
     /// <summary>
     /// Returns all available widget schemas for documentation and validation purposes

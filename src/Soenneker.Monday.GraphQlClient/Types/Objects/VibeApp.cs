@@ -36,6 +36,30 @@ public sealed partial class VibeApp
     public bool IsBusy { get; init; }
 
     /// <summary>
+    /// Whether an agent turn runs on the app
+    /// </summary>
+    [JsonPropertyName("agent_busy")]
+    public bool AgentBusy { get; init; }
+
+    /// <summary>
+    /// Whether another operation (rollback, duplicate, manual code edit, ...) runs on the app
+    /// </summary>
+    [JsonPropertyName("other_operation")]
+    public bool OtherOperation { get; init; }
+
+    /// <summary>
+    /// Whether a deploy runs or waits on the app. Equals status DEPLOYING while the send-while-deploying flag is off
+    /// </summary>
+    [JsonPropertyName("is_deploying")]
+    public bool IsDeploying { get; init; }
+
+    /// <summary>
+    /// Whether the send-while-deploying flag resolves on for the app account
+    /// </summary>
+    [JsonPropertyName("send_while_deploying")]
+    public bool SendWhileDeploying { get; init; }
+
+    /// <summary>
     /// Link to the app in the Vibe editor, or null when the account slug is unknown
     /// </summary>
     [JsonPropertyName("editor_link")]
