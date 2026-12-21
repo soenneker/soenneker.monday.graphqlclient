@@ -380,6 +380,21 @@ public sealed partial class Query
     [JsonPropertyName("board_candidates")]
     public List<Board>? BoardCandidates { get; init; }
 
+    [JsonPropertyName("notifications")]
+    public List<NotificationV2>? Notifications { get; init; }
+
+    /// <summary>
+    /// Retrieves the current user's notification settings across all available channels.
+    /// </summary>
+    [JsonPropertyName("notifications_settings")]
+    public List<NotificationSetting>? NotificationsSettings { get; init; }
+
+    /// <summary>
+    /// Get mute board notification settings for the current user
+    /// </summary>
+    [JsonPropertyName("mute_board_settings")]
+    public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
+
     /// <summary>
     /// Retrieve audit logs for your Monday account. You can
     ///   filter logs by event types, user ID, IP address and start and end date.
@@ -464,21 +479,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("get_view_schema_by_type")]
     public string? GetViewSchemaByType { get; init; }
-
-    [JsonPropertyName("notifications")]
-    public List<NotificationV2>? Notifications { get; init; }
-
-    /// <summary>
-    /// Retrieves the current user's notification settings across all available channels.
-    /// </summary>
-    [JsonPropertyName("notifications_settings")]
-    public List<NotificationSetting>? NotificationsSettings { get; init; }
-
-    /// <summary>
-    /// Get mute board notification settings for the current user
-    /// </summary>
-    [JsonPropertyName("mute_board_settings")]
-    public List<BoardMuteSettings>? MuteBoardSettings { get; init; }
 
     /// <summary>
     /// Performs aggregation operations on board data

@@ -28,10 +28,4 @@ public sealed partial class ConfigureIntegrationFieldStepResult
     [JsonPropertyName("steps")]
     public List<ConfigureIntegrationFieldStep> Steps { get; init; } = [];
 
-    /// <summary>
-    /// Set when the step was a multi-tool selection: what was done for each selected tool
-    /// </summary>
-    [JsonPropertyName("multi_tool_result")]
-    public ConfigureMultiToolResult? MultiToolResult { get; init; }
-
 }
