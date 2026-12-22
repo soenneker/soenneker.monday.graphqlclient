@@ -10,7 +10,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class UpdateAppData
 {
     /// <summary>
-    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated.
+    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated, unless only collaborators are updated.
     /// </summary>
     [JsonPropertyName("update_app")]
     public AppType? UpdateApp { get; init; }

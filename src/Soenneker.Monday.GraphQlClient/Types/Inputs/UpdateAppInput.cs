@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Monday.GraphQlClient;
 
 /// <summary>
-/// Input for updating an existing app. Creates draft version for live apps.
+/// Input for updating an existing app. Creates draft version for live apps, unless only collaborators are updated.
 /// </summary>
 public sealed partial class UpdateAppInput
 {

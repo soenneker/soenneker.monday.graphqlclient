@@ -243,102 +243,6 @@ public sealed partial class Mutation
     public CreatePortfolioResult? CreatePortfolio { get; init; }
 
     /// <summary>
-    /// Creates a new app with the specified configuration.
-    /// </summary>
-    [JsonPropertyName("create_app")]
-    public CreateAppResponse? CreateApp { get; init; }
-
-    /// <summary>
-    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated.
-    /// </summary>
-    [JsonPropertyName("update_app")]
-    public AppType? UpdateApp { get; init; }
-
-    /// <summary>
-    /// Update an app feature.
-    /// </summary>
-    [JsonPropertyName("update_app_feature")]
-    public AppFeatureType? UpdateAppFeature { get; init; }
-
-    /// <summary>
-    /// Create a new app feature.
-    /// </summary>
-    [JsonPropertyName("create_app_feature")]
-    public AppFeatureType? CreateAppFeature { get; init; }
-
-    /// <summary>
-    /// Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
-    /// </summary>
-    [JsonPropertyName("update_app_lifecycle_subscription")]
-    public List<LifecycleSubscriptionKind>? UpdateAppLifecycleSubscription { get; init; }
-
-    /// <summary>
-    /// Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
-    /// </summary>
-    [JsonPropertyName("delete_app_lifecycle_subscription")]
-    public bool? DeleteAppLifecycleSubscription { get; init; }
-
-    /// <summary>
-    /// Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
-    /// </summary>
-    [JsonPropertyName("promote_app")]
-    public DeveloperAppVersion? PromoteApp { get; init; }
-
-    /// <summary>
-    /// Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id.
-    /// </summary>
-    [JsonPropertyName("create_object")]
-    public Object? CreateObject { get; init; }
-
-    /// <summary>
-    /// Permanently deletes an object from the Monday.com Objects Platform. Unlike archiving, deletion is only reversible for 30 days and removes all associated data. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). WARNING: This operation cannot be undone after 30 days.
-    /// </summary>
-    [JsonPropertyName("delete_object")]
-    public Object? DeleteObject { get; init; }
-
-    /// <summary>
-    /// Archives an object in the Monday.com Objects Platform, changing its state to "archived" while preserving all data. Archived objects remain in the system but are hidden from regular views. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Under the hood, this archives the board that represents this object.
-    /// </summary>
-    [JsonPropertyName("archive_object")]
-    public Object? ArchiveObject { get; init; }
-
-    /// <summary>
-    /// Adds users to an existing object as either subscribers or owners. Subscribers receive notifications about object changes, while owners have full control permissions. Works with any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Equivalent to the add_users_to_board mutation in the boards API.
-    /// </summary>
-    [JsonPropertyName("add_subscribers_to_object")]
-    public Object? AddSubscribersToObject { get; init; }
-
-    /// <summary>
-    /// Updates an object.
-    /// </summary>
-    [JsonPropertyName("update_object")]
-    public Object? UpdateObject { get; init; }
-
-    /// <summary>
-    /// Publishes object out of draft state. Returns {success: true} on success, {success: false} on failure.
-    /// </summary>
-    [JsonPropertyName("publish_object")]
-    public ObjectOperationResponse? PublishObject { get; init; }
-
-    /// <summary>
-    /// Unpublishes object from public state back to draft state. Returns {success: true} on success, {success: false} on failure.
-    /// </summary>
-    [JsonPropertyName("unpublish_object")]
-    public ObjectOperationResponse? UnpublishObject { get; init; }
-
-    /// <summary>
-    /// Create relations for an object
-    /// </summary>
-    [JsonPropertyName("create_object_relations")]
-    public List<ObjectRelation>? CreateObjectRelations { get; init; }
-
-    /// <summary>
-    /// Delete a specific object relation or all relations for an object. Returns the number of relations deleted.
-    /// </summary>
-    [JsonPropertyName("delete_object_relation")]
-    public int? DeleteObjectRelation { get; init; }
-
-    /// <summary>
     /// Update attributes (Job Role, Skills, or Location) for multiple resources in the directory
     /// </summary>
     [JsonPropertyName("update_directory_resources_attributes")]
@@ -439,24 +343,6 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("delete_pto_entry")]
     public List<TimeOffEntryDeleteResult>? DeletePtoEntry { get; init; }
-
-    /// <summary>
-    /// Add workspace object to favorites
-    /// </summary>
-    [JsonPropertyName("create_favorite")]
-    public CreateFavoriteResultType? CreateFavorite { get; init; }
-
-    /// <summary>
-    /// Remove an object from favorites
-    /// </summary>
-    [JsonPropertyName("delete_favorite")]
-    public DeleteFavoriteInputResultType? DeleteFavorite { get; init; }
-
-    /// <summary>
-    /// Update the position of an object in favorites
-    /// </summary>
-    [JsonPropertyName("update_favorite_position")]
-    public UpdateFavoriteResultType? UpdateFavoritePosition { get; init; }
 
     /// <summary>
     /// Export a board. Returns ExportFile (sync) or ExportAsyncJob (async) based on board size and server conditions. The server chooses which branch to return; the choice is not part of the contract and may be retuned without notice. Callers MUST handle both branches. Sync: use download_url directly. Async: poll export_job_status until COMPLETED, FAILED, or CANCELLED. The exported file is always CSV. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
@@ -946,6 +832,48 @@ public sealed partial class Mutation
     public BoardView? RestoreView { get; init; }
 
     /// <summary>
+    /// Creates a new app with the specified configuration.
+    /// </summary>
+    [JsonPropertyName("create_app")]
+    public CreateAppResponse? CreateApp { get; init; }
+
+    /// <summary>
+    /// Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated, unless only collaborators are updated.
+    /// </summary>
+    [JsonPropertyName("update_app")]
+    public AppType? UpdateApp { get; init; }
+
+    /// <summary>
+    /// Update an app feature.
+    /// </summary>
+    [JsonPropertyName("update_app_feature")]
+    public AppFeatureType? UpdateAppFeature { get; init; }
+
+    /// <summary>
+    /// Create a new app feature.
+    /// </summary>
+    [JsonPropertyName("create_app_feature")]
+    public AppFeatureType? CreateAppFeature { get; init; }
+
+    /// <summary>
+    /// Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
+    /// </summary>
+    [JsonPropertyName("update_app_lifecycle_subscription")]
+    public List<LifecycleSubscriptionKind>? UpdateAppLifecycleSubscription { get; init; }
+
+    /// <summary>
+    /// Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
+    /// </summary>
+    [JsonPropertyName("delete_app_lifecycle_subscription")]
+    public bool? DeleteAppLifecycleSubscription { get; init; }
+
+    /// <summary>
+    /// Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
+    /// </summary>
+    [JsonPropertyName("promote_app")]
+    public DeveloperAppVersion? PromoteApp { get; init; }
+
+    /// <summary>
     /// Execute an integration block with the provided field values
     /// </summary>
     [JsonPropertyName("execute_integration_block")]
@@ -1022,6 +950,60 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("delete_department")]
     public Department? DeleteDepartment { get; init; }
+
+    /// <summary>
+    /// Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id.
+    /// </summary>
+    [JsonPropertyName("create_object")]
+    public Object? CreateObject { get; init; }
+
+    /// <summary>
+    /// Permanently deletes an object from the Monday.com Objects Platform. Unlike archiving, deletion is only reversible for 30 days and removes all associated data. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). WARNING: This operation cannot be undone after 30 days.
+    /// </summary>
+    [JsonPropertyName("delete_object")]
+    public Object? DeleteObject { get; init; }
+
+    /// <summary>
+    /// Archives an object in the Monday.com Objects Platform, changing its state to "archived" while preserving all data. Archived objects remain in the system but are hidden from regular views. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Under the hood, this archives the board that represents this object.
+    /// </summary>
+    [JsonPropertyName("archive_object")]
+    public Object? ArchiveObject { get; init; }
+
+    /// <summary>
+    /// Adds users to an existing object as either subscribers or owners. Subscribers receive notifications about object changes, while owners have full control permissions. Works with any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Equivalent to the add_users_to_board mutation in the boards API.
+    /// </summary>
+    [JsonPropertyName("add_subscribers_to_object")]
+    public Object? AddSubscribersToObject { get; init; }
+
+    /// <summary>
+    /// Updates an object.
+    /// </summary>
+    [JsonPropertyName("update_object")]
+    public Object? UpdateObject { get; init; }
+
+    /// <summary>
+    /// Publishes object out of draft state. Returns {success: true} on success, {success: false} on failure.
+    /// </summary>
+    [JsonPropertyName("publish_object")]
+    public ObjectOperationResponse? PublishObject { get; init; }
+
+    /// <summary>
+    /// Unpublishes object from public state back to draft state. Returns {success: true} on success, {success: false} on failure.
+    /// </summary>
+    [JsonPropertyName("unpublish_object")]
+    public ObjectOperationResponse? UnpublishObject { get; init; }
+
+    /// <summary>
+    /// Create relations for an object
+    /// </summary>
+    [JsonPropertyName("create_object_relations")]
+    public List<ObjectRelation>? CreateObjectRelations { get; init; }
+
+    /// <summary>
+    /// Delete a specific object relation or all relations for an object. Returns the number of relations deleted.
+    /// </summary>
+    [JsonPropertyName("delete_object_relation")]
+    public int? DeleteObjectRelation { get; init; }
 
     /// <summary>
     /// Create a new widget.
@@ -1340,5 +1322,23 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("batch_update_dependency_column")]
     public string BatchUpdateDependencyColumn { get; init; } = null!;
+
+    /// <summary>
+    /// Add workspace object to favorites
+    /// </summary>
+    [JsonPropertyName("create_favorite")]
+    public CreateFavoriteResultType? CreateFavorite { get; init; }
+
+    /// <summary>
+    /// Remove an object from favorites
+    /// </summary>
+    [JsonPropertyName("delete_favorite")]
+    public DeleteFavoriteInputResultType? DeleteFavorite { get; init; }
+
+    /// <summary>
+    /// Update the position of an object in favorites
+    /// </summary>
+    [JsonPropertyName("update_favorite_position")]
+    public UpdateFavoriteResultType? UpdateFavoritePosition { get; init; }
 
 }

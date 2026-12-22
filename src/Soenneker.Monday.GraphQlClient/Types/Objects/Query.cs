@@ -105,48 +105,6 @@ public sealed partial class Query
     public ItemsHistoryResultSet? ItemsHistory { get; init; }
 
     /// <summary>
-    /// Get an app by ID or slug.
-    /// </summary>
-    [JsonPropertyName("app")]
-    public AppType? App { get; init; }
-
-    /// <summary>
-    /// Query the monday.com apps documentation using AI. Returns an AI-generated answer based on the documentation.
-    /// </summary>
-    [JsonPropertyName("ask_developer_docs")]
-    public AppDocumentationAiResponse? AskDeveloperDocs { get; init; }
-
-    /// <summary>
-    /// Get lifecycle subscriptions for all entity types in a specific app version. If version_id is not provided, resolves the active version (user testing version, live, or latest).
-    /// </summary>
-    [JsonPropertyName("get_app_lifecycle_subscriptions")]
-    public List<LifecycleSubscriptionKind>? GetAppLifecycleSubscriptions { get; init; }
-
-    /// <summary>
-    /// Get the status of an async job by its external ID
-    /// </summary>
-    [JsonPropertyName("job_status")]
-    public AsyncJobStatus JobStatus { get; init; } = null!;
-
-    /// <summary>
-    /// Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'.
-    /// </summary>
-    [JsonPropertyName("object_types_unique_keys")]
-    public List<ObjectTypeUniqueKey>? ObjectTypesUniqueKeys { get; init; }
-
-    /// <summary>
-    /// Retrieves a list of objects from the Monday.com Objects Platform based on specified filters. This query can return any type of object (board, doc, dashboard, workflow, etc.) depending on the filter criteria. Use object_type_unique_keys to filter for specific object types.
-    /// </summary>
-    [JsonPropertyName("objects")]
-    public List<Object>? Objects { get; init; }
-
-    /// <summary>
-    /// Fetch relations for a specific object
-    /// </summary>
-    [JsonPropertyName("object_relations")]
-    public List<ObjectRelation>? ObjectRelations { get; init; }
-
-    /// <summary>
     /// Fetch resources information from the resource directory
     /// </summary>
     [JsonPropertyName("get_directory_resources")]
@@ -217,12 +175,6 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("account_triggers_statistics_by_entity_id")]
     public AccountTriggersByEntityId? AccountTriggersStatisticsByEntityId { get; init; }
-
-    /// <summary>
-    /// Get all personal list items by list ID
-    /// </summary>
-    [JsonPropertyName("favorites")]
-    public List<GraphqlHierarchyObjectItem>? Favorites { get; init; }
 
     /// <summary>
     /// Fetch the status of an async board export job. Returns null for unknown job IDs. Poll until status is COMPLETED (use download_url), FAILED (read failure_reason), or CANCELLED. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
@@ -380,6 +332,12 @@ public sealed partial class Query
     [JsonPropertyName("board_candidates")]
     public List<Board>? BoardCandidates { get; init; }
 
+    /// <summary>
+    /// Get the status of an async job by its external ID
+    /// </summary>
+    [JsonPropertyName("job_status")]
+    public AsyncJobStatus JobStatus { get; init; } = null!;
+
     [JsonPropertyName("notifications")]
     public List<NotificationV2>? Notifications { get; init; }
 
@@ -481,6 +439,24 @@ public sealed partial class Query
     public string? GetViewSchemaByType { get; init; }
 
     /// <summary>
+    /// Get an app by ID or slug.
+    /// </summary>
+    [JsonPropertyName("app")]
+    public AppType? App { get; init; }
+
+    /// <summary>
+    /// Query the monday.com apps documentation using AI. Returns an AI-generated answer based on the documentation.
+    /// </summary>
+    [JsonPropertyName("ask_developer_docs")]
+    public AppDocumentationAiResponse? AskDeveloperDocs { get; init; }
+
+    /// <summary>
+    /// Get lifecycle subscriptions for all entity types in a specific app version. If version_id is not provided, resolves the active version (user testing version, live, or latest).
+    /// </summary>
+    [JsonPropertyName("get_app_lifecycle_subscriptions")]
+    public List<LifecycleSubscriptionKind>? GetAppLifecycleSubscriptions { get; init; }
+
+    /// <summary>
     /// Performs aggregation operations on board data
     /// </summary>
     [JsonPropertyName("aggregate")]
@@ -533,6 +509,24 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("departments")]
     public List<Department>? Departments { get; init; }
+
+    /// <summary>
+    /// Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'.
+    /// </summary>
+    [JsonPropertyName("object_types_unique_keys")]
+    public List<ObjectTypeUniqueKey>? ObjectTypesUniqueKeys { get; init; }
+
+    /// <summary>
+    /// Retrieves a list of objects from the Monday.com Objects Platform based on specified filters. This query can return any type of object (board, doc, dashboard, workflow, etc.) depending on the filter criteria. Use object_type_unique_keys to filter for specific object types.
+    /// </summary>
+    [JsonPropertyName("objects")]
+    public List<Object>? Objects { get; init; }
+
+    /// <summary>
+    /// Fetch relations for a specific object
+    /// </summary>
+    [JsonPropertyName("object_relations")]
+    public List<ObjectRelation>? ObjectRelations { get; init; }
 
     /// <summary>
     /// Returns all available widget schemas for documentation and validation purposes
@@ -690,5 +684,11 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("would_create_mls_rollup_cycle")]
     public bool WouldCreateMlsRollupCycle { get; init; }
+
+    /// <summary>
+    /// Get all personal list items by list ID
+    /// </summary>
+    [JsonPropertyName("favorites")]
+    public List<GraphqlHierarchyObjectItem>? Favorites { get; init; }
 
 }

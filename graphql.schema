@@ -1941,70 +1941,6 @@ type Mutation {
   """
   create_portfolio(boardName: String!, boardPrivacy: String!, destinationWorkspaceId: Int, callback_url: String): CreatePortfolioResult
   """
-  Creates a new app with the specified configuration.
-  """
-  create_app(input: CreateAppInput!): CreateAppResponse
-  """
-  Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated.
-  """
-  update_app(id: ID!, input: UpdateAppInput!): AppType
-  """
-  Update an app feature.
-  """
-  update_app_feature(id: ID!, input: UpdateAppFeatureInput!): AppFeatureType
-  """
-  Create a new app feature.
-  """
-  create_app_feature(name: String, slug: String!, app_id: ID!, app_version_id: ID, type: AppFeatureTypeE!, data: JSON, deployment: AppFeatureReleaseInput): AppFeatureType
-  """
-  Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
-  """
-  update_app_lifecycle_subscription(entity_identifier: ID!, entity_type: String!, input: UpdateLifecycleSubscriptionsInput!): [LifecycleSubscriptionKind!]
-  """
-  Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
-  """
-  delete_app_lifecycle_subscription(entity_identifier: ID!, entity_type: String!): Boolean
-  """
-  Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
-  """
-  promote_app(app_id: ID!, app_version_id: ID): DeveloperAppVersion
-  """
-  Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id.
-  """
-  create_object(name: String!, privacy_kind: PrivacyKind!, workspace_id: ID, description: String, folder_id: ID, owner_ids: [ID!], owner_team_ids: [ID!], subscriber_ids: [ID!], subscriber_teams_ids: [ID!], object_type_unique_key: String!, payload: JSON, relations: [ObjectRelationInput!]): Object
-  """
-  Permanently deletes an object from the Monday.com Objects Platform. Unlike archiving, deletion is only reversible for 30 days and removes all associated data. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). WARNING: This operation cannot be undone after 30 days.
-  """
-  delete_object(id: ID!): Object
-  """
-  Archives an object in the Monday.com Objects Platform, changing its state to "archived" while preserving all data. Archived objects remain in the system but are hidden from regular views. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Under the hood, this archives the board that represents this object.
-  """
-  archive_object(id: ID!): Object
-  """
-  Adds users to an existing object as either subscribers or owners. Subscribers receive notifications about object changes, while owners have full control permissions. Works with any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Equivalent to the add_users_to_board mutation in the boards API.
-  """
-  add_subscribers_to_object(id: ID!, user_ids: [ID!]!, kind: SubscriberKind = SUBSCRIBER): Object
-  """
-  Updates an object.
-  """
-  update_object(id: String!, input: UpdateObjectInput!): Object
-  """
-  Publishes object out of draft state. Returns {success: true} on success, {success: false} on failure.
-  """
-  publish_object(id: ID!): ObjectOperationResponse
-  """
-  Unpublishes object from public state back to draft state. Returns {success: true} on success, {success: false} on failure.
-  """
-  unpublish_object(id: ID!): ObjectOperationResponse
-  """
-  Create relations for an object
-  """
-  create_object_relations(source_object_id: ID!, relations: [ObjectRelationInput!]!): [ObjectRelation!]
-  """
-  Delete a specific object relation or all relations for an object. Returns the number of relations deleted.
-  """
-  delete_object_relation(source_object_id: ID!, relation_id: ID): Int
-  """
   Update attributes (Job Role, Skills, or Location) for multiple resources in the directory
   """
   update_directory_resources_attributes(attribute: DirectoryResourceAttribute!, values: [String!]!, resource_ids: [ID!]!): UpdateDirectoryResourceAttributesResponse
@@ -2072,18 +2008,6 @@ type Mutation {
   Soft-delete one or more PTO entries; maximum 100 IDs per call
   """
   delete_pto_entry(ids: [ID!]!): [TimeOffEntryDeleteResult!]
-  """
-  Add workspace object to favorites
-  """
-  create_favorite(input: CreateFavoriteInput!): CreateFavoriteResultType
-  """
-  Remove an object from favorites
-  """
-  delete_favorite(input: DeleteFavoriteInput!): DeleteFavoriteInputResultType
-  """
-  Update the position of an object in favorites
-  """
-  update_favorite_position(input: UpdateObjectHierarchyPositionInput!): UpdateFavoriteResultType
   """
   Export a board. Returns ExportFile (sync) or ExportAsyncJob (async) based on board size and server conditions. The server chooses which branch to return; the choice is not part of the contract and may be retuned without notice. Callers MUST handle both branches. Sync: use download_url directly. Async: poll export_job_status until COMPLETED, FAILED, or CANCELLED. The exported file is always CSV. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
   """
@@ -2406,6 +2330,34 @@ type Mutation {
   """
   restore_view(view_id: ID!, board_id: ID!): BoardView
   """
+  Creates a new app with the specified configuration.
+  """
+  create_app(input: CreateAppInput!): CreateAppResponse
+  """
+  Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated, unless only collaborators are updated.
+  """
+  update_app(id: ID!, input: UpdateAppInput!): AppType
+  """
+  Update an app feature.
+  """
+  update_app_feature(id: ID!, input: UpdateAppFeatureInput!): AppFeatureType
+  """
+  Create a new app feature.
+  """
+  create_app_feature(name: String, slug: String!, app_id: ID!, app_version_id: ID, type: AppFeatureTypeE!, data: JSON, deployment: AppFeatureReleaseInput): AppFeatureType
+  """
+  Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones.
+  """
+  update_app_lifecycle_subscription(entity_identifier: ID!, entity_type: String!, input: UpdateLifecycleSubscriptionsInput!): [LifecycleSubscriptionKind!]
+  """
+  Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist.
+  """
+  delete_app_lifecycle_subscription(entity_identifier: ID!, entity_type: String!): Boolean
+  """
+  Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action.
+  """
+  promote_app(app_id: ID!, app_version_id: ID): DeveloperAppVersion
+  """
   Execute an integration block with the provided field values
   """
   execute_integration_block(block_instance_id: ID!, inbound_field_values: JSON!): IntegrationExecutionResult
@@ -2457,6 +2409,42 @@ type Mutation {
   Deletes a department.
   """
   delete_department(department_id: ID!): Department
+  """
+  Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id.
+  """
+  create_object(name: String!, privacy_kind: PrivacyKind!, workspace_id: ID, description: String, folder_id: ID, owner_ids: [ID!], owner_team_ids: [ID!], subscriber_ids: [ID!], subscriber_teams_ids: [ID!], object_type_unique_key: String!, payload: JSON, relations: [ObjectRelationInput!]): Object
+  """
+  Permanently deletes an object from the Monday.com Objects Platform. Unlike archiving, deletion is only reversible for 30 days and removes all associated data. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). WARNING: This operation cannot be undone after 30 days.
+  """
+  delete_object(id: ID!): Object
+  """
+  Archives an object in the Monday.com Objects Platform, changing its state to "archived" while preserving all data. Archived objects remain in the system but are hidden from regular views. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Under the hood, this archives the board that represents this object.
+  """
+  archive_object(id: ID!): Object
+  """
+  Adds users to an existing object as either subscribers or owners. Subscribers receive notifications about object changes, while owners have full control permissions. Works with any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Equivalent to the add_users_to_board mutation in the boards API.
+  """
+  add_subscribers_to_object(id: ID!, user_ids: [ID!]!, kind: SubscriberKind = SUBSCRIBER): Object
+  """
+  Updates an object.
+  """
+  update_object(id: String!, input: UpdateObjectInput!): Object
+  """
+  Publishes object out of draft state. Returns {success: true} on success, {success: false} on failure.
+  """
+  publish_object(id: ID!): ObjectOperationResponse
+  """
+  Unpublishes object from public state back to draft state. Returns {success: true} on success, {success: false} on failure.
+  """
+  unpublish_object(id: ID!): ObjectOperationResponse
+  """
+  Create relations for an object
+  """
+  create_object_relations(source_object_id: ID!, relations: [ObjectRelationInput!]!): [ObjectRelation!]
+  """
+  Delete a specific object relation or all relations for an object. Returns the number of relations deleted.
+  """
+  delete_object_relation(source_object_id: ID!, relation_id: ID): Int
   """
   Create a new widget.
   """
@@ -2669,6 +2657,18 @@ type Mutation {
   Batch update the dependency column values in a board. Limited to 50 items per batch.
   """
   batch_update_dependency_column(boardId: String!, columnId: String!, values: [DependencyPulseValueInput!]!): JSON!
+  """
+  Add workspace object to favorites
+  """
+  create_favorite(input: CreateFavoriteInput!): CreateFavoriteResultType
+  """
+  Remove an object from favorites
+  """
+  delete_favorite(input: DeleteFavoriteInput!): DeleteFavoriteInputResultType
+  """
+  Update the position of an object in favorites
+  """
+  update_favorite_position(input: UpdateObjectHierarchyPositionInput!): UpdateFavoriteResultType
 }
 
 """
@@ -2735,34 +2735,6 @@ type Query {
   """
   items_history(query: ItemsHistoryQueryInput!): ItemsHistoryResultSet
   """
-  Get an app by ID or slug.
-  """
-  app(id: ID!): AppType
-  """
-  Query the monday.com apps documentation using AI. Returns an AI-generated answer based on the documentation.
-  """
-  ask_developer_docs(query: String!, retrieval_only: Boolean = false): AppDocumentationAiResponse
-  """
-  Get lifecycle subscriptions for all entity types in a specific app version. If version_id is not provided, resolves the active version (user testing version, live, or latest).
-  """
-  get_app_lifecycle_subscriptions(app_id: ID!, version_id: ID): [LifecycleSubscriptionKind!]
-  """
-  Get the status of an async job by its external ID
-  """
-  job_status(job_id: ID!): AsyncJobStatus!
-  """
-  Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'.
-  """
-  object_types_unique_keys: [ObjectTypeUniqueKey!]
-  """
-  Retrieves a list of objects from the Monday.com Objects Platform based on specified filters. This query can return any type of object (board, doc, dashboard, workflow, etc.) depending on the filter criteria. Use object_type_unique_keys to filter for specific object types.
-  """
-  objects(object_type_unique_keys: [String!], ids: [ID!], limit: Int, order_by: OrderBy, state: ObjectState, privacy_kind: PrivacyKind, workspace_ids: [ID!]): [Object!]
-  """
-  Fetch relations for a specific object
-  """
-  object_relations(object_id: ID!, kind: RelationKind, direction: RelationDirection = OUTGOING): [ObjectRelation!]
-  """
   Fetch resources information from the resource directory
   """
   get_directory_resources(query_params: ItemsQuery, cursor: String, limit: Int = 25): DirectoryResourcesResponse
@@ -2810,10 +2782,6 @@ type Query {
   Get aggregated automation runs statistics grouped by entity Ids
   """
   account_triggers_statistics_by_entity_id(run_status: TriggerEventState!, filters: AccountTriggersByEntityIdFiltersInput): AccountTriggersByEntityId
-  """
-  Get all personal list items by list ID
-  """
-  favorites: [GraphqlHierarchyObjectItem!]
   """
   Fetch the status of an async board export job. Returns null for unknown job IDs. Poll until status is COMPLETED (use download_url), FAILED (read failure_reason), or CANCELLED. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
   """
@@ -2918,6 +2886,10 @@ type Query {
   Get board candidates based on workspace and usage type
   """
   board_candidates(workspaceId: String!, usageType: BoardUsage!): [Board!]
+  """
+  Get the status of an async job by its external ID
+  """
+  job_status(job_id: ID!): AsyncJobStatus!
   notifications(cursor: ID, limit: Int = 25, filter_read: Boolean, since: ISO8601DateTime, kind_names: [String!]): [NotificationV2!]
   """
   Retrieves the current user's notification settings across all available channels.
@@ -3001,6 +2973,18 @@ type Query {
   """
   get_view_schema_by_type(type: ViewKind!, mutationType: ViewMutationKind!): JSON
   """
+  Get an app by ID or slug.
+  """
+  app(id: ID!): AppType
+  """
+  Query the monday.com apps documentation using AI. Returns an AI-generated answer based on the documentation.
+  """
+  ask_developer_docs(query: String!, retrieval_only: Boolean = false): AppDocumentationAiResponse
+  """
+  Get lifecycle subscriptions for all entity types in a specific app version. If version_id is not provided, resolves the active version (user testing version, live, or latest).
+  """
+  get_app_lifecycle_subscriptions(app_id: ID!, version_id: ID): [LifecycleSubscriptionKind!]
+  """
   Performs aggregation operations on board data
   """
   aggregate(query: AggregateQueryInput!): AggregateQueryResult
@@ -3036,6 +3020,18 @@ type Query {
   Get account departments
   """
   departments(ids: [ID!]): [Department!]
+  """
+  Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'.
+  """
+  object_types_unique_keys: [ObjectTypeUniqueKey!]
+  """
+  Retrieves a list of objects from the Monday.com Objects Platform based on specified filters. This query can return any type of object (board, doc, dashboard, workflow, etc.) depending on the filter criteria. Use object_type_unique_keys to filter for specific object types.
+  """
+  objects(object_type_unique_keys: [String!], ids: [ID!], limit: Int, order_by: OrderBy, state: ObjectState, privacy_kind: PrivacyKind, workspace_ids: [ID!]): [Object!]
+  """
+  Fetch relations for a specific object
+  """
+  object_relations(object_id: ID!, kind: RelationKind, direction: RelationDirection = OUTGOING): [ObjectRelation!]
   """
   Returns all available widget schemas for documentation and validation purposes
   """
@@ -3141,6 +3137,10 @@ type Query {
   Returns true if connecting source_item_id -> target_item_id would create an MLS rollup cycle
   """
   would_create_mls_rollup_cycle(board_id: ID!, source_item_id: ID!, target_item_id: ID!): Boolean!
+  """
+  Get all personal list items by list ID
+  """
+  favorites: [GraphqlHierarchyObjectItem!]
 }
 
 """
@@ -10667,1171 +10667,193 @@ type TargetSchemaGroup {
 }
 
 """
-Response object for app deletion operations
+A chat message.
 """
-type AppDeletionResponse {
+type Message {
   """
-  Whether the deletion was successful
-  """
-  success: Boolean
-  """
-  Deletion result message
-  """
-  message: String
-}
-
-"""
-Response from querying the apps documentation AI.
-"""
-type AppDocumentationAiResponse {
-  """
-  Unique identifier for this query response.
+  Unique message identifier (UUID).
   """
   id: ID
   """
-  The original question that was asked.
+  ID of the channel this message belongs to.
   """
-  question: String
+  channel_id: ID
   """
-  The AI-generated answer based on the documentation.
+  User or agent ID of the sender.
   """
-  answer: String!
+  sender_user_id: ID
   """
-  The conversation ID for follow-up queries.
+  Whether the sender is a human user or an AI agent.
   """
-  conversation_id: ID
+  sender_type: MessageSenderType
+  """
+  Structured message content (text blocks, mentions, attachments). Uses JSON scalar — a typed MessageContent input type will be added in a future version.
+  """
+  content: JSON
+  """
+  ISO 8601 timestamp when the message was sent.
+  """
+  created_at: ISO8601DateTime
+  """
+  Whether the message body has been edited after it was originally sent.
+  """
+  is_edited: Boolean
+  """
+  Categorizes the message — STANDARD messages or AGENT_ERROR system notifications.
+  """
+  message_type: MessageType
+  """
+  Aggregated reactions on this message, one entry per distinct emoji.
+  """
+  reactions: [ReactionSummary!]
+  """
+  Thread preview for this message when it is a root with at least one reply. Null for replies and for roots with no replies yet.
+  """
+  thread_session_metadata: ThreadSessionMetadata
 }
 
 """
-Represents a relation between two app features in an app version.
+Identifies who sent a message.
 """
-type AppFeatureRelation {
+enum MessageSenderType {
   """
-  Unique identifier of the app feature relation.
+  A human user.
   """
-  id: ID!
+  USER
   """
-  Date when the relation was created.
+  An AI agent.
   """
-  created_at: Date!
-  """
-  Date when the relation was last updated.
-  """
-  updated_at: Date!
-  """
-  The ID of the source app feature for this relation.
-  """
-  source_id: ID
-  """
-  The reference ID of the target app feature for this relation.
-  """
-  target_reference_id: ID
-  """
-  The name of the app feature relation.
-  """
-  name: String
-  """
-  The type of the app feature relation.
-  """
-  type: AppFeatureRelationKind
-  """
-  Additional metadata for this app feature relation.
-  """
-  data: JSON
+  AGENT
 }
 
 """
-The kind of the app feature relation.
+Categorizes the purpose of a message.
 """
-enum AppFeatureRelationKind {
+enum MessageType {
   """
-  Dependency relation between app features.
+  A regular chat message.
   """
-  DEPENDENCY
+  STANDARD
   """
-  Hosting relation between app features.
+  A system notification recorded when an agent fails to respond.
   """
-  HOSTING
+  AGENT_ERROR
 }
 
 """
-Input for app feature release data.
+A cursor-paginated page of messages, ordered newest-first.
 """
-input AppFeatureReleaseDataInput {
+type MessagesPage {
   """
-  The URL for the release.
+  Messages in this page, ordered newest-first.
   """
-  url: String
+  messages: [Message!]
+  """
+  Pass as the cursor argument in a subsequent request to fetch the next (older) page. Null when there are no more messages.
+  """
+  cursor: String
 }
 
 """
-Input for updating an app feature release.
+Aggregated reaction summary for a single emoji on a message.
 """
-input AppFeatureReleaseInput {
+type ReactionSummary {
   """
-  The hosting type for the release. The app release category will be automatically determined based on this value.
+  The emoji character.
   """
-  kind: AppFeatureReleaseKind
+  emoji: String
   """
-  The data of the release.
+  Number of users who reacted with this emoji.
   """
-  data: AppFeatureReleaseDataInput
+  count: Int
+  """
+  IDs of users who reacted with this emoji.
+  """
+  user_ids: [ID!]
 }
 
 """
-The hosting type for the app feature release
+Parameters for sending a message to a channel.
 """
-enum AppFeatureReleaseKind {
+input SendMessageInput {
   """
-  Server-side application hosted on monday code infrastructure
+  ID of the channel to send the message to.
   """
-  SERVER_SIDE_CODE
+  channel_id: ID!
   """
-  Client-side application deployed via monday.com CLI
+  Client-generated UUID for this message. Re-sending the same message_id is idempotent — the original message is returned without creating a duplicate. If omitted, a UUID is generated server-side (retries will not be idempotent).
   """
-  CLIENT_SIDE_CODE
+  message_id: ID
   """
-  Externally hosted application loaded via iframe
+  Structured message content (text blocks and mentions). Must conform to the MessageContent schema from @mondaydotcomorg/chat-contracts.
   """
-  EXTERNAL_HOSTING
-}
-
-type AppFeatureType {
-  id: ID!
-  created_at: Date
-  updated_at: Date
+  content: JSON!
   """
-  The name of the app feature
+  UUIDs returned by completed channel uploads. Supports up to 10 attachments per message.
   """
-  name: String
+  asset_ids: [ID!]
   """
-  The app feature app id
+  ID of the thread session to post into. When provided, this message is added to that thread instead of the channel timeline.
   """
-  app_id: ID
-  """
-  The reference ID of the app feature
-  """
-  reference_id: ID
-  """
-  The type of the app feature
-  """
-  type: String
-  """
-  The data of the app feature. Icon/logo fields (iconUrl, logoUrl, etc., including nested headerConfig.*.iconUrl) must be HTTPS URLs or Vibe icon names.
-  """
-  data: JSON
-  """
-  The deployment information for the app feature
-  """
-  deployment: JSON
+  thread_session_id: ID
 }
 
 """
-The type of the app feature.
+Thread metadata for a root message — present only when the message has at least one reply.
 """
-enum AppFeatureTypeE {
+type ThreadSessionMetadata {
   """
-  OAUTH
+  ID of the thread container.
   """
-  OAUTH
+  thread_session_id: ID
   """
-  BOARD_VIEW
+  ID of the root message this thread hangs off.
   """
-  BOARD_VIEW
+  root_message_id: ID
   """
-  INTEGRATION
+  Number of non-deleted replies in the thread (≥1 when present).
   """
-  INTEGRATION
+  reply_count: Int
   """
-  SOLUTION
+  ISO 8601 timestamp of the most recent reply.
   """
-  SOLUTION
+  last_reply_at: ISO8601DateTime
   """
-  ITEM_VIEW
+  IDs of the first up-to-5 distinct repliers, ordered by their earliest reply.
   """
-  ITEM_VIEW
-  """
-  DASHBOARD_WIDGET
-  """
-  DASHBOARD_WIDGET
-  """
-  ACCOUNT_SETTINGS_VIEW
-  """
-  ACCOUNT_SETTINGS_VIEW
-  """
-  DOC_ACTIONS
-  """
-  DOC_ACTIONS
-  """
-  OBJECT
-  """
-  OBJECT
-  """
-  WORKSPACE_VIEW
-  """
-  WORKSPACE_VIEW
-  """
-  AI
-  """
-  AI
-  """
-  AI_BOARD_MAIN_MENU_HEADER
-  """
-  AI_BOARD_MAIN_MENU_HEADER
-  """
-  AI_ITEM_UPDATE_ACTIONS
-  """
-  AI_ITEM_UPDATE_ACTIONS
-  """
-  AI_DOC_SLASH_COMMAND
-  """
-  AI_DOC_SLASH_COMMAND
-  """
-  AI_DOC_CONTEXTUAL_MENU
-  """
-  AI_DOC_CONTEXTUAL_MENU
-  """
-  AI_DOC_QUICK_START
-  """
-  AI_DOC_QUICK_START
-  """
-  AI_DOC_TOP_BAR
-  """
-  AI_DOC_TOP_BAR
-  """
-  COLUMN_TEMPLATE
-  """
-  COLUMN_TEMPLATE
-  """
-  AI_IC_ASSISTANT_HELP_CENTER
-  """
-  AI_IC_ASSISTANT_HELP_CENTER
-  """
-  APP_WIZARD
-  """
-  APP_WIZARD
-  """
-  GROUP_MENU_ACTION
-  """
-  GROUP_MENU_ACTION
-  """
-  ITEM_MENU_ACTION
-  """
-  ITEM_MENU_ACTION
-  """
-  NOTIFICATION_KIND
-  """
-  NOTIFICATION_KIND
-  """
-  NOTIFICATION_SETTING_KIND
-  """
-  NOTIFICATION_SETTING_KIND
-  """
-  BLOCK
-  """
-  BLOCK
-  """
-  ITEM_BATCH_ACTION
-  """
-  ITEM_BATCH_ACTION
-  """
-  AI_FORMULA
-  """
-  AI_FORMULA
-  """
-  AI_ITEM_EMAILS_AND_ACTIVITIES_ACTIONS
-  """
-  AI_ITEM_EMAILS_AND_ACTIVITIES_ACTIONS
-  """
-  AI_EMAILS_AND_ACTIVITIES_HEADER_ACTIONS
-  """
-  AI_EMAILS_AND_ACTIVITIES_HEADER_ACTIONS
-  """
-  FIELD_TYPE
-  """
-  FIELD_TYPE
-  """
-  PRODUCT
-  """
-  PRODUCT
-  """
-  PRODUCT_VIEW
-  """
-  PRODUCT_VIEW
-  """
-  BOARD_COLUMN_ACTION
-  """
-  BOARD_COLUMN_ACTION
-  """
-  BOARD_COLUMN_EXTENSION
-  """
-  BOARD_COLUMN_EXTENSION
-  """
-  PACKAGED_BLOCK
-  """
-  PACKAGED_BLOCK
-  """
-  CREDENTIALS
-  """
-  CREDENTIALS
-  """
-  TOPBAR
-  """
-  TOPBAR
-  """
-  WORKFLOW_TEMPLATE
-  """
-  WORKFLOW_TEMPLATE
-  """
-  COLUMN
-  """
-  COLUMN
-  """
-  SUB_WORKFLOW
-  """
-  SUB_WORKFLOW
-  """
-  BOARD_HEADER_ACTION
-  """
-  BOARD_HEADER_ACTION
-  """
-  DIALOG
-  """
-  DIALOG
-  """
-  DATA_ENTITY
-  """
-  DATA_ENTITY
-  """
-  SYNCABLE_RESOURCE
-  """
-  SYNCABLE_RESOURCE
-  """
-  AI_AGENT
-  """
-  AI_AGENT
-  """
-  SURFACE_VIEW
-  """
-  SURFACE_VIEW
-  """
-  GROWTH_CONFIG
-  """
-  GROWTH_CONFIG
-  """
-  MODAL
-  """
-  MODAL
-  """
-  ADMIN_VIEW
-  """
-  ADMIN_VIEW
-  """
-  DIGITAL_WORKER
-  """
-  DIGITAL_WORKER
-  """
-  AI_AGENT_SKILL
-  """
-  AI_AGENT_SKILL
-  """
-  SKILL
-  """
-  SKILL
-  """
-  MCP_SERVER
-  """
-  MCP_SERVER
-  """
-  VIBE_OBJECT
-  """
-  VIBE_OBJECT
-  """
-  VIBE_ITEM_VIEW
-  """
-  VIBE_ITEM_VIEW
-  """
-  AI_PLATFORM_AGENT
-  """
-  AI_PLATFORM_AGENT
+  participant_user_ids: [ID!]
 }
 
 """
-The visibility type of an app
+Parameters for toggling a reaction on a message.
 """
-enum AppKind {
+input ToggleReactionInput {
   """
-  App is private and only visible to the account that created it
+  ID of the channel containing the message.
   """
-  PRIVATE
+  channel_id: ID!
   """
-  App is public and can be shared and installed by other accounts
+  UUID of the message to react to.
   """
-  PUBLIC
+  message_id: ID!
+  """
+  Emoji character to toggle on the message (e.g. "👍"). Adding it again removes it.
+  """
+  emoji: String!
 }
 
 """
-Permitted OAuth scopes for apps
+Result of toggling a reaction on a message.
 """
-enum AppPermission {
+type ToggleReactionResult {
   """
-  Permission scope: me:read
+  True if the reaction was added; false if it was removed.
   """
-  ME_READ
+  added: Boolean
   """
-  Permission scope: boards:read
+  Updated aggregate for this emoji after the toggle.
   """
-  BOARDS_READ
-  """
-  Permission scope: boards:write
-  """
-  BOARDS_WRITE
-  """
-  Permission scope: workspaces:read
-  """
-  WORKSPACES_READ
-  """
-  Permission scope: workspaces:write
-  """
-  WORKSPACES_WRITE
-  """
-  Permission scope: users:read
-  """
-  USERS_READ
-  """
-  Permission scope: users:write
-  """
-  USERS_WRITE
-  """
-  Permission scope: account:read
-  """
-  ACCOUNT_READ
-  """
-  Permission scope: updates:read
-  """
-  UPDATES_READ
-  """
-  Permission scope: updates:write
-  """
-  UPDATES_WRITE
-  """
-  Permission scope: tags:read
-  """
-  TAGS_READ
-  """
-  Permission scope: assets:read
-  """
-  ASSETS_READ
-  """
-  Permission scope: teams:read
-  """
-  TEAMS_READ
-  """
-  Permission scope: teams:write
-  """
-  TEAMS_WRITE
-  """
-  Permission scope: departments:read
-  """
-  DEPARTMENTS_READ
-  """
-  Permission scope: departments:write
-  """
-  DEPARTMENTS_WRITE
-  """
-  Permission scope: notifications:write
-  """
-  NOTIFICATIONS_WRITE
-  """
-  Permission scope: webhooks:write
-  """
-  WEBHOOKS_WRITE
-  """
-  Permission scope: webhooks:read
-  """
-  WEBHOOKS_READ
-  """
-  Permission scope: docs:read
-  """
-  DOCS_READ
-  """
-  Permission scope: docs:write
-  """
-  DOCS_WRITE
-}
-
-"""
-The current state of an app based on its version status
-"""
-enum AppStatus {
-  """
-  App is in draft state and not yet published
-  """
-  DRAFT
-  """
-  App has a live published version
-  """
-  LIVE
-}
-
-type AppType {
-  id: ID!
-  created_at: Date
-  updated_at: Date
-  """
-  The app name
-  """
-  name: String
-  """
-  The API app ID
-  """
-  api_app_id: ID
-  """
-  The client ID used to identify the app for OAuth and API access
-  """
-  client_id: String
-  """
-  The app photo URL
-  """
-  photo_url: String
-  """
-  The app photo URL for small size
-  """
-  photo_url_small: String
-  """
-  The app kind
-  """
-  kind: AppKind
-  """
-  All versions of this app with their current status. Use this to poll promotion progress.
-  """
-  versions: [DeveloperAppVersion!]
-  """
-  The app status (i.e. is live?)
-  """
-  status: AppStatus
-  """
-  The latest version type
-  """
-  version_type: String
-  """
-  The description of the app
-  """
-  description: String
-  """
-  The URL-friendly identifier
-  """
-  slug: String
-  """
-  The array of permission scopes
-  """
-  permissions: [String!]
-  """
-  The webhook endpoint URL
-  """
-  webhook_url: String
-  """
-  The user who created the app
-  """
-  created_by: ID
-  """
-  The app account ID
-  """
-  account_id: ID
-  """
-  The app collaborators
-  """
-  collaborators: [User!]
-  """
-  The apps' features
-  """
-  features(live_version_only: Boolean = false, limit: Int = 25, page: Int = 1): [AppFeatureType!]
-}
-
-"""
-The lifecycle status of an app version
-"""
-enum AppVersionStatus {
-  """
-  Version is in development and not yet live
-  """
-  DRAFT
-  """
-  Version is live and available to users
-  """
-  LIVE
-  """
-  Version has been superseded by a newer version
-  """
-  DEPRECATED
-  """
-  Version is in the process of being promoted
-  """
-  PROMOTING
-}
-
-"""
-Input for creating an app feature relation.
-"""
-input CreateAppFeatureRelationInput {
-  """
-  The ID of the source app feature for this relation.
-  """
-  app_feature_id: ID!
-  """
-  The app feature full slug of the target app feature.
-  """
-  target_app_feature_slug: String!
-  """
-  The type of the app feature relation.
-  """
-  type: AppFeatureRelationKind!
-  """
-  The name of the relation.
-  """
-  name: String
-  """
-  Additional metadata for this relation.
-  """
-  data: JSON
-}
-
-"""
-Input for creating an app with its configuration data.
-"""
-input CreateAppInput {
-  """
-  The display name of the app
-  """
-  name: String!
-  """
-  App visibility type
-  """
-  kind: AppKind
-  """
-  Detailed description of the app
-  """
-  description: String
-  """
-  URL-friendly identifier in the format {account_slug}_{app_slug}. Must contain only letters, numbers, dashes, and underscores. Example: "account-slug_my-scheduler"
-  """
-  slug: String
-  """
-  Array of permission scopes
-  """
-  permissions: [AppPermission!]
-  """
-  Webhook endpoint URL
-  """
-  webhook_url: String
-  """
-  Array of user IDs with access
-  """
-  collaborators: [ID!]
-}
-
-"""
-Response object for app creation operations, including app data and API credentials
-"""
-type CreateAppResponse {
-  """
-  The app's ID
-  """
-  id: ID
-  """
-  The app's API app ID
-  """
-  api_app_id: ID
-  """
-  The app's client ID
-  """
-  client_id: String
-  """
-  The app's client secret
-  """
-  client_secret: String
-  """
-  The app's signing secret used for webhook signature verification
-  """
-  signing_secret: String
-}
-
-"""
-An app version
-"""
-type DeveloperAppVersion {
-  """
-  The unique identifier of the app version
-  """
-  id: ID
-  """
-  The current lifecycle status of this app version
-  """
-  status: AppVersionStatus
-}
-
-"""
-Input for installing an app on the current account.
-"""
-input InstallAppInput {
-  """
-  The app identifier (numeric ID or slug)
-  """
-  app_identifier: ID!
-  """
-  Optional list of workspace IDs to restrict app access to specific workspaces
-  """
-  permitted_workspaces: [ID!]
-}
-
-"""
-Response object for app installation
-"""
-type InstallAppResponse {
-  """
-  The installed app identifier
-  """
-  app_id: ID
-  """
-  Whether a new install was created (false if app was already installed)
-  """
-  created: Boolean
-}
-
-"""
-Input for a single lifecycle event subscription
-"""
-input LifecycleEventInput {
-  """
-  The lifecycle event type (e.g., "AppFeatureColumn:create")
-  """
-  event_type: String!
-  """
-  The webhook URL for this event (max 2048 characters)
-  """
-  webhook_url: String!
-  """
-  Whether the subscription is synchronous (defaults to false)
-  """
-  is_sync: Boolean
-}
-
-"""
-A lifecycle subscription configuration for an entity
-"""
-type LifecycleSubscriptionKind {
-  """
-  The subscription ID
-  """
-  id: ID
-  """
-  The entity ID (e.g., app feature ID)
-  """
-  entity_id: ID
-  """
-  The type of entity (e.g., "appFeature")
-  """
-  entity_type: String
-  """
-  The lifecycle event type (e.g., "AppFeatureColumn:create")
-  """
-  event_type: String
-  """
-  The webhook URL for notifications
-  """
-  webhook_url: String
-  """
-  Whether the subscription is synchronous
-  """
-  is_sync: Boolean
-  """
-  When the subscription was created
-  """
-  created_at: Date
-  """
-  When the subscription was last updated
-  """
-  updated_at: Date
-}
-
-"""
-Input for updating an app feature with its associated data and release information.
-"""
-input UpdateAppFeatureInput {
-  """
-  The app feature data to update. Structure is dynamic per feature type. Any iconUrl/logoUrl/thumbnailUrl (including nested under headerConfig) must be an HTTPS URL or Vibe icon name.
-  """
-  data: JSON
-  """
-  The deployment data to update. https://developer.monday.com/apps/docs/deploy-your-app
-  """
-  deployment: AppFeatureReleaseInput
-}
-
-"""
-Input for updating an existing app. Creates draft version for live apps.
-"""
-input UpdateAppInput {
-  """
-  The display name of the app
-  """
-  name: String
-  """
-  App visibility type
-  """
-  kind: AppKind
-  """
-  Detailed description of the app
-  """
-  description: String
-  """
-  URL-friendly identifier (only settable if app has no existing slug)
-  """
-  slug: String
-  """
-  Array of permission scopes (replaces existing permissions)
-  """
-  permissions: [AppPermission!]
-  """
-  Webhook endpoint URL
-  """
-  webhook_url: String
-  """
-  Array of user IDs with access (replaces existing collaborators)
-  """
-  collaborators: [ID!]
-}
-
-"""
-Input for updating lifecycle subscriptions for an entity
-"""
-input UpdateLifecycleSubscriptionsInput {
-  """
-  List of lifecycle event configurations (must have unique eventType values)
-  """
-  lifecycle_events: [LifecycleEventInput!]!
-}
-
-"""
-Structured result data for a completed or partially-completed operation
-"""
-type AsyncJobResult {
-  """
-  Total items in the operation
-  """
-  total: Int
-  """
-  Successfully processed items
-  """
-  succeeded: Int
-  """
-  Items that failed
-  """
-  failed: Int
-  """
-  Operation-specific details (failed item IDs, report URLs, etc.)
-  """
-  details: JSON
-}
-
-"""
-Status information for an async job
-"""
-type AsyncJobStatus {
-  """
-  Unique job identifier
-  """
-  id: ID
-  """
-  Current job status
-  """
-  status: JobState
-  """
-  When the job was created (ISO 8601)
-  """
-  created_at: String
-  """
-  When the job was last updated (ISO 8601)
-  """
-  updated_at: String
-  """
-  Error description if the job failed
-  """
-  error: String
-  """
-  Structured result data for completed or partially-completed operations
-  """
-  result: AsyncJobResult
-}
-
-"""
-Status of an async job
-"""
-enum JobState {
-  """
-  Job is queued but not yet started
-  """
-  PENDING
-  """
-  Job is actively executing
-  """
-  RUNNING
-  """
-  Job completed successfully
-  """
-  COMPLETED
-  """
-  Job failed
-  """
-  FAILED
-  """
-  Job expired before completion
-  """
-  EXPIRED
-  """
-  Job was cancelled
-  """
-  CANCELLED
-}
-
-"""
-The central type in the Monday.com Objects Platform, representing any entity in the system. This unified type can represent instances of boards, docs, dashboards, workflows, and specialized objects. The specific type of an object is determined by its object_type_unique_key.
-"""
-type Object {
-  """
-  The unique identifier of the object. Can be used to reference this specific object in queries and mutations.
-  """
-  id: String
-  """
-  The display name of the object. This is what appears in the Monday.com interface.
-  """
-  name: String
-  """
-  Optional description of the object, providing additional context about its purpose or contents.
-  """
-  description: String
-  """
-  The kind/visibility setting of the object (private, public, share). Determines who can access it.
-  """
-  privacy_kind: String
-  """
-  The ID of the folder containing this object, if the object is organized in a folder structure.
-  """
-  folder_id: String
-  """
-  Timestamp of when the object was last updated. Format is ISO 8601.
-  """
-  updated_at: String
-  """
-  The current state of the object. Determines visibility in the interface.
-  """
-  state: String
-  """
-  The ID of the user who created this object. Useful for tracking object origin.
-  """
-  creator: String
-  """
-  The ID of the workspace containing this object. Null indicates the object is in the main workspace.
-  """
-  workspace_id: String
-  """
-  List of users who are owners of this object. Owners have full control permissions.
-  """
-  owners: [User!]
-  """
-  List of users who are subscribers to this object. Subscribers receive notifications about changes.
-  """
-  subscribers: [User!]
-  """
-  Relations for this object
-  """
-  relations(kind: RelationKind, direction: RelationDirection = OUTGOING): [ObjectRelation!]
-}
-
-"""
-Response for object operations indicating success or failure
-"""
-type ObjectOperationResponse {
-  """
-  Indicates whether the operation was successful
-  """
-  success: Boolean
-}
-
-"""
-Represents a relation between two objects
-"""
-type ObjectRelation {
-  """
-  Unique identifier for the relation
-  """
-  id: ID
-  """
-  ID of the source object in the relation
-  """
-  source_object_id: ID
-  """
-  ID of the target object in the relation
-  """
-  target_id: ID
-  """
-  Type of the target object (board or dashboard)
-  """
-  target_object_type: TargetObject
-  """
-  Kind of the relation
-  """
-  kind: String
-}
-
-"""
-Input for creating object relations
-"""
-input ObjectRelationInput {
-  """
-  Kind of the relation
-  """
-  kind: RelationKind!
-  """
-  ID of the target object
-  """
-  target_id: ID!
-  """
-  Type of the target object (defaults to "board")
-  """
-  target_object_type: TargetObject = BOARD
-}
-
-"""
-The state of the object.
-"""
-enum ObjectState {
-  """
-  The object is active.
-  """
-  ACTIVE
-  """
-  The object is archived.
-  """
-  ARCHIVED
-  """
-  The object is deleted.
-  """
-  DELETED
-}
-
-"""
-Represents object type unique key and metadata.
-"""
-type ObjectTypeUniqueKey {
-  """
-  The name of the app that provides this object type.
-  """
-  app_name: String
-  """
-  The name of the app feature object type (e.g., 'Workflow', 'Capacity manager').
-  """
-  app_feature_name: String
-  """
-  A short description of what this object type represents.
-  """
-  description: String
-  """
-  The unique identifier for the object type, formatted as 'app_slug::app_feature_slug'
-  """
-  object_type_unique_key: String
-}
-
-"""
-Defines the sorting order for returned objects in the objects query.
-"""
-enum OrderBy {
-  """
-  Sort objects by their creation date, from newest to oldest.
-  """
-  CREATED_AT
-  """
-  Sort objects by when they were last used, from most recent to least recent.
-  """
-  USED_AT
-}
-
-"""
-The direction of the relation from the object perspective
-"""
-enum RelationDirection {
-  """
-  Relations where the object is the source
-  """
-  OUTGOING
-  """
-  Relations where the object is the target
-  """
-  INCOMING
-}
-
-"""
-The kind/type of relation between objects
-"""
-enum RelationKind {
-  """
-  Alias relation type
-  """
-  ALIAS
-  """
-  Dependency relation type
-  """
-  DEPENDENCY
-}
-
-"""
-Defines the type of the user's role as members of the object
-"""
-enum SubscriberKind {
-  """
-  User will be added as an owner of the object, granting them full control permissions.
-  """
-  OWNER
-  """
-  User will be added as a subscriber to the object, receiving notifications about changes.
-  """
-  SUBSCRIBER
-}
-
-"""
-The type of target object for a relation
-"""
-enum TargetObject {
-  """
-  Board object type
-  """
-  BOARD
-  """
-  Dashboard object type
-  """
-  DASHBOARD
-}
-
-"""
-Input for updating an object
-"""
-input UpdateObjectInput {
-  """
-  The new name for the object.
-  """
-  name: String
-  """
-  The new description for the object
-  """
-  description: String
-  """
-  The new privacy kind for the object.
-  """
-  privacy_kind: PrivacyKind
-  """
-  Optional relations to add to the object
-  """
-  relations: [ObjectRelationInput!]
+  summary: ReactionSummary
 }
 
 """
@@ -14784,230 +13806,6 @@ type UpsertEntityIdMappingsResult {
 }
 
 """
-Input type for adding an object to a hierarchy list
-"""
-input CreateFavoriteInput {
-  """
-  The object to add to the list
-  """
-  object: HierarchyObjectIDInputType!
-  """
-  The name of the object
-  """
-  name: String
-  """
-  The position where to add the object
-  """
-  newPosition: ObjectDynamicPositionInput
-}
-
-"""
-Represents the response when adding an object to a list
-"""
-type CreateFavoriteResultType {
-  """
-  The favorite item that was created
-  """
-  favorite: GraphqlHierarchyObjectItem
-  """
-  If the object that was created is a folder, this is extra data about the folder
-  """
-  folder: GraphqlFolder
-}
-
-"""
-Input type for removing an object from favorites
-"""
-input DeleteFavoriteInput {
-  """
-  The object to remove from favorites
-  """
-  object: HierarchyObjectIDInputType!
-}
-
-"""
-Result type for removing an object from favorites
-"""
-type DeleteFavoriteInputResultType {
-  """
-  Whether the object was successfully removed
-  """
-  success: Boolean
-}
-
-"""
-Represents a folder in the hierarchy
-"""
-type GraphqlFolder {
-  """
-  The unique identifier of the folder
-  """
-  id: ID
-  """
-  The account identifier this folder belongs to
-  """
-  accountId: ID
-  """
-  The name of the folder
-  """
-  name: String
-  """
-  The timestamp when this folder was created
-  """
-  createdAt: Date
-  """
-  The timestamp when this folder was last updated
-  """
-  updatedAt: Date
-  """
-  The user who created this folder
-  """
-  createdBy: ID
-  """
-  The app feature slug associated with this folder
-  """
-  app_feature_slug: String
-}
-
-"""
-Represents an item in favorites
-"""
-type GraphqlHierarchyObjectItem {
-  """
-  The unique identifier of the hierarchy item
-  """
-  id: ID
-  """
-  The account identifier this item belongs to
-  """
-  accountId: ID
-  """
-  The object identifier and type
-  """
-  object: HierarchyObjectID
-  """
-  The folder identifier if the item is contained within a folder
-  """
-  folderId: ID
-  """
-  The position of the item within its list or folder
-  """
-  position: Float
-  """
-  The timestamp when this item was created
-  """
-  createdAt: Date
-  """
-  The timestamp when this item was last updated
-  """
-  updatedAt: Date
-}
-
-"""
-Represents a monday object.
-"""
-enum GraphqlMondayObject {
-  """
-  A monday.com board
-  """
-  Board
-  """
-  A monday.com folder
-  """
-  Folder
-  """
-  Aggregates data from one or more boards.
-  """
-  Dashboard
-  """
-  A monday.com workspace
-  """
-  Workspace
-}
-
-"""
-Represents a monday object identifier with its type
-"""
-type HierarchyObjectID {
-  """
-  The unique identifier of the object
-  """
-  id: ID
-  """
-  The type of the object
-  """
-  type: GraphqlMondayObject
-}
-
-"""
-Input type for identifying a favorites object by its ID and type
-"""
-input HierarchyObjectIDInputType {
-  """
-  The ID of the object
-  """
-  id: ID!
-  """
-  The type of the object
-  """
-  type: GraphqlMondayObject!
-}
-
-"""
-Types of lists in hierarchyMS
-"""
-enum ListType {
-  """
-  A personal list owned by a user
-  """
-  PersonalList
-  """
-  A workspace-level list
-  """
-  Workspace
-  """
-  A customized list with specific settings
-  """
-  CustomizedList
-}
-
-input ObjectDynamicPositionInput {
-  """
-  The previous object in the list
-  """
-  prevObject: HierarchyObjectIDInputType
-  """
-  The next object in the list
-  """
-  nextObject: HierarchyObjectIDInputType
-}
-
-"""
-Represents the response when adding an object to a list
-"""
-type UpdateFavoriteResultType {
-  """
-  The favorite item that its position was updated
-  """
-  favorite: GraphqlHierarchyObjectItem
-}
-
-input UpdateObjectHierarchyPositionInput {
-  """
-  The favorite's object to update
-  """
-  object: HierarchyObjectIDInputType!
-  """
-  The new folder ID to move the object to, if necessary
-  """
-  newFolder: ID
-  """
-  The new position for the object
-  """
-  newPosition: ObjectDynamicPositionInput
-}
-
-"""
 Output format for connected items (Connect Boards) column values in CSV exports.
 """
 enum ConnectedItemColumnFormat {
@@ -17019,196 +15817,6 @@ type WidgetsSurface {
   The JSON Schema used as the data structure for widgets surface generation.
   """
   data_structure: JSON
-}
-
-"""
-A chat message.
-"""
-type Message {
-  """
-  Unique message identifier (UUID).
-  """
-  id: ID
-  """
-  ID of the channel this message belongs to.
-  """
-  channel_id: ID
-  """
-  User or agent ID of the sender.
-  """
-  sender_user_id: ID
-  """
-  Whether the sender is a human user or an AI agent.
-  """
-  sender_type: MessageSenderType
-  """
-  Structured message content (text blocks, mentions, attachments). Uses JSON scalar — a typed MessageContent input type will be added in a future version.
-  """
-  content: JSON
-  """
-  ISO 8601 timestamp when the message was sent.
-  """
-  created_at: ISO8601DateTime
-  """
-  Whether the message body has been edited after it was originally sent.
-  """
-  is_edited: Boolean
-  """
-  Categorizes the message — STANDARD messages or AGENT_ERROR system notifications.
-  """
-  message_type: MessageType
-  """
-  Aggregated reactions on this message, one entry per distinct emoji.
-  """
-  reactions: [ReactionSummary!]
-  """
-  Thread preview for this message when it is a root with at least one reply. Null for replies and for roots with no replies yet.
-  """
-  thread_session_metadata: ThreadSessionMetadata
-}
-
-"""
-Identifies who sent a message.
-"""
-enum MessageSenderType {
-  """
-  A human user.
-  """
-  USER
-  """
-  An AI agent.
-  """
-  AGENT
-}
-
-"""
-Categorizes the purpose of a message.
-"""
-enum MessageType {
-  """
-  A regular chat message.
-  """
-  STANDARD
-  """
-  A system notification recorded when an agent fails to respond.
-  """
-  AGENT_ERROR
-}
-
-"""
-A cursor-paginated page of messages, ordered newest-first.
-"""
-type MessagesPage {
-  """
-  Messages in this page, ordered newest-first.
-  """
-  messages: [Message!]
-  """
-  Pass as the cursor argument in a subsequent request to fetch the next (older) page. Null when there are no more messages.
-  """
-  cursor: String
-}
-
-"""
-Aggregated reaction summary for a single emoji on a message.
-"""
-type ReactionSummary {
-  """
-  The emoji character.
-  """
-  emoji: String
-  """
-  Number of users who reacted with this emoji.
-  """
-  count: Int
-  """
-  IDs of users who reacted with this emoji.
-  """
-  user_ids: [ID!]
-}
-
-"""
-Parameters for sending a message to a channel.
-"""
-input SendMessageInput {
-  """
-  ID of the channel to send the message to.
-  """
-  channel_id: ID!
-  """
-  Client-generated UUID for this message. Re-sending the same message_id is idempotent — the original message is returned without creating a duplicate. If omitted, a UUID is generated server-side (retries will not be idempotent).
-  """
-  message_id: ID
-  """
-  Structured message content (text blocks and mentions). Must conform to the MessageContent schema from @mondaydotcomorg/chat-contracts.
-  """
-  content: JSON!
-  """
-  UUIDs returned by completed channel uploads. Supports up to 10 attachments per message.
-  """
-  asset_ids: [ID!]
-  """
-  ID of the thread session to post into. When provided, this message is added to that thread instead of the channel timeline.
-  """
-  thread_session_id: ID
-}
-
-"""
-Thread metadata for a root message — present only when the message has at least one reply.
-"""
-type ThreadSessionMetadata {
-  """
-  ID of the thread container.
-  """
-  thread_session_id: ID
-  """
-  ID of the root message this thread hangs off.
-  """
-  root_message_id: ID
-  """
-  Number of non-deleted replies in the thread (≥1 when present).
-  """
-  reply_count: Int
-  """
-  ISO 8601 timestamp of the most recent reply.
-  """
-  last_reply_at: ISO8601DateTime
-  """
-  IDs of the first up-to-5 distinct repliers, ordered by their earliest reply.
-  """
-  participant_user_ids: [ID!]
-}
-
-"""
-Parameters for toggling a reaction on a message.
-"""
-input ToggleReactionInput {
-  """
-  ID of the channel containing the message.
-  """
-  channel_id: ID!
-  """
-  UUID of the message to react to.
-  """
-  message_id: ID!
-  """
-  Emoji character to toggle on the message (e.g. "👍"). Adding it again removes it.
-  """
-  emoji: String!
-}
-
-"""
-Result of toggling a reaction on a message.
-"""
-type ToggleReactionResult {
-  """
-  True if the reaction was added; false if it was removed.
-  """
-  added: Boolean
-  """
-  Updated aggregate for this emoji after the toggle.
-  """
-  summary: ReactionSummary
 }
 
 """
@@ -20161,6 +18769,88 @@ type RunPromptResult {
 }
 
 """
+Structured result data for a completed or partially-completed operation
+"""
+type AsyncJobResult {
+  """
+  Total items in the operation
+  """
+  total: Int
+  """
+  Successfully processed items
+  """
+  succeeded: Int
+  """
+  Items that failed
+  """
+  failed: Int
+  """
+  Operation-specific details (failed item IDs, report URLs, etc.)
+  """
+  details: JSON
+}
+
+"""
+Status information for an async job
+"""
+type AsyncJobStatus {
+  """
+  Unique job identifier
+  """
+  id: ID
+  """
+  Current job status
+  """
+  status: JobState
+  """
+  When the job was created (ISO 8601)
+  """
+  created_at: String
+  """
+  When the job was last updated (ISO 8601)
+  """
+  updated_at: String
+  """
+  Error description if the job failed
+  """
+  error: String
+  """
+  Structured result data for completed or partially-completed operations
+  """
+  result: AsyncJobResult
+}
+
+"""
+Status of an async job
+"""
+enum JobState {
+  """
+  Job is queued but not yet started
+  """
+  PENDING
+  """
+  Job is actively executing
+  """
+  RUNNING
+  """
+  Job completed successfully
+  """
+  COMPLETED
+  """
+  Job failed
+  """
+  FAILED
+  """
+  Job expired before completion
+  """
+  EXPIRED
+  """
+  Job was cancelled
+  """
+  CANCELLED
+}
+
+"""
 Aggregated result of synchronously loading all widget data for a dashboard.
 """
 type DashboardDataResult {
@@ -21485,6 +20175,852 @@ type OnlineMetricRunResult {
   Why the metric could not be run. Null when it was run.
   """
   error: OnlineMetricRunError
+}
+
+"""
+Response object for app deletion operations
+"""
+type AppDeletionResponse {
+  """
+  Whether the deletion was successful
+  """
+  success: Boolean
+  """
+  Deletion result message
+  """
+  message: String
+}
+
+"""
+Response from querying the apps documentation AI.
+"""
+type AppDocumentationAiResponse {
+  """
+  Unique identifier for this query response.
+  """
+  id: ID
+  """
+  The original question that was asked.
+  """
+  question: String
+  """
+  The AI-generated answer based on the documentation.
+  """
+  answer: String!
+  """
+  The conversation ID for follow-up queries.
+  """
+  conversation_id: ID
+}
+
+"""
+Represents a relation between two app features in an app version.
+"""
+type AppFeatureRelation {
+  """
+  Unique identifier of the app feature relation.
+  """
+  id: ID!
+  """
+  Date when the relation was created.
+  """
+  created_at: Date!
+  """
+  Date when the relation was last updated.
+  """
+  updated_at: Date!
+  """
+  The ID of the source app feature for this relation.
+  """
+  source_id: ID
+  """
+  The reference ID of the target app feature for this relation.
+  """
+  target_reference_id: ID
+  """
+  The name of the app feature relation.
+  """
+  name: String
+  """
+  The type of the app feature relation.
+  """
+  type: AppFeatureRelationKind
+  """
+  Additional metadata for this app feature relation.
+  """
+  data: JSON
+}
+
+"""
+The kind of the app feature relation.
+"""
+enum AppFeatureRelationKind {
+  """
+  Dependency relation between app features.
+  """
+  DEPENDENCY
+  """
+  Hosting relation between app features.
+  """
+  HOSTING
+}
+
+"""
+Input for app feature release data.
+"""
+input AppFeatureReleaseDataInput {
+  """
+  The URL for the release.
+  """
+  url: String
+}
+
+"""
+Input for updating an app feature release.
+"""
+input AppFeatureReleaseInput {
+  """
+  The hosting type for the release. The app release category will be automatically determined based on this value.
+  """
+  kind: AppFeatureReleaseKind
+  """
+  The data of the release.
+  """
+  data: AppFeatureReleaseDataInput
+}
+
+"""
+The hosting type for the app feature release
+"""
+enum AppFeatureReleaseKind {
+  """
+  Server-side application hosted on monday code infrastructure
+  """
+  SERVER_SIDE_CODE
+  """
+  Client-side application deployed via monday.com CLI
+  """
+  CLIENT_SIDE_CODE
+  """
+  Externally hosted application loaded via iframe
+  """
+  EXTERNAL_HOSTING
+}
+
+type AppFeatureType {
+  id: ID!
+  created_at: Date
+  updated_at: Date
+  """
+  The name of the app feature
+  """
+  name: String
+  """
+  The app feature app id
+  """
+  app_id: ID
+  """
+  The reference ID of the app feature
+  """
+  reference_id: ID
+  """
+  The type of the app feature
+  """
+  type: String
+  """
+  The data of the app feature. Icon/logo fields (iconUrl, logoUrl, etc., including nested headerConfig.*.iconUrl) must be HTTPS URLs or Vibe icon names.
+  """
+  data: JSON
+  """
+  The deployment information for the app feature
+  """
+  deployment: JSON
+}
+
+"""
+The type of the app feature.
+"""
+enum AppFeatureTypeE {
+  """
+  OAUTH
+  """
+  OAUTH
+  """
+  BOARD_VIEW
+  """
+  BOARD_VIEW
+  """
+  INTEGRATION
+  """
+  INTEGRATION
+  """
+  SOLUTION
+  """
+  SOLUTION
+  """
+  ITEM_VIEW
+  """
+  ITEM_VIEW
+  """
+  DASHBOARD_WIDGET
+  """
+  DASHBOARD_WIDGET
+  """
+  ACCOUNT_SETTINGS_VIEW
+  """
+  ACCOUNT_SETTINGS_VIEW
+  """
+  DOC_ACTIONS
+  """
+  DOC_ACTIONS
+  """
+  OBJECT
+  """
+  OBJECT
+  """
+  WORKSPACE_VIEW
+  """
+  WORKSPACE_VIEW
+  """
+  AI
+  """
+  AI
+  """
+  AI_BOARD_MAIN_MENU_HEADER
+  """
+  AI_BOARD_MAIN_MENU_HEADER
+  """
+  AI_ITEM_UPDATE_ACTIONS
+  """
+  AI_ITEM_UPDATE_ACTIONS
+  """
+  AI_DOC_SLASH_COMMAND
+  """
+  AI_DOC_SLASH_COMMAND
+  """
+  AI_DOC_CONTEXTUAL_MENU
+  """
+  AI_DOC_CONTEXTUAL_MENU
+  """
+  AI_DOC_QUICK_START
+  """
+  AI_DOC_QUICK_START
+  """
+  AI_DOC_TOP_BAR
+  """
+  AI_DOC_TOP_BAR
+  """
+  COLUMN_TEMPLATE
+  """
+  COLUMN_TEMPLATE
+  """
+  AI_IC_ASSISTANT_HELP_CENTER
+  """
+  AI_IC_ASSISTANT_HELP_CENTER
+  """
+  APP_WIZARD
+  """
+  APP_WIZARD
+  """
+  GROUP_MENU_ACTION
+  """
+  GROUP_MENU_ACTION
+  """
+  ITEM_MENU_ACTION
+  """
+  ITEM_MENU_ACTION
+  """
+  NOTIFICATION_KIND
+  """
+  NOTIFICATION_KIND
+  """
+  NOTIFICATION_SETTING_KIND
+  """
+  NOTIFICATION_SETTING_KIND
+  """
+  BLOCK
+  """
+  BLOCK
+  """
+  ITEM_BATCH_ACTION
+  """
+  ITEM_BATCH_ACTION
+  """
+  AI_FORMULA
+  """
+  AI_FORMULA
+  """
+  AI_ITEM_EMAILS_AND_ACTIVITIES_ACTIONS
+  """
+  AI_ITEM_EMAILS_AND_ACTIVITIES_ACTIONS
+  """
+  AI_EMAILS_AND_ACTIVITIES_HEADER_ACTIONS
+  """
+  AI_EMAILS_AND_ACTIVITIES_HEADER_ACTIONS
+  """
+  FIELD_TYPE
+  """
+  FIELD_TYPE
+  """
+  PRODUCT
+  """
+  PRODUCT
+  """
+  PRODUCT_VIEW
+  """
+  PRODUCT_VIEW
+  """
+  BOARD_COLUMN_ACTION
+  """
+  BOARD_COLUMN_ACTION
+  """
+  BOARD_COLUMN_EXTENSION
+  """
+  BOARD_COLUMN_EXTENSION
+  """
+  PACKAGED_BLOCK
+  """
+  PACKAGED_BLOCK
+  """
+  CREDENTIALS
+  """
+  CREDENTIALS
+  """
+  TOPBAR
+  """
+  TOPBAR
+  """
+  WORKFLOW_TEMPLATE
+  """
+  WORKFLOW_TEMPLATE
+  """
+  COLUMN
+  """
+  COLUMN
+  """
+  SUB_WORKFLOW
+  """
+  SUB_WORKFLOW
+  """
+  BOARD_HEADER_ACTION
+  """
+  BOARD_HEADER_ACTION
+  """
+  DIALOG
+  """
+  DIALOG
+  """
+  DATA_ENTITY
+  """
+  DATA_ENTITY
+  """
+  SYNCABLE_RESOURCE
+  """
+  SYNCABLE_RESOURCE
+  """
+  AI_AGENT
+  """
+  AI_AGENT
+  """
+  SURFACE_VIEW
+  """
+  SURFACE_VIEW
+  """
+  GROWTH_CONFIG
+  """
+  GROWTH_CONFIG
+  """
+  MODAL
+  """
+  MODAL
+  """
+  ADMIN_VIEW
+  """
+  ADMIN_VIEW
+  """
+  DIGITAL_WORKER
+  """
+  DIGITAL_WORKER
+  """
+  AI_AGENT_SKILL
+  """
+  AI_AGENT_SKILL
+  """
+  SKILL
+  """
+  SKILL
+  """
+  MCP_SERVER
+  """
+  MCP_SERVER
+  """
+  VIBE_OBJECT
+  """
+  VIBE_OBJECT
+  """
+  VIBE_ITEM_VIEW
+  """
+  VIBE_ITEM_VIEW
+  """
+  AI_PLATFORM_AGENT
+  """
+  AI_PLATFORM_AGENT
+}
+
+"""
+The visibility type of an app
+"""
+enum AppKind {
+  """
+  App is private and only visible to the account that created it
+  """
+  PRIVATE
+  """
+  App is public and can be shared and installed by other accounts
+  """
+  PUBLIC
+}
+
+"""
+Permitted OAuth scopes for apps
+"""
+enum AppPermission {
+  """
+  Permission scope: me:read
+  """
+  ME_READ
+  """
+  Permission scope: boards:read
+  """
+  BOARDS_READ
+  """
+  Permission scope: boards:write
+  """
+  BOARDS_WRITE
+  """
+  Permission scope: workspaces:read
+  """
+  WORKSPACES_READ
+  """
+  Permission scope: workspaces:write
+  """
+  WORKSPACES_WRITE
+  """
+  Permission scope: users:read
+  """
+  USERS_READ
+  """
+  Permission scope: users:write
+  """
+  USERS_WRITE
+  """
+  Permission scope: account:read
+  """
+  ACCOUNT_READ
+  """
+  Permission scope: updates:read
+  """
+  UPDATES_READ
+  """
+  Permission scope: updates:write
+  """
+  UPDATES_WRITE
+  """
+  Permission scope: tags:read
+  """
+  TAGS_READ
+  """
+  Permission scope: assets:read
+  """
+  ASSETS_READ
+  """
+  Permission scope: teams:read
+  """
+  TEAMS_READ
+  """
+  Permission scope: teams:write
+  """
+  TEAMS_WRITE
+  """
+  Permission scope: departments:read
+  """
+  DEPARTMENTS_READ
+  """
+  Permission scope: departments:write
+  """
+  DEPARTMENTS_WRITE
+  """
+  Permission scope: notifications:write
+  """
+  NOTIFICATIONS_WRITE
+  """
+  Permission scope: webhooks:write
+  """
+  WEBHOOKS_WRITE
+  """
+  Permission scope: webhooks:read
+  """
+  WEBHOOKS_READ
+  """
+  Permission scope: docs:read
+  """
+  DOCS_READ
+  """
+  Permission scope: docs:write
+  """
+  DOCS_WRITE
+}
+
+"""
+The current state of an app based on its version status
+"""
+enum AppStatus {
+  """
+  App is in draft state and not yet published
+  """
+  DRAFT
+  """
+  App has a live published version
+  """
+  LIVE
+}
+
+type AppType {
+  id: ID!
+  created_at: Date
+  updated_at: Date
+  """
+  The app name
+  """
+  name: String
+  """
+  The API app ID
+  """
+  api_app_id: ID
+  """
+  The client ID used to identify the app for OAuth and API access
+  """
+  client_id: String
+  """
+  The app photo URL
+  """
+  photo_url: String
+  """
+  The app photo URL for small size
+  """
+  photo_url_small: String
+  """
+  The app kind
+  """
+  kind: AppKind
+  """
+  All versions of this app with their current status. Use this to poll promotion progress.
+  """
+  versions: [DeveloperAppVersion!]
+  """
+  The app status (i.e. is live?)
+  """
+  status: AppStatus
+  """
+  The latest version type
+  """
+  version_type: String
+  """
+  The description of the app
+  """
+  description: String
+  """
+  The URL-friendly identifier
+  """
+  slug: String
+  """
+  The array of permission scopes
+  """
+  permissions: [String!]
+  """
+  The webhook endpoint URL
+  """
+  webhook_url: String
+  """
+  The user who created the app
+  """
+  created_by: ID
+  """
+  The app account ID
+  """
+  account_id: ID
+  """
+  The app collaborators
+  """
+  collaborators: [User!]
+  """
+  The apps' features
+  """
+  features(live_version_only: Boolean = false, limit: Int = 25, page: Int = 1): [AppFeatureType!]
+}
+
+"""
+The lifecycle status of an app version
+"""
+enum AppVersionStatus {
+  """
+  Version is in development and not yet live
+  """
+  DRAFT
+  """
+  Version is live and available to users
+  """
+  LIVE
+  """
+  Version has been superseded by a newer version
+  """
+  DEPRECATED
+  """
+  Version is in the process of being promoted
+  """
+  PROMOTING
+}
+
+"""
+Input for creating an app feature relation.
+"""
+input CreateAppFeatureRelationInput {
+  """
+  The ID of the source app feature for this relation.
+  """
+  app_feature_id: ID!
+  """
+  The app feature full slug of the target app feature.
+  """
+  target_app_feature_slug: String!
+  """
+  The type of the app feature relation.
+  """
+  type: AppFeatureRelationKind!
+  """
+  The name of the relation.
+  """
+  name: String
+  """
+  Additional metadata for this relation.
+  """
+  data: JSON
+}
+
+"""
+Input for creating an app with its configuration data.
+"""
+input CreateAppInput {
+  """
+  The display name of the app
+  """
+  name: String!
+  """
+  App visibility type
+  """
+  kind: AppKind
+  """
+  Detailed description of the app
+  """
+  description: String
+  """
+  URL-friendly identifier in the format {account_slug}_{app_slug}. Must contain only letters, numbers, dashes, and underscores. Example: "account-slug_my-scheduler"
+  """
+  slug: String
+  """
+  Array of permission scopes
+  """
+  permissions: [AppPermission!]
+  """
+  Webhook endpoint URL
+  """
+  webhook_url: String
+  """
+  Array of user IDs with access
+  """
+  collaborators: [ID!]
+}
+
+"""
+Response object for app creation operations, including app data and API credentials
+"""
+type CreateAppResponse {
+  """
+  The app's ID
+  """
+  id: ID
+  """
+  The app's API app ID
+  """
+  api_app_id: ID
+  """
+  The app's client ID
+  """
+  client_id: String
+  """
+  The app's client secret
+  """
+  client_secret: String
+  """
+  The app's signing secret used for webhook signature verification
+  """
+  signing_secret: String
+}
+
+"""
+An app version
+"""
+type DeveloperAppVersion {
+  """
+  The unique identifier of the app version
+  """
+  id: ID
+  """
+  The current lifecycle status of this app version
+  """
+  status: AppVersionStatus
+}
+
+"""
+Input for installing an app on the current account.
+"""
+input InstallAppInput {
+  """
+  The app identifier (numeric ID or slug)
+  """
+  app_identifier: ID!
+  """
+  Optional list of workspace IDs to restrict app access to specific workspaces
+  """
+  permitted_workspaces: [ID!]
+}
+
+"""
+Response object for app installation
+"""
+type InstallAppResponse {
+  """
+  The installed app identifier
+  """
+  app_id: ID
+  """
+  Whether a new install was created (false if app was already installed)
+  """
+  created: Boolean
+}
+
+"""
+Input for a single lifecycle event subscription
+"""
+input LifecycleEventInput {
+  """
+  The lifecycle event type (e.g., "AppFeatureColumn:create")
+  """
+  event_type: String!
+  """
+  The webhook URL for this event (max 2048 characters)
+  """
+  webhook_url: String!
+  """
+  Whether the subscription is synchronous (defaults to false)
+  """
+  is_sync: Boolean
+}
+
+"""
+A lifecycle subscription configuration for an entity
+"""
+type LifecycleSubscriptionKind {
+  """
+  The subscription ID
+  """
+  id: ID
+  """
+  The entity ID (e.g., app feature ID)
+  """
+  entity_id: ID
+  """
+  The type of entity (e.g., "appFeature")
+  """
+  entity_type: String
+  """
+  The lifecycle event type (e.g., "AppFeatureColumn:create")
+  """
+  event_type: String
+  """
+  The webhook URL for notifications
+  """
+  webhook_url: String
+  """
+  Whether the subscription is synchronous
+  """
+  is_sync: Boolean
+  """
+  When the subscription was created
+  """
+  created_at: Date
+  """
+  When the subscription was last updated
+  """
+  updated_at: Date
+}
+
+"""
+Input for updating an app feature with its associated data and release information.
+"""
+input UpdateAppFeatureInput {
+  """
+  The app feature data to update. Structure is dynamic per feature type. Any iconUrl/logoUrl/thumbnailUrl (including nested under headerConfig) must be an HTTPS URL or Vibe icon name.
+  """
+  data: JSON
+  """
+  The deployment data to update. https://developer.monday.com/apps/docs/deploy-your-app
+  """
+  deployment: AppFeatureReleaseInput
+}
+
+"""
+Input for updating an existing app. Creates draft version for live apps, unless only collaborators are updated.
+"""
+input UpdateAppInput {
+  """
+  The display name of the app
+  """
+  name: String
+  """
+  App visibility type
+  """
+  kind: AppKind
+  """
+  Detailed description of the app
+  """
+  description: String
+  """
+  URL-friendly identifier (only settable if app has no existing slug)
+  """
+  slug: String
+  """
+  Array of permission scopes (replaces existing permissions)
+  """
+  permissions: [AppPermission!]
+  """
+  Webhook endpoint URL
+  """
+  webhook_url: String
+  """
+  Array of user IDs with access (replaces existing collaborators)
+  """
+  collaborators: [ID!]
+}
+
+"""
+Input for updating lifecycle subscriptions for an entity
+"""
+input UpdateLifecycleSubscriptionsInput {
+  """
+  List of lifecycle event configurations (must have unique eventType values)
+  """
+  lifecycle_events: [LifecycleEventInput!]!
 }
 
 type AggregateBasicAggregationResult {
@@ -29232,6 +28768,246 @@ enum TemplateType {
 }
 
 """
+The central type in the Monday.com Objects Platform, representing any entity in the system. This unified type can represent instances of boards, docs, dashboards, workflows, and specialized objects. The specific type of an object is determined by its object_type_unique_key.
+"""
+type Object {
+  """
+  The unique identifier of the object. Can be used to reference this specific object in queries and mutations.
+  """
+  id: String
+  """
+  The display name of the object. This is what appears in the Monday.com interface.
+  """
+  name: String
+  """
+  Optional description of the object, providing additional context about its purpose or contents.
+  """
+  description: String
+  """
+  The kind/visibility setting of the object (private, public, share). Determines who can access it.
+  """
+  privacy_kind: String
+  """
+  The ID of the folder containing this object, if the object is organized in a folder structure.
+  """
+  folder_id: String
+  """
+  Timestamp of when the object was last updated. Format is ISO 8601.
+  """
+  updated_at: String
+  """
+  The current state of the object. Determines visibility in the interface.
+  """
+  state: String
+  """
+  The ID of the user who created this object. Useful for tracking object origin.
+  """
+  creator: String
+  """
+  The ID of the workspace containing this object. Null indicates the object is in the main workspace.
+  """
+  workspace_id: String
+  """
+  List of users who are owners of this object. Owners have full control permissions.
+  """
+  owners: [User!]
+  """
+  List of users who are subscribers to this object. Subscribers receive notifications about changes.
+  """
+  subscribers: [User!]
+  """
+  Relations for this object
+  """
+  relations(kind: RelationKind, direction: RelationDirection = OUTGOING): [ObjectRelation!]
+}
+
+"""
+Response for object operations indicating success or failure
+"""
+type ObjectOperationResponse {
+  """
+  Indicates whether the operation was successful
+  """
+  success: Boolean
+}
+
+"""
+Represents a relation between two objects
+"""
+type ObjectRelation {
+  """
+  Unique identifier for the relation
+  """
+  id: ID
+  """
+  ID of the source object in the relation
+  """
+  source_object_id: ID
+  """
+  ID of the target object in the relation
+  """
+  target_id: ID
+  """
+  Type of the target object (board or dashboard)
+  """
+  target_object_type: TargetObject
+  """
+  Kind of the relation
+  """
+  kind: String
+}
+
+"""
+Input for creating object relations
+"""
+input ObjectRelationInput {
+  """
+  Kind of the relation
+  """
+  kind: RelationKind!
+  """
+  ID of the target object
+  """
+  target_id: ID!
+  """
+  Type of the target object (defaults to "board")
+  """
+  target_object_type: TargetObject = BOARD
+}
+
+"""
+The state of the object.
+"""
+enum ObjectState {
+  """
+  The object is active.
+  """
+  ACTIVE
+  """
+  The object is archived.
+  """
+  ARCHIVED
+  """
+  The object is deleted.
+  """
+  DELETED
+}
+
+"""
+Represents object type unique key and metadata.
+"""
+type ObjectTypeUniqueKey {
+  """
+  The name of the app that provides this object type.
+  """
+  app_name: String
+  """
+  The name of the app feature object type (e.g., 'Workflow', 'Capacity manager').
+  """
+  app_feature_name: String
+  """
+  A short description of what this object type represents.
+  """
+  description: String
+  """
+  The unique identifier for the object type, formatted as 'app_slug::app_feature_slug'
+  """
+  object_type_unique_key: String
+}
+
+"""
+Defines the sorting order for returned objects in the objects query.
+"""
+enum OrderBy {
+  """
+  Sort objects by their creation date, from newest to oldest.
+  """
+  CREATED_AT
+  """
+  Sort objects by when they were last used, from most recent to least recent.
+  """
+  USED_AT
+}
+
+"""
+The direction of the relation from the object perspective
+"""
+enum RelationDirection {
+  """
+  Relations where the object is the source
+  """
+  OUTGOING
+  """
+  Relations where the object is the target
+  """
+  INCOMING
+}
+
+"""
+The kind/type of relation between objects
+"""
+enum RelationKind {
+  """
+  Alias relation type
+  """
+  ALIAS
+  """
+  Dependency relation type
+  """
+  DEPENDENCY
+}
+
+"""
+Defines the type of the user's role as members of the object
+"""
+enum SubscriberKind {
+  """
+  User will be added as an owner of the object, granting them full control permissions.
+  """
+  OWNER
+  """
+  User will be added as a subscriber to the object, receiving notifications about changes.
+  """
+  SUBSCRIBER
+}
+
+"""
+The type of target object for a relation
+"""
+enum TargetObject {
+  """
+  Board object type
+  """
+  BOARD
+  """
+  Dashboard object type
+  """
+  DASHBOARD
+}
+
+"""
+Input for updating an object
+"""
+input UpdateObjectInput {
+  """
+  The new name for the object.
+  """
+  name: String
+  """
+  The new description for the object
+  """
+  description: String
+  """
+  The new privacy kind for the object.
+  """
+  privacy_kind: PrivacyKind
+  """
+  Optional relations to add to the object
+  """
+  relations: [ObjectRelationInput!]
+}
+
+"""
 Aggregates data from one or more boards.
 """
 type Dashboard {
@@ -34088,6 +33864,230 @@ type UnsaveAgentResult {
   The agent user id of the agent that was removed from the saved list
   """
   agent_user_id: ID
+}
+
+"""
+Input type for adding an object to a hierarchy list
+"""
+input CreateFavoriteInput {
+  """
+  The object to add to the list
+  """
+  object: HierarchyObjectIDInputType!
+  """
+  The name of the object
+  """
+  name: String
+  """
+  The position where to add the object
+  """
+  newPosition: ObjectDynamicPositionInput
+}
+
+"""
+Represents the response when adding an object to a list
+"""
+type CreateFavoriteResultType {
+  """
+  The favorite item that was created
+  """
+  favorite: GraphqlHierarchyObjectItem
+  """
+  If the object that was created is a folder, this is extra data about the folder
+  """
+  folder: GraphqlFolder
+}
+
+"""
+Input type for removing an object from favorites
+"""
+input DeleteFavoriteInput {
+  """
+  The object to remove from favorites
+  """
+  object: HierarchyObjectIDInputType!
+}
+
+"""
+Result type for removing an object from favorites
+"""
+type DeleteFavoriteInputResultType {
+  """
+  Whether the object was successfully removed
+  """
+  success: Boolean
+}
+
+"""
+Represents a folder in the hierarchy
+"""
+type GraphqlFolder {
+  """
+  The unique identifier of the folder
+  """
+  id: ID
+  """
+  The account identifier this folder belongs to
+  """
+  accountId: ID
+  """
+  The name of the folder
+  """
+  name: String
+  """
+  The timestamp when this folder was created
+  """
+  createdAt: Date
+  """
+  The timestamp when this folder was last updated
+  """
+  updatedAt: Date
+  """
+  The user who created this folder
+  """
+  createdBy: ID
+  """
+  The app feature slug associated with this folder
+  """
+  app_feature_slug: String
+}
+
+"""
+Represents an item in favorites
+"""
+type GraphqlHierarchyObjectItem {
+  """
+  The unique identifier of the hierarchy item
+  """
+  id: ID
+  """
+  The account identifier this item belongs to
+  """
+  accountId: ID
+  """
+  The object identifier and type
+  """
+  object: HierarchyObjectID
+  """
+  The folder identifier if the item is contained within a folder
+  """
+  folderId: ID
+  """
+  The position of the item within its list or folder
+  """
+  position: Float
+  """
+  The timestamp when this item was created
+  """
+  createdAt: Date
+  """
+  The timestamp when this item was last updated
+  """
+  updatedAt: Date
+}
+
+"""
+Represents a monday object.
+"""
+enum GraphqlMondayObject {
+  """
+  A monday.com board
+  """
+  Board
+  """
+  A monday.com folder
+  """
+  Folder
+  """
+  Aggregates data from one or more boards.
+  """
+  Dashboard
+  """
+  A monday.com workspace
+  """
+  Workspace
+}
+
+"""
+Represents a monday object identifier with its type
+"""
+type HierarchyObjectID {
+  """
+  The unique identifier of the object
+  """
+  id: ID
+  """
+  The type of the object
+  """
+  type: GraphqlMondayObject
+}
+
+"""
+Input type for identifying a favorites object by its ID and type
+"""
+input HierarchyObjectIDInputType {
+  """
+  The ID of the object
+  """
+  id: ID!
+  """
+  The type of the object
+  """
+  type: GraphqlMondayObject!
+}
+
+"""
+Types of lists in hierarchyMS
+"""
+enum ListType {
+  """
+  A personal list owned by a user
+  """
+  PersonalList
+  """
+  A workspace-level list
+  """
+  Workspace
+  """
+  A customized list with specific settings
+  """
+  CustomizedList
+}
+
+input ObjectDynamicPositionInput {
+  """
+  The previous object in the list
+  """
+  prevObject: HierarchyObjectIDInputType
+  """
+  The next object in the list
+  """
+  nextObject: HierarchyObjectIDInputType
+}
+
+"""
+Represents the response when adding an object to a list
+"""
+type UpdateFavoriteResultType {
+  """
+  The favorite item that its position was updated
+  """
+  favorite: GraphqlHierarchyObjectItem
+}
+
+input UpdateObjectHierarchyPositionInput {
+  """
+  The favorite's object to update
+  """
+  object: HierarchyObjectIDInputType!
+  """
+  The new folder ID to move the object to, if necessary
+  """
+  newFolder: ID
+  """
+  The new position for the object
+  """
+  newPosition: ObjectDynamicPositionInput
 }
 
 """
