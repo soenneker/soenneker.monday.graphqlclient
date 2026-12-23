@@ -33,4 +33,10 @@ public sealed partial class ChatMessageIntegrationBlock
     [JsonPropertyName("icon_url")]
     public string? IconUrl { get; init; }
 
+    /// <summary>
+    /// The MCP server URL, when the block is a custom MCP server
+    /// </summary>
+    [JsonPropertyName("mcp_server_url")]
+    public string? McpServerUrl { get; init; }
+
 }

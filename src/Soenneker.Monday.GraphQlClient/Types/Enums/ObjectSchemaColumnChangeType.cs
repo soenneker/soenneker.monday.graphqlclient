@@ -7,10 +7,24 @@ namespace Soenneker.Monday.GraphQlClient;
 /// </summary>
 public enum ObjectSchemaColumnChangeType
 {
+    /// <summary>
+    /// A column on the board that the schema lacks. Publish adds it to the schema.
+    /// </summary>
     CREATE,
 
+    /// <summary>
+    /// A column that differs between the board and the schema. Publish updates the schema.
+    /// </summary>
     UPDATE,
 
-    MISSINGFROMBOARD
+    /// <summary>
+    /// A schema column the board lacks. Informational: Publish does not remove it from the schema.
+    /// </summary>
+    MISSINGFROMBOARD,
+
+    /// <summary>
+    /// A published column deleted on the template board. Publish removes it from the schema and so from every board that follows it.
+    /// </summary>
+    DELETE
 
 }

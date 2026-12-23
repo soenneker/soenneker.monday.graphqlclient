@@ -10,7 +10,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class ObjectSchemaColumnChange
 {
     /// <summary>
-    /// The operation Publish will apply, or MISSING_FROM_BOARD for a schema column the board lacks.
+    /// The operation Publish will apply, or MISSING_FROM_BOARD for a schema column the board lacks. DELETE is a published column deleted on the template board: Publish removes it from the schema and so from every board that follows it.
     /// </summary>
     [JsonPropertyName("change_type")]
     public ObjectSchemaColumnChangeType ChangeType { get; init; }
@@ -34,7 +34,7 @@ public sealed partial class ObjectSchemaColumnChange
     public string? Title { get; init; }
 
     /// <summary>
-    /// Whether Publish applies this change. Schema columns missing from the board are never removed by Publish.
+    /// Whether Publish applies this change. Schema columns missing from the board are never removed by Publish; only a DELETE change removes a column.
     /// </summary>
     [JsonPropertyName("publishable")]
     public bool Publishable { get; init; }

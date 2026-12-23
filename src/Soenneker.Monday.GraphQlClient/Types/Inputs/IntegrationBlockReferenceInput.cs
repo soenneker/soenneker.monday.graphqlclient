@@ -33,4 +33,10 @@ public sealed partial class IntegrationBlockReferenceInput
     [JsonPropertyName("icon_url")]
     public string? IconUrl { get; init; }
 
+    /// <summary>
+    /// The MCP server URL, when the block is a custom MCP server — must be absolute https, otherwise it is dropped
+    /// </summary>
+    [JsonPropertyName("mcp_server_url")]
+    public string? McpServerUrl { get; init; }
+
 }
