@@ -29,6 +29,12 @@ public sealed partial class QueuedMessage
     public bool? IsChatMode { get; init; }
 
     /// <summary>
+    /// Whether this message was sent in plan mode
+    /// </summary>
+    [JsonPropertyName("is_plan_mode")]
+    public bool? IsPlanMode { get; init; }
+
+    /// <summary>
     /// LLM model selected for code generation
     /// </summary>
     [JsonPropertyName("model")]

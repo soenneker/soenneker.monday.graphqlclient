@@ -13,7 +13,7 @@ public enum ResourceAttributesErrorCode
     RESOURCENOTFOUND,
 
     /// <summary>
-    /// The change would leave the resource with more values than the attribute allows: 1 for a single-value attribute, 30 for a multi-value one.
+    /// The change would leave the resource with more values than the attribute allows: 1 for a single-value attribute, the limit in the attribute's description for a multi-value one.
     /// </summary>
     ATTRIBUTELIMITEXCEEDED,
 

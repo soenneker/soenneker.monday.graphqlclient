@@ -3,7 +3,7 @@
 namespace Soenneker.Monday.GraphQlClient;
 
 /// <summary>
-/// The sub type of a data view column: for mirror/lookup columns, the type of the column being displayed; `resource` for a resource connect-boards column.
+/// The sub type of a data view column: for mirror/lookup columns, the type of the column being displayed; for formula columns, the type of the value; `resource` for a resource connect-boards column.
 /// </summary>
 public enum DataViewColumnSubType
 {
@@ -92,6 +92,16 @@ public enum DataViewColumnSubType
     DirectDoc,
 
     Subtasks,
+
+    /// <summary>
+    /// A number value, as read back for a numbers mirror or formula.
+    /// </summary>
+    Numeric,
+
+    /// <summary>
+    /// A checkbox value, as read back for a checkbox mirror or formula.
+    /// </summary>
+    Boolean,
 
     /// <summary>
     /// A resource connect-boards column.

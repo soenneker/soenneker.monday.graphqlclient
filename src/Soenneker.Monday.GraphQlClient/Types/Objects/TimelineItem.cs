@@ -38,7 +38,7 @@ public sealed partial class TimelineItem
     public string? Title { get; init; }
 
     /// <summary>
-    /// The external ID of the custom activity of the timeline item.
+    /// The external ID of the custom activity of the timeline item. For customInternalApp items, this holds the internal app definition ID (e.g. serviceAIConversation, serviceAIReply).
     /// </summary>
     [JsonPropertyName("custom_activity_id")]
     public string? CustomActivityId { get; init; }

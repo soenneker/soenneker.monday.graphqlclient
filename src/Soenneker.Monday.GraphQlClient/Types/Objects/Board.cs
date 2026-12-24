@@ -29,6 +29,12 @@ public sealed partial class Board
     public List<Update>? Updates { get; init; }
 
     /// <summary>
+    /// The board's visible columns.
+    /// </summary>
+    [JsonPropertyName("columns")]
+    public List<Column>? Columns { get; init; }
+
+    /// <summary>
     /// The user's permission level for this board (view / edit).
     /// </summary>
     [JsonPropertyName("access_level")]
@@ -244,11 +250,5 @@ public sealed partial class Board
     /// </summary>
     [JsonPropertyName("manual_metadata")]
     public BoardManualMetadata? ManualMetadata { get; init; }
-
-    /// <summary>
-    /// The board's visible columns.
-    /// </summary>
-    [JsonPropertyName("columns")]
-    public List<Column>? Columns { get; init; }
 
 }
