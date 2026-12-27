@@ -19,7 +19,7 @@ public sealed partial class ItemsQueryRuleFilterInput
     public string? CompareAttribute { get; init; }
 
     [JsonPropertyName("operator")]
-    public ItemsQueryRuleOperator? @Operator { get; init; }
+    public ViewFilterRuleOperator? @Operator { get; init; }
 
     /// <summary>
     /// Whether column_id is a subitem column.

@@ -43,6 +43,11 @@ public enum UserRequestKind
     RequestToUpgradeBeforeAppsUnpublish,
 
     /// <summary>
+    /// Request to admins to upgrade to a plan that allows external users on a Vibe app
+    /// </summary>
+    RequestToUpgradeForExternalUsers,
+
+    /// <summary>
     /// Request to admins to publish a vibe app on behalf of a member without publish permission
     /// </summary>
     RequestToPublishApp,

@@ -75,36 +75,6 @@ public sealed partial class Query
     public List<Reply>? Replies { get; init; }
 
     /// <summary>
-    /// Retrieves blocks for the published version of a specific article if the requesting user has permission to access it. Returns paginated blocks in their position order. Will return an error if the user lacks the required permissions.
-    /// </summary>
-    [JsonPropertyName("article_blocks")]
-    public List<ArticleBlock> ArticleBlocks { get; init; } = [];
-
-    /// <summary>
-    /// Retrieves a list of published articles with their metadata and content blocks that the requesting user has permission to access. Articles without proper permissions will be filtered out. By default, returns the first 25 blocks per article. To retrieve more blocks, use the article_blocks query.
-    /// </summary>
-    [JsonPropertyName("articles")]
-    public List<Article> Articles { get; init; } = [];
-
-    /// <summary>
-    /// Retrieves the content diff between two versions of a document. Pass two restoring point dates (from doc_version_history) to see what blocks were added, deleted, or changed. Only blocks with changes are returned.
-    /// </summary>
-    [JsonPropertyName("doc_version_diff")]
-    public DocVersionDiff? DocVersionDiff { get; init; }
-
-    /// <summary>
-    /// Retrieves the version history of a document. Returns a list of restoring points (snapshots) with timestamps and the users who made changes. Snapshots are grouped in 5-minute intervals. Use the since and until arguments to filter the time range.
-    /// </summary>
-    [JsonPropertyName("doc_version_history")]
-    public DocVersionHistory? DocVersionHistory { get; init; }
-
-    /// <summary>
-    /// Converts document content into standard markdown format for external use, backup, or processing. Exports the entire document by default, or specific blocks if block IDs are provided. Use this to extract content for integration with other systems, create backups, generate reports, or process document content with external tools. The output is clean, portable markdown that preserves formatting and structure.
-    /// </summary>
-    [JsonPropertyName("export_markdown_from_doc")]
-    public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
-
-    /// <summary>
     /// Get sequences that the current user is allowed to enroll items to, that are connected to the provided board. Returns sequences owned by the user or sequences where the user has access to the sender connection.
     /// </summary>
     [JsonPropertyName("allowed_sequences_to_enroll")]
@@ -145,6 +115,48 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("items_history")]
     public ItemsHistoryResultSet? ItemsHistory { get; init; }
+
+    [JsonPropertyName("custom_activity")]
+    public List<CustomActivity>? CustomActivity { get; init; }
+
+    [JsonPropertyName("timeline_item")]
+    public TimelineItem? TimelineItem { get; init; }
+
+    /// <summary>
+    /// Fetches timeline items for a given item
+    /// </summary>
+    [JsonPropertyName("timeline")]
+    public TimelineResponse? Timeline { get; init; }
+
+    /// <summary>
+    /// Retrieves blocks for the published version of a specific article if the requesting user has permission to access it. Returns paginated blocks in their position order. Will return an error if the user lacks the required permissions.
+    /// </summary>
+    [JsonPropertyName("article_blocks")]
+    public List<ArticleBlock> ArticleBlocks { get; init; } = [];
+
+    /// <summary>
+    /// Retrieves a list of published articles with their metadata and content blocks that the requesting user has permission to access. Articles without proper permissions will be filtered out. By default, returns the first 25 blocks per article. To retrieve more blocks, use the article_blocks query.
+    /// </summary>
+    [JsonPropertyName("articles")]
+    public List<Article> Articles { get; init; } = [];
+
+    /// <summary>
+    /// Retrieves the content diff between two versions of a document. Pass two restoring point dates (from doc_version_history) to see what blocks were added, deleted, or changed. Only blocks with changes are returned.
+    /// </summary>
+    [JsonPropertyName("doc_version_diff")]
+    public DocVersionDiff? DocVersionDiff { get; init; }
+
+    /// <summary>
+    /// Retrieves the version history of a document. Returns a list of restoring points (snapshots) with timestamps and the users who made changes. Snapshots are grouped in 5-minute intervals. Use the since and until arguments to filter the time range.
+    /// </summary>
+    [JsonPropertyName("doc_version_history")]
+    public DocVersionHistory? DocVersionHistory { get; init; }
+
+    /// <summary>
+    /// Converts document content into standard markdown format for external use, backup, or processing. Exports the entire document by default, or specific blocks if block IDs are provided. Use this to extract content for integration with other systems, create backups, generate reports, or process document content with external tools. The output is clean, portable markdown that preserves formatting and structure.
+    /// </summary>
+    [JsonPropertyName("export_markdown_from_doc")]
+    public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
 
     /// <summary>
     /// List trigger events with optional filters
@@ -442,26 +454,6 @@ public sealed partial class Query
     [JsonPropertyName("audit_event_catalogue")]
     public List<AuditEventCatalogueEntry>? AuditEventCatalogue { get; init; }
 
-    [JsonPropertyName("custom_activity")]
-    public List<CustomActivity>? CustomActivity { get; init; }
-
-    [JsonPropertyName("timeline_item")]
-    public TimelineItem? TimelineItem { get; init; }
-
-    /// <summary>
-    /// Fetches timeline items for a given item
-    /// </summary>
-    [JsonPropertyName("timeline")]
-    public TimelineResponse? Timeline { get; init; }
-
-    /// <summary>
-    /// Retrieves the JSON schema definition for a specific create view type. 
-    ///   Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
-    ///   The schema defines what properties are available when creating views of a specific type.
-    /// </summary>
-    [JsonPropertyName("get_view_schema_by_type")]
-    public string? GetViewSchemaByType { get; init; }
-
     /// <summary>
     /// Get an app by ID or slug.
     /// </summary>
@@ -642,6 +634,14 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("empty")]
     public string? Empty { get; init; }
+
+    /// <summary>
+    /// Retrieves the JSON schema definition for a specific create view type. 
+    ///   Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. 
+    ///   The schema defines what properties are available when creating views of a specific type.
+    /// </summary>
+    [JsonPropertyName("get_view_schema_by_type")]
+    public string? GetViewSchemaByType { get; init; }
 
     /// <summary>
     /// Namespace for all notetaker-related queries.

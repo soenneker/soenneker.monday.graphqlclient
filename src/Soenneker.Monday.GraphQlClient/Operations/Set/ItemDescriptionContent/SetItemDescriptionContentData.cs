@@ -10,7 +10,7 @@ namespace Soenneker.Monday.GraphQlClient;
 public sealed partial class SetItemDescriptionContentData
 {
     /// <summary>
-    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks on success. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
+    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks and the ID of the description document (doc_id) on success; use doc_id with the doc mutations and queries to append, edit single blocks or read the content back as markdown. To get the doc_id of an item that already has a description without rewriting it, query items { description { id } } and pass that id as docId. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
     /// </summary>
     [JsonPropertyName("set_item_description_content")]
     public DocBlocksFromMarkdownResult? SetItemDescriptionContent { get; init; }

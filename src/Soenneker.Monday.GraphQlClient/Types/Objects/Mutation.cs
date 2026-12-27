@@ -153,78 +153,6 @@ public sealed partial class Mutation
     public Update? CreateUpdate { get; init; }
 
     /// <summary>
-    /// Adds markdown content to an existing document by converting it into document blocks. Use this to append content to the end of a document or insert content after a specific block. The markdown will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the IDs of the newly created blocks on success.
-    /// </summary>
-    [JsonPropertyName("add_content_to_doc_from_markdown")]
-    public DocBlocksFromMarkdownResult? AddContentToDocFromMarkdown { get; init; }
-
-    /// <summary>
-    /// Creates a new article in the specified workspace. Optionally accepts a name and folder ID. Returns the created article metadata.
-    /// </summary>
-    [JsonPropertyName("create_article")]
-    public ArticleMetadata? CreateArticle { get; init; }
-
-    /// <summary>
-    /// Creates multiple document blocks in a single operation for efficient content creation. Use this when adding substantial content like importing documents, creating structured content (articles, reports, guides), or building complex document sections. Supports all block types including text paragraphs, headers, bullet/numbered lists, images, tables, code blocks, and more. Much faster than creating blocks individually. Perfect for content migration, template creation, or generating documents from external data. Maximum 25 blocks per request.
-    /// </summary>
-    [JsonPropertyName("create_doc_blocks")]
-    public List<DocumentBlockV2>? CreateDocBlocks { get; init; }
-
-    /// <summary>
-    /// Deletes an article with the specified object ID
-    /// </summary>
-    [JsonPropertyName("delete_article")]
-    public ArticleMetadata? DeleteArticle { get; init; }
-
-    /// <summary>
-    /// Permanently deletes a document and all its content from the system. This action cannot be undone. The document will be removed from all user views and workspaces. Use with caution - ensure the document is no longer needed before deletion. Returns success status and the deleted document ID.
-    /// </summary>
-    [JsonPropertyName("delete_doc")]
-    public string? DeleteDoc { get; init; }
-
-    /// <summary>
-    /// Deletes multiple document blocks in a single operation. Maximum 100 blocks per request.
-    /// </summary>
-    [JsonPropertyName("delete_doc_blocks")]
-    public List<DeletedDocBlock>? DeleteDocBlocks { get; init; }
-
-    /// <summary>
-    /// Creates an exact copy of an existing document, including all content, structure, and formatting. Use this to create templates, backup documents before major changes, or create variations of existing documents. The duplicated document will have a new unique ID and can be modified independently. Returns the new document's ID on success.
-    /// </summary>
-    [JsonPropertyName("duplicate_doc")]
-    public string? DuplicateDoc { get; init; }
-
-    /// <summary>
-    /// Imports HTML content as a new document by converting it into document blocks. The HTML will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the ID of the newly created document on success.
-    /// </summary>
-    [JsonPropertyName("import_doc_from_html")]
-    public ImportDocFromHtmlResult? ImportDocFromHtml { get; init; }
-
-    /// <summary>
-    /// Publishes an article with the specified object ID. Allows setting privacy level, target folder, and managing subscribers (users and teams). Returns the updated article metadata.
-    /// </summary>
-    [JsonPropertyName("publish_article")]
-    public ArticleMetadata? PublishArticle { get; init; }
-
-    /// <summary>
-    /// Updates the content of a specific article block. The block must belong to a draft article that the user has permission to edit. Cannot update blocks of published articles.
-    /// </summary>
-    [JsonPropertyName("update_article_block")]
-    public ArticleBlock? UpdateArticleBlock { get; init; }
-
-    /// <summary>
-    /// Update a document's name/title. Changes are applied immediately and visible to all users with access to the document.
-    /// </summary>
-    [JsonPropertyName("update_doc_name")]
-    public string? UpdateDocName { get; init; }
-
-    /// <summary>
-    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks on success. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
-    /// </summary>
-    [JsonPropertyName("set_item_description_content")]
-    public DocBlocksFromMarkdownResult? SetItemDescriptionContent { get; init; }
-
-    /// <summary>
     /// Enroll multiple items to a single sequence. Maximum 50 items per request.
     /// </summary>
     [JsonPropertyName("enroll_items_to_sequence")]
@@ -303,12 +231,6 @@ public sealed partial class Mutation
     public ResponseForm? SetFormPassword { get; init; }
 
     /// <summary>
-    /// Execute an integration block with the provided field values
-    /// </summary>
-    [JsonPropertyName("execute_integration_block")]
-    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
-
-    /// <summary>
     /// Add a required column to a board
     /// </summary>
     [JsonPropertyName("add_required_column")]
@@ -338,6 +260,90 @@ public sealed partial class Mutation
     [JsonPropertyName("delete_validation_rule")]
     public ValidationRule? DeleteValidationRule { get; init; }
 
+    [JsonPropertyName("create_timeline_item")]
+    public TimelineItem? CreateTimelineItem { get; init; }
+
+    [JsonPropertyName("delete_timeline_item")]
+    public TimelineItem? DeleteTimelineItem { get; init; }
+
+    [JsonPropertyName("create_custom_activity")]
+    public CustomActivity? CreateCustomActivity { get; init; }
+
+    [JsonPropertyName("delete_custom_activity")]
+    public CustomActivity? DeleteCustomActivity { get; init; }
+
+    /// <summary>
+    /// Adds markdown content to an existing document by converting it into document blocks. Use this to append content to the end of a document or insert content after a specific block. The markdown will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the IDs of the newly created blocks on success.
+    /// </summary>
+    [JsonPropertyName("add_content_to_doc_from_markdown")]
+    public DocBlocksFromMarkdownResult? AddContentToDocFromMarkdown { get; init; }
+
+    /// <summary>
+    /// Creates a new article in the specified workspace. Optionally accepts a name and folder ID. Returns the created article metadata.
+    /// </summary>
+    [JsonPropertyName("create_article")]
+    public ArticleMetadata? CreateArticle { get; init; }
+
+    /// <summary>
+    /// Creates multiple document blocks in a single operation for efficient content creation. Use this when adding substantial content like importing documents, creating structured content (articles, reports, guides), or building complex document sections. Supports all block types including text paragraphs, headers, bullet/numbered lists, images, tables, code blocks, and more. Much faster than creating blocks individually. Perfect for content migration, template creation, or generating documents from external data. Maximum 25 blocks per request.
+    /// </summary>
+    [JsonPropertyName("create_doc_blocks")]
+    public List<DocumentBlockV2>? CreateDocBlocks { get; init; }
+
+    /// <summary>
+    /// Deletes an article with the specified object ID
+    /// </summary>
+    [JsonPropertyName("delete_article")]
+    public ArticleMetadata? DeleteArticle { get; init; }
+
+    /// <summary>
+    /// Permanently deletes a document and all its content from the system. This action cannot be undone. The document will be removed from all user views and workspaces. Use with caution - ensure the document is no longer needed before deletion. Returns success status and the deleted document ID.
+    /// </summary>
+    [JsonPropertyName("delete_doc")]
+    public string? DeleteDoc { get; init; }
+
+    /// <summary>
+    /// Deletes multiple document blocks in a single operation. Maximum 100 blocks per request.
+    /// </summary>
+    [JsonPropertyName("delete_doc_blocks")]
+    public List<DeletedDocBlock>? DeleteDocBlocks { get; init; }
+
+    /// <summary>
+    /// Creates an exact copy of an existing document, including all content, structure, and formatting. Use this to create templates, backup documents before major changes, or create variations of existing documents. The duplicated document will have a new unique ID and can be modified independently. Returns the new document's ID on success.
+    /// </summary>
+    [JsonPropertyName("duplicate_doc")]
+    public string? DuplicateDoc { get; init; }
+
+    /// <summary>
+    /// Imports HTML content as a new document by converting it into document blocks. The HTML will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the ID of the newly created document on success.
+    /// </summary>
+    [JsonPropertyName("import_doc_from_html")]
+    public ImportDocFromHtmlResult? ImportDocFromHtml { get; init; }
+
+    /// <summary>
+    /// Publishes an article with the specified object ID. Allows setting privacy level, target folder, and managing subscribers (users and teams). Returns the updated article metadata.
+    /// </summary>
+    [JsonPropertyName("publish_article")]
+    public ArticleMetadata? PublishArticle { get; init; }
+
+    /// <summary>
+    /// Updates the content of a specific article block. The block must belong to a draft article that the user has permission to edit. Cannot update blocks of published articles.
+    /// </summary>
+    [JsonPropertyName("update_article_block")]
+    public ArticleBlock? UpdateArticleBlock { get; init; }
+
+    /// <summary>
+    /// Update a document's name/title. Changes are applied immediately and visible to all users with access to the document.
+    /// </summary>
+    [JsonPropertyName("update_doc_name")]
+    public string? UpdateDocName { get; init; }
+
+    /// <summary>
+    /// Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks and the ID of the description document (doc_id) on success; use doc_id with the doc mutations and queries to append, edit single blocks or read the content back as markdown. To get the doc_id of an item that already has a description without rewriting it, query items { description { id } } and pass that id as docId. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement.
+    /// </summary>
+    [JsonPropertyName("set_item_description_content")]
+    public DocBlocksFromMarkdownResult? SetItemDescriptionContent { get; init; }
+
     /// <summary>
     /// Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }.
     /// </summary>
@@ -349,6 +355,12 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("create_portfolio")]
     public CreatePortfolioResult? CreatePortfolio { get; init; }
+
+    /// <summary>
+    /// Execute an integration block with the provided field values
+    /// </summary>
+    [JsonPropertyName("execute_integration_block")]
+    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Export a board. Returns ExportFile (sync) or ExportAsyncJob (async) based on board size and server conditions. The server chooses which branch to return; the choice is not part of the contract and may be retuned without notice. Callers MUST handle both branches. Sync: use download_url directly. Async: poll export_job_status until COMPLETED, FAILED, or CANCELLED. The exported file is always CSV. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
@@ -915,66 +927,6 @@ public sealed partial class Mutation
     [JsonPropertyName("update_mute_board_settings")]
     public List<BoardMuteSettings>? UpdateMuteBoardSettings { get; init; }
 
-    [JsonPropertyName("create_timeline_item")]
-    public TimelineItem? CreateTimelineItem { get; init; }
-
-    [JsonPropertyName("delete_timeline_item")]
-    public TimelineItem? DeleteTimelineItem { get; init; }
-
-    [JsonPropertyName("create_custom_activity")]
-    public CustomActivity? CreateCustomActivity { get; init; }
-
-    [JsonPropertyName("delete_custom_activity")]
-    public CustomActivity? DeleteCustomActivity { get; init; }
-
-    /// <summary>
-    /// Create a new table view
-    /// </summary>
-    [JsonPropertyName("create_view_table")]
-    public BoardView? CreateViewTable { get; init; }
-
-    /// <summary>
-    /// Create a view
-    /// </summary>
-    [JsonPropertyName("create_view")]
-    public BoardView? CreateView { get; init; }
-
-    /// <summary>
-    /// Update an existing board table view
-    /// </summary>
-    [JsonPropertyName("update_view_table")]
-    public BoardView? UpdateViewTable { get; init; }
-
-    /// <summary>
-    /// Update an existing view
-    /// </summary>
-    [JsonPropertyName("update_view")]
-    public BoardView? UpdateView { get; init; }
-
-    /// <summary>
-    /// Delete an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("delete_view")]
-    public BoardView? DeleteView { get; init; }
-
-    /// <summary>
-    /// Change the privacy kind (public / private / shareable) of a board
-    /// </summary>
-    [JsonPropertyName("change_board_kind")]
-    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
-
-    /// <summary>
-    /// Duplicate an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("duplicate_view")]
-    public BoardView? DuplicateView { get; init; }
-
-    /// <summary>
-    /// Restore a deleted board subset/view
-    /// </summary>
-    [JsonPropertyName("restore_view")]
-    public BoardView? RestoreView { get; init; }
-
     /// <summary>
     /// Creates a new app with the specified configuration.
     /// </summary>
@@ -1310,6 +1262,54 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("submit_api_feedback")]
     public SubmitApiFeedbackResult? SubmitApiFeedback { get; init; }
+
+    /// <summary>
+    /// Create a new table view
+    /// </summary>
+    [JsonPropertyName("create_view_table")]
+    public BoardView? CreateViewTable { get; init; }
+
+    /// <summary>
+    /// Create a view
+    /// </summary>
+    [JsonPropertyName("create_view")]
+    public BoardView? CreateView { get; init; }
+
+    /// <summary>
+    /// Update an existing board table view
+    /// </summary>
+    [JsonPropertyName("update_view_table")]
+    public BoardView? UpdateViewTable { get; init; }
+
+    /// <summary>
+    /// Update an existing view
+    /// </summary>
+    [JsonPropertyName("update_view")]
+    public BoardView? UpdateView { get; init; }
+
+    /// <summary>
+    /// Delete an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("delete_view")]
+    public BoardView? DeleteView { get; init; }
+
+    /// <summary>
+    /// Change the privacy kind (public / private / shareable) of a board
+    /// </summary>
+    [JsonPropertyName("change_board_kind")]
+    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
+
+    /// <summary>
+    /// Duplicate an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("duplicate_view")]
+    public BoardView? DuplicateView { get; init; }
+
+    /// <summary>
+    /// Restore a deleted board subset/view
+    /// </summary>
+    [JsonPropertyName("restore_view")]
+    public BoardView? RestoreView { get; init; }
 
     /// <summary>
     /// Update the dependency column for a specific pulse

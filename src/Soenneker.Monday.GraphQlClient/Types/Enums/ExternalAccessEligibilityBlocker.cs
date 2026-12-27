@@ -50,6 +50,11 @@ public enum ExternalAccessEligibilityBlocker
     /// <summary>
     /// The app has never been deployed; deploy it before inviting external users
     /// </summary>
-    APPNOTDEPLOYED
+    APPNOTDEPLOYED,
+
+    /// <summary>
+    /// The account's monday plan does not include external users; upgrade the plan first
+    /// </summary>
+    PLANNOTALLOWED
 
 }
