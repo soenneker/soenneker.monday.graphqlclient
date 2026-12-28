@@ -29,6 +29,12 @@ public sealed partial class Board
     public List<Update>? Updates { get; init; }
 
     /// <summary>
+    /// The board's views.
+    /// </summary>
+    [JsonPropertyName("views")]
+    public List<BoardView>? Views { get; init; }
+
+    /// <summary>
     /// The board's visible columns.
     /// </summary>
     [JsonPropertyName("columns")]
@@ -220,12 +226,6 @@ public sealed partial class Board
     /// </summary>
     [JsonPropertyName("url")]
     public string Url { get; init; } = null!;
-
-    /// <summary>
-    /// The board's views.
-    /// </summary>
-    [JsonPropertyName("views")]
-    public List<BoardView>? Views { get; init; }
 
     /// <summary>
     /// The workspace that contains this board (null for main workspace).

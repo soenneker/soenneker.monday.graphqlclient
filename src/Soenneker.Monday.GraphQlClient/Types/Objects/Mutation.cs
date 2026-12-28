@@ -357,10 +357,52 @@ public sealed partial class Mutation
     public CreatePortfolioResult? CreatePortfolio { get; init; }
 
     /// <summary>
-    /// Execute an integration block with the provided field values
+    /// Create a new table view
     /// </summary>
-    [JsonPropertyName("execute_integration_block")]
-    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
+    [JsonPropertyName("create_view_table")]
+    public BoardView? CreateViewTable { get; init; }
+
+    /// <summary>
+    /// Create a view
+    /// </summary>
+    [JsonPropertyName("create_view")]
+    public BoardView? CreateView { get; init; }
+
+    /// <summary>
+    /// Update an existing board table view
+    /// </summary>
+    [JsonPropertyName("update_view_table")]
+    public BoardView? UpdateViewTable { get; init; }
+
+    /// <summary>
+    /// Update an existing view
+    /// </summary>
+    [JsonPropertyName("update_view")]
+    public BoardView? UpdateView { get; init; }
+
+    /// <summary>
+    /// Delete an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("delete_view")]
+    public BoardView? DeleteView { get; init; }
+
+    /// <summary>
+    /// Change the privacy kind (public / private / shareable) of a board
+    /// </summary>
+    [JsonPropertyName("change_board_kind")]
+    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
+
+    /// <summary>
+    /// Duplicate an existing board subset/view
+    /// </summary>
+    [JsonPropertyName("duplicate_view")]
+    public BoardView? DuplicateView { get; init; }
+
+    /// <summary>
+    /// Restore a deleted board subset/view
+    /// </summary>
+    [JsonPropertyName("restore_view")]
+    public BoardView? RestoreView { get; init; }
 
     /// <summary>
     /// Export a board. Returns ExportFile (sync) or ExportAsyncJob (async) based on board size and server conditions. The server chooses which branch to return; the choice is not part of the contract and may be retuned without notice. Callers MUST handle both branches. Sync: use download_url directly. Async: poll export_job_status until COMPLETED, FAILED, or CANCELLED. The exported file is always CSV. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION.
@@ -1264,54 +1306,6 @@ public sealed partial class Mutation
     public SubmitApiFeedbackResult? SubmitApiFeedback { get; init; }
 
     /// <summary>
-    /// Create a new table view
-    /// </summary>
-    [JsonPropertyName("create_view_table")]
-    public BoardView? CreateViewTable { get; init; }
-
-    /// <summary>
-    /// Create a view
-    /// </summary>
-    [JsonPropertyName("create_view")]
-    public BoardView? CreateView { get; init; }
-
-    /// <summary>
-    /// Update an existing board table view
-    /// </summary>
-    [JsonPropertyName("update_view_table")]
-    public BoardView? UpdateViewTable { get; init; }
-
-    /// <summary>
-    /// Update an existing view
-    /// </summary>
-    [JsonPropertyName("update_view")]
-    public BoardView? UpdateView { get; init; }
-
-    /// <summary>
-    /// Delete an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("delete_view")]
-    public BoardView? DeleteView { get; init; }
-
-    /// <summary>
-    /// Change the privacy kind (public / private / shareable) of a board
-    /// </summary>
-    [JsonPropertyName("change_board_kind")]
-    public ChangeBoardKindResult? ChangeBoardKind { get; init; }
-
-    /// <summary>
-    /// Duplicate an existing board subset/view
-    /// </summary>
-    [JsonPropertyName("duplicate_view")]
-    public BoardView? DuplicateView { get; init; }
-
-    /// <summary>
-    /// Restore a deleted board subset/view
-    /// </summary>
-    [JsonPropertyName("restore_view")]
-    public BoardView? RestoreView { get; init; }
-
-    /// <summary>
     /// Update the dependency column for a specific pulse
     /// </summary>
     [JsonPropertyName("update_dependency_column")]
@@ -1322,6 +1316,12 @@ public sealed partial class Mutation
     /// </summary>
     [JsonPropertyName("batch_update_dependency_column")]
     public string BatchUpdateDependencyColumn { get; init; } = null!;
+
+    /// <summary>
+    /// Execute an integration block with the provided field values
+    /// </summary>
+    [JsonPropertyName("execute_integration_block")]
+    public IntegrationExecutionResult? ExecuteIntegrationBlock { get; init; }
 
     /// <summary>
     /// Add workspace object to favorites

@@ -28,6 +28,11 @@ public enum LLMModelInput
     CLAUDE55SONNET,
 
     /// <summary>
+    /// Anthropic Claude Sonnet 5.6
+    /// </summary>
+    CLAUDE56SONNET,
+
+    /// <summary>
     /// Anthropic Claude Haiku 4.5
     /// </summary>
     CLAUDEHAIKU45,
