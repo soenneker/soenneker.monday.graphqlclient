@@ -81,12 +81,6 @@ public sealed partial class Query
     public List<Sequence>? AllowedSequencesToEnroll { get; init; }
 
     /// <summary>
-    /// Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board.
-    /// </summary>
-    [JsonPropertyName("form")]
-    public ResponseForm? Form { get; init; }
-
-    /// <summary>
     /// Get validations configuration for a board
     /// </summary>
     [JsonPropertyName("validations")]
@@ -157,6 +151,12 @@ public sealed partial class Query
     /// </summary>
     [JsonPropertyName("export_markdown_from_doc")]
     public ExportMarkdownResult? ExportMarkdownFromDoc { get; init; }
+
+    /// <summary>
+    /// Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board.
+    /// </summary>
+    [JsonPropertyName("form")]
+    public ResponseForm? Form { get; init; }
 
     /// <summary>
     /// List trigger events with optional filters

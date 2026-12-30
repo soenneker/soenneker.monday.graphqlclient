@@ -34,6 +34,12 @@ public sealed partial class VibePreparedCustomMcp
     public string? FeatureId { get; init; }
 
     /// <summary>
+    /// The API-token credentials app feature, offered whatever the detected method. Null when it is not configured
+    /// </summary>
+    [JsonPropertyName("api_token_feature_id")]
+    public string? ApiTokenFeatureId { get; init; }
+
+    /// <summary>
     /// How sure the detection is: high or low
     /// </summary>
     [JsonPropertyName("confidence")]

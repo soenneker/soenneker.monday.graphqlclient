@@ -29,6 +29,12 @@ public sealed partial class VibeMcpConnection
     public string? ServerUrl { get; init; }
 
     /// <summary>
+    /// The MCP server app feature, when a monday app registers the server; null for a custom server
+    /// </summary>
+    [JsonPropertyName("app_feature_reference_id")]
+    public string? AppFeatureReferenceId { get; init; }
+
+    /// <summary>
     /// How the server signs in: none, api_token or oauth
     /// </summary>
     [JsonPropertyName("auth_method")]

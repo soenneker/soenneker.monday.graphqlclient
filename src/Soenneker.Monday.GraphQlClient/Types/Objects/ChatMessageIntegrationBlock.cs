@@ -39,4 +39,10 @@ public sealed partial class ChatMessageIntegrationBlock
     [JsonPropertyName("mcp_server_url")]
     public string? McpServerUrl { get; init; }
 
+    /// <summary>
+    /// The MCP server app feature, when the block is an MCP server that a monday app registers
+    /// </summary>
+    [JsonPropertyName("mcp_app_feature_reference_id")]
+    public string? McpAppFeatureReferenceId { get; init; }
+
 }
