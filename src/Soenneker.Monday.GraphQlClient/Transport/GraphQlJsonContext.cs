@@ -2704,6 +2704,8 @@ namespace Soenneker.Monday.GraphQlClient;
 [JsonSerializable(typeof(GraphQlResponse<LiveWorkflowsPage>))]
 [JsonSerializable(typeof(LiveWorkflowsPageInfo))]
 [JsonSerializable(typeof(GraphQlResponse<LiveWorkflowsPageInfo>))]
+[JsonSerializable(typeof(LlColumnCapability))]
+[JsonSerializable(typeof(GraphQlResponse<LlColumnCapability>))]
 [JsonSerializable(typeof(LocationAnswerInput))]
 [JsonSerializable(typeof(GraphQlResponse<LocationAnswerInput>))]
 [JsonSerializable(typeof(LocationCityInput))]

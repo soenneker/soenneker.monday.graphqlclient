@@ -51,4 +51,10 @@ public sealed partial class VibeAppFeatureMcpServer
     [JsonPropertyName("credentials_app_feature_reference_id")]
     public string? CredentialsAppFeatureReferenceId { get; init; }
 
+    /// <summary>
+    /// The app's kind, as monday apps name it: monday for an app monday.com built
+    /// </summary>
+    [JsonPropertyName("app_kind")]
+    public string? AppKind { get; init; }
+
 }
